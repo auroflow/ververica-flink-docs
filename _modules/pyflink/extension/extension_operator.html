@@ -1,0 +1,780 @@
+<!--
+Licensed to the Apache Software Foundation (ASF) under one
+or more contributor license agreements.  See the NOTICE file
+distributed with this work for additional information
+regarding copyright ownership.  The ASF licenses this file
+to you under the Apache License, Version 2.0 (the
+"License"); you may not use this file except in compliance
+with the License.  You may obtain a copy of the License at
+
+  http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing,
+software distributed under the License is distributed on an
+"AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+KIND, either express or implied.  See the License for the
+specific language governing permissions and limitations
+under the License.
+-->
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>pyflink.extension.extension_operator &#8212; PyFlink 11.9.0 documentation</title>
+  <script>
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=1e1de1a1873e13ef5536" rel="stylesheet">
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=1e1de1a1873e13ef5536" rel="stylesheet">
+
+  
+  <link rel="stylesheet"
+    href="../../../_static/vendor/fontawesome/6.1.2/css/all.min.css">
+  <link rel="preload" as="font" type="font/woff2" crossorigin
+    href="../../../_static/vendor/fontawesome/6.1.2/webfonts/fa-solid-900.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin
+    href="../../../_static/vendor/fontawesome/6.1.2/webfonts/fa-brands-400.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin
+    href="../../../_static/vendor/fontawesome/6.1.2/webfonts/fa-regular-400.woff2">
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=1e1de1a1873e13ef5536">
+
+    <script data-url_root="../../../" id="documentation_options" src="../../../_static/documentation_options.js"></script>
+    <script src="../../../_static/jquery.js"></script>
+    <script src="../../../_static/underscore.js"></script>
+    <script src="../../../_static/doctools.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/pyflink/extension/extension_operator';</script>
+    <link rel="shortcut icon" href="../../../_static/navbar-brand-logo.jpg"/>
+
+    <link rel="search" title="Search" href="../../../search.html" />
+<script src="_static/pyflink.js" ></script>
+<link rel="stylesheet" href="_static/pyflink.css" type="text/css" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="docsearch:language" content="None">
+  </head>
+  
+  
+  <body data-spy="scroll" data-target="#bd-toc-nav" data-offset="180" data-default-mode="">
+
+  
+  <input type="checkbox" class="sidebar-toggle" name="__primary" id="__primary">
+  <label class="overlay overlay-primary" for="__primary"></label>
+
+  
+  <input type="checkbox" class="sidebar-toggle" name="__secondary" id="__secondary">
+  <label class="overlay overlay-secondary" for="__secondary"></label>
+
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+      
+<form class="bd-search d-flex align-items-center" action="../../../search.html" method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search" class="form-control" name="q" id="search-input" placeholder="Search the docs ..." aria-label="Search the docs ..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+    </div>
+  </div>
+
+  
+  <nav class="bd-header navbar navbar-expand-lg bd-navbar" id="navbar-main"><div class="bd-header__inner bd-page-width">
+  <label class="sidebar-toggle primary-toggle" for="__primary">
+      <span class="fa-solid fa-bars"></span>
+  </label>
+  <div id="navbar-start">
+    
+    
+  
+
+
+<a class="navbar-brand logo" href="../../../index.html">
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <img src="../../../_static/navbar-brand-logo.jpg" class="logo__image only-light" alt="Logo image">
+    <img src="../../../_static/navbar-brand-logo.jpg" class="logo__image only-dark" alt="Logo image">
+  
+  
+</a>
+    
+  </div>
+
+  
+  <div class="col-lg-9 navbar-header-items">
+    <div id="navbar-center" class="mr-auto">
+      
+      <div class="navbar-center-item">
+        <nav class="navbar-nav">
+    <p class="sidebar-header-items__title" role="heading" aria-level="1" aria-label="Site Navigation">
+        Site Navigation
+    </p>
+    <ul id="navbar-main-elements" class="navbar-nav">
+        
+                <li class="nav-item">
+                    <a class="nav-link" href="../../../reference/index.html">
+                        API Reference
+                    </a>
+                </li>
+                
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../../../examples/index.html">
+                        Examples
+                    </a>
+                </li>
+                
+    </ul>
+</nav>
+      </div>
+      
+    </div>
+
+    <div id="navbar-end">
+      <div class="navbar-end-item navbar-end__search-button-container">
+        
+<button class="btn btn-sm navbar-btn search-button search-button__button" title="Search" data-toggle="tooltip">
+  <i class="fa-solid fa-magnifying-glass"></i>
+</button>
+      </div>
+      
+      <div class="navbar-end-item">
+        <span class="theme-switch-button btn btn-sm btn-outline-primary navbar-btn rounded-circle" title="light/dark" data-toggle="tooltip">
+    <a class="theme-switch" data-mode="light"><i class="fa-solid fa-sun"></i></a>
+    <a class="theme-switch" data-mode="dark"><i class="fa-regular fa-moon"></i></a>
+    <a class="theme-switch" data-mode="auto"><i class="fa-solid fa-circle-half-stroke"></i></a>
+</span>
+      </div>
+      
+      <div class="navbar-end-item">
+        <ul id="navbar-icon-links" class="navbar-nav" aria-label="Icon Links">
+      </ul>
+      </div>
+      
+    </div>
+  </div>
+
+
+  
+  <div class="search-button-container--mobile">
+<button class="btn btn-sm navbar-btn search-button search-button__button" title="Search" data-toggle="tooltip">
+  <i class="fa-solid fa-magnifying-glass"></i>
+</button>
+  </div>
+
+  
+  <label class="sidebar-toggle secondary-toggle" for="__secondary">
+      <span class="fa-solid fa-outdent"></span>
+  </label>
+  
+
+</div>
+  </nav>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      <div class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+      
+      <div class="navbar-center-item">
+        <nav class="navbar-nav">
+    <p class="sidebar-header-items__title" role="heading" aria-level="1" aria-label="Site Navigation">
+        Site Navigation
+    </p>
+    <ul id="navbar-main-elements" class="navbar-nav">
+        
+                <li class="nav-item">
+                    <a class="nav-link" href="../../../reference/index.html">
+                        API Reference
+                    </a>
+                </li>
+                
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../../../examples/index.html">
+                        Examples
+                    </a>
+                </li>
+                
+    </ul>
+</nav>
+      </div>
+      
+      </div>
+    
+
+    
+    
+    <div class="sidebar-header-items__end">
+      
+      <div class="navbar-end-item">
+        <span class="theme-switch-button btn btn-sm btn-outline-primary navbar-btn rounded-circle" title="light/dark" data-toggle="tooltip">
+    <a class="theme-switch" data-mode="light"><i class="fa-solid fa-sun"></i></a>
+    <a class="theme-switch" data-mode="dark"><i class="fa-regular fa-moon"></i></a>
+    <a class="theme-switch" data-mode="auto"><i class="fa-solid fa-circle-half-stroke"></i></a>
+</span>
+      </div>
+      
+      <div class="navbar-end-item">
+        <ul id="navbar-icon-links" class="navbar-nav" aria-label="Icon Links">
+      </ul>
+      </div>
+      
+    </div>
+    
+  </div>
+
+  
+
+  
+  <div class="sidebar-end-items sidebar-primary__section">
+    <div class="sidebar-end-items__item">
+    </div>
+  </div>
+
+      </div>
+      <main class="bd-main">
+        
+        
+        <div class="bd-content">
+          <div class="bd-article-container">
+            
+            <div class="bd-header-article">
+                
+            </div>
+            
+            
+            <article class="bd-article" role="main">
+              
+  <h1>Source code for pyflink.extension.extension_operator</h1><div class="highlight"><pre>
+<span></span><span class="c1">################################################################################</span>
+<span class="c1">#  Licensed to the Apache Software Foundation (ASF) under one</span>
+<span class="c1">#  or more contributor license agreements.  See the NOTICE file</span>
+<span class="c1">#  distributed with this work for additional information</span>
+<span class="c1">#  regarding copyright ownership.  The ASF licenses this file</span>
+<span class="c1">#  to you under the Apache License, Version 2.0 (the</span>
+<span class="c1">#  "License"); you may not use this file except in compliance</span>
+<span class="c1">#  with the License.  You may obtain a copy of the License at</span>
+<span class="c1">#</span>
+<span class="c1">#      http://www.apache.org/licenses/LICENSE-2.0</span>
+<span class="c1">#</span>
+<span class="c1">#  Unless required by applicable law or agreed to in writing, software</span>
+<span class="c1">#  distributed under the License is distributed on an "AS IS" BASIS,</span>
+<span class="c1">#  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+<span class="c1">#  See the License for the specific language governing permissions and</span>
+<span class="c1"># limitations under the License.</span>
+<span class="c1">################################################################################</span>
+<span class="sd">"""Driver contracts and two-stage construction for optional Extensions."""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">wraps</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">importlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">import_module</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">inspect</span><span class="w"> </span><span class="kn">import</span> <span class="n">Signature</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">types</span><span class="w"> </span><span class="kn">import</span> <span class="n">MappingProxyType</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">Collection</span><span class="p">,</span>
+    <span class="n">Callable</span><span class="p">,</span>
+    <span class="n">Mapping</span><span class="p">,</span>
+    <span class="n">Optional</span><span class="p">,</span>
+    <span class="n">Protocol</span><span class="p">,</span>
+    <span class="n">Sequence</span><span class="p">,</span>
+    <span class="n">TYPE_CHECKING</span><span class="p">,</span>
+    <span class="n">Tuple</span><span class="p">,</span>
+    <span class="n">Type</span><span class="p">,</span>
+    <span class="n">cast</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyflink.table.expression</span><span class="w"> </span><span class="kn">import</span> <span class="n">Expression</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">pyflink.dataframe.datatype</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataType</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">pyflink.extension.extension_function_adapter</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+        <span class="n">ExtensionScalarFunctionAdapter</span><span class="p">,</span>
+        <span class="n">ExtensionTableFunctionAdapter</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">pyflink.table</span><span class="w"> </span><span class="kn">import</span> <span class="n">TableSchema</span>
+
+
+<div class="viewcode-block" id="ExtensionOperatorKind"><a class="viewcode-back" href="../../../reference/pyflink.extension/api/pyflink.extension.ExtensionOperatorKind.html#pyflink.extension.ExtensionOperatorKind">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">ExtensionOperatorKind</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Identify the Flink Function contract implemented by an Extension."""</span>
+
+    <span class="n">SCALAR_FUNCTION</span> <span class="o">=</span> <span class="s2">"scalar_function"</span>
+    <span class="n">TABLE_FUNCTION</span> <span class="o">=</span> <span class="s2">"table_function"</span>
+    <span class="n">AGGREGATE_FUNCTION</span> <span class="o">=</span> <span class="s2">"aggregate_function"</span>
+    <span class="n">TABLE_AGGREGATE_FUNCTION</span> <span class="o">=</span> <span class="s2">"table_aggregate_function"</span></div>
+
+
+<div class="viewcode-block" id="ExtensionScalarFunctionCallMode"><a class="viewcode-back" href="../../../reference/pyflink.extension/api/pyflink.extension.ExtensionScalarFunctionCallMode.html#pyflink.extension.ExtensionScalarFunctionCallMode">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">ExtensionScalarFunctionCallMode</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Identify where a scalar Extension can be applied in the DataFrame API."""</span>
+
+    <span class="n">EXPRESSION</span> <span class="o">=</span> <span class="s2">"expression"</span>
+    <span class="n">DATAFRAME_MAP</span> <span class="o">=</span> <span class="s2">"dataframe_map"</span>
+    <span class="n">DATAFRAME_FILTER</span> <span class="o">=</span> <span class="s2">"dataframe_filter"</span></div>
+
+
+<div class="viewcode-block" id="ExtensionProvider"><a class="viewcode-back" href="../../../reference/pyflink.extension/api/pyflink.extension.ExtensionProvider.html#pyflink.extension.ExtensionProvider">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">ExtensionProvider</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Own version validation and Driver Specs for one Extension library."""</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">library_name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the public child-library segment, such as ``datajuicer``."""</span>
+        <span class="o">...</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">extension_version</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the installed Extension package version."""</span>
+        <span class="o">...</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">validate_environment</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Fail if the adapted Python package or exact version is unavailable."""</span>
+        <span class="o">...</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_operator_spec</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">operator_fqn</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"ExtensionOperatorSpec"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the immutable Driver planning Spec for one operator FQN."""</span>
+        <span class="o">...</span></div>
+
+
+<div class="viewcode-block" id="ExtensionOperatorSpec"><a class="viewcode-back" href="../../../reference/pyflink.extension/api/pyflink.extension.ExtensionOperatorSpec.html#pyflink.extension.ExtensionOperatorSpec">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">ExtensionOperatorSpec</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Provide Driver-side constructor and application rules for one operator FQN."""</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">operator_fqn</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the exact importable third-party symbol described by this Spec."""</span>
+        <span class="o">...</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">operator_kind</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ExtensionOperatorKind</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the Flink Function contract implemented by this operator."""</span>
+        <span class="o">...</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">call_mode</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">ExtensionScalarFunctionCallMode</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return the allowed application for a scalar operator, if applicable."""</span>
+        <span class="o">...</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_constructor_signature</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Signature</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return all known constructor parameters for this exact operator."""</span>
+        <span class="o">...</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">bind_arguments</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">args</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">object</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="n">kwargs</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">object</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">"""Validate and retain only explicitly supplied constructor arguments.</span>
+
+<span class="sd">        Core copies the outer argument containers, not their nested values. If</span>
+<span class="sd">        this operator requires a configuration snapshot, copy the relevant</span>
+<span class="sd">        mutable values here according to the third-party constructor contract.</span>
+<span class="sd">        """</span>
+        <span class="o">...</span></div>
+
+
+<div class="viewcode-block" id="ExtensionScalarFunctionSpec"><a class="viewcode-back" href="../../../reference/pyflink.extension/api/pyflink.extension.ExtensionScalarFunctionSpec.html#pyflink.extension.ExtensionScalarFunctionSpec">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">ExtensionScalarFunctionSpec</span><span class="p">(</span><span class="n">ExtensionOperatorSpec</span><span class="p">,</span> <span class="n">Protocol</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Plan one scalar Extension without opening Worker resources."""</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">adapter_class</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Type</span><span class="p">[</span><span class="s2">"ExtensionScalarFunctionAdapter"</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return the Provider-owned Worker adapter class."""</span>
+        <span class="o">...</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">supported_func_types</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Collection</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return supported PyFlink formats, such as ``general`` and ``arrow``."""</span>
+        <span class="o">...</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_adapter_options</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">operator_args</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">object</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="n">operator_kwargs</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return lightweight serializable execution facts for the Worker."""</span>
+        <span class="o">...</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">validate_input</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">input_schema</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="s2">"TableSchema"</span><span class="p">],</span>
+        <span class="n">input_types</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="s2">"DataType"</span><span class="p">],</span>
+        <span class="n">operator_args</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">object</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="n">operator_kwargs</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Validate input schema or Expression types against bound configuration."""</span>
+        <span class="o">...</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">infer_result_type</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">input_schema</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="s2">"TableSchema"</span><span class="p">],</span>
+        <span class="n">input_types</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="s2">"DataType"</span><span class="p">],</span>
+        <span class="n">operator_args</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">object</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="n">operator_kwargs</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"DataType"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Infer the exact Flink result type without reading data."""</span>
+        <span class="o">...</span></div>
+
+
+<div class="viewcode-block" id="ExtensionTableFunctionSpec"><a class="viewcode-back" href="../../../reference/pyflink.extension/api/pyflink.extension.ExtensionTableFunctionSpec.html#pyflink.extension.ExtensionTableFunctionSpec">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">ExtensionTableFunctionSpec</span><span class="p">(</span><span class="n">ExtensionOperatorSpec</span><span class="p">,</span> <span class="n">Protocol</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Plan one row-based Extension that emits zero to many rows."""</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">adapter_class</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Type</span><span class="p">[</span><span class="s2">"ExtensionTableFunctionAdapter"</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return the Provider-owned Worker table-function adapter class."""</span>
+        <span class="o">...</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_adapter_options</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">operator_args</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">object</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="n">operator_kwargs</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Return lightweight serializable execution facts for the Worker."""</span>
+        <span class="o">...</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">validate_input</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">input_schema</span><span class="p">:</span> <span class="s2">"TableSchema"</span><span class="p">,</span>
+        <span class="n">operator_args</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">object</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="n">operator_kwargs</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Validate a complete input Row schema against bound configuration."""</span>
+        <span class="o">...</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">infer_result_type</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">input_schema</span><span class="p">:</span> <span class="s2">"TableSchema"</span><span class="p">,</span>
+        <span class="n">operator_args</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">object</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+        <span class="n">operator_kwargs</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"DataType"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Infer the exact type of every emitted output row."""</span>
+        <span class="o">...</span></div>
+
+
+<div class="viewcode-block" id="ExtensionOperator"><a class="viewcode-back" href="../../../reference/pyflink.extension/api/pyflink.extension.ExtensionOperator.html#pyflink.extension.ExtensionOperator">[docs]</a><span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ExtensionOperator</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Hold one validated third-party constructor call before DataFrame planning.</span>
+
+<span class="sd">    Instances are created by a library-specific constructor binder. They remain</span>
+<span class="sd">    Driver-only values until a DataFrame or Expression resolver validates the</span>
+<span class="sd">    input schema and creates an existing PyFlink UDF or UDTF wrapper.</span>
+
+<span class="sd">    Field bindings and outer argument containers are read-only, not deeply</span>
+<span class="sd">    immutable. Nested configuration values and the Spec retain their identity.</span>
+<span class="sd">    The concrete Spec owns any required snapshots in ``bind_arguments``; Core</span>
+<span class="sd">    does not recursively copy or freeze third-party configuration objects.</span>
+<span class="sd">    """</span>
+
+    <span class="n">library_name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">operator_spec</span><span class="p">:</span> <span class="n">ExtensionOperatorSpec</span>
+    <span class="n">execution_options</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]</span>
+    <span class="n">operator_args</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">object</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+    <span class="n">operator_kwargs</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Copy outer containers while preserving the Spec's nested-value ownership."""</span>
+        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span>
+            <span class="bp">self</span><span class="p">,</span>
+            <span class="s2">"execution_options"</span><span class="p">,</span>
+            <span class="n">MappingProxyType</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">execution_options</span><span class="p">)),</span>
+        <span class="p">)</span>
+        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"operator_args"</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">operator_args</span><span class="p">))</span>
+        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span>
+            <span class="bp">self</span><span class="p">,</span>
+            <span class="s2">"operator_kwargs"</span><span class="p">,</span>
+            <span class="n">MappingProxyType</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">operator_kwargs</span><span class="p">)),</span>
+        <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">arguments</span><span class="p">:</span> <span class="n">Expression</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Expression</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Apply an Expression-mode operator to one or more Flink expressions.</span>
+
+<span class="sd">        Row-oriented operators must instead be passed to the DataFrame API that</span>
+<span class="sd">        matches their declared call mode.</span>
+<span class="sd">        """</span>
+        <span class="n">call_mode</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">operator_spec</span><span class="o">.</span><span class="n">call_mode</span>
+        <span class="k">if</span> <span class="n">call_mode</span> <span class="o">!=</span> <span class="n">ExtensionScalarFunctionCallMode</span><span class="o">.</span><span class="n">EXPRESSION</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">call_mode</span> <span class="o">==</span> <span class="n">ExtensionScalarFunctionCallMode</span><span class="o">.</span><span class="n">DATAFRAME_MAP</span><span class="p">:</span>
+                <span class="n">expected_usage</span> <span class="o">=</span> <span class="s2">"df.map(operator)"</span>
+            <span class="k">elif</span> <span class="n">call_mode</span> <span class="o">==</span> <span class="n">ExtensionScalarFunctionCallMode</span><span class="o">.</span><span class="n">DATAFRAME_FILTER</span><span class="p">:</span>
+                <span class="n">expected_usage</span> <span class="o">=</span> <span class="s2">"df.filter(operator)"</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">expected_usage</span> <span class="o">=</span> <span class="s2">"the matching DataFrame operation"</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
+                <span class="s2">"Extension operator </span><span class="si">{!r}</span><span class="s2"> is row-oriented; use </span><span class="si">{}</span><span class="s2"> instead."</span>
+                <span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">operator_spec</span><span class="o">.</span><span class="n">operator_fqn</span><span class="p">,</span> <span class="n">expected_usage</span><span class="p">)</span>
+            <span class="p">)</span>
+
+        <span class="n">planning</span> <span class="o">=</span> <span class="n">import_module</span><span class="p">(</span><span class="s2">"pyflink.extension._extension_dataframe_integration"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">cast</span><span class="p">(</span><span class="n">Expression</span><span class="p">,</span> <span class="n">planning</span><span class="o">.</span><span class="n">_apply_extension_expression</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">arguments</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="create_extension_operator_constructor"><a class="viewcode-back" href="../../../reference/pyflink.extension/index.html#pyflink.extension.create_extension_operator_constructor">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">create_extension_operator_constructor</span><span class="p">(</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">provider</span><span class="p">:</span> <span class="n">ExtensionProvider</span><span class="p">,</span>
+    <span class="n">operator_symbol</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="nb">object</span><span class="p">],</span>
+    <span class="n">func_type</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"general"</span><span class="p">,</span>
+    <span class="n">deterministic</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">concurrency</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">batch_size</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">num_gpus</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">gpu_type</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">ExtensionOperator</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Create a signature-aware constructor for one library Extension operator.</span>
+
+<span class="sd">    This is the stable authoring seam used by independently distributed</span>
+<span class="sd">    ``pyflink.extension.&lt;library&gt;`` packages. It validates the selected symbol</span>
+<span class="sd">    and PyFlink execution options on the Driver, but delays construction of the</span>
+<span class="sd">    third-party operator until its Worker adapter is opened.</span>
+<span class="sd">    """</span>
+    <span class="n">operator_fqn</span> <span class="o">=</span> <span class="n">_get_importable_symbol_fqn</span><span class="p">(</span><span class="n">operator_symbol</span><span class="p">)</span>
+    <span class="n">provider</span><span class="o">.</span><span class="n">validate_environment</span><span class="p">()</span>
+    <span class="n">operator_spec</span> <span class="o">=</span> <span class="n">provider</span><span class="o">.</span><span class="n">get_operator_spec</span><span class="p">(</span><span class="n">operator_fqn</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">operator_spec</span><span class="o">.</span><span class="n">operator_fqn</span> <span class="o">!=</span> <span class="n">operator_fqn</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="s2">"Extension Provider </span><span class="si">{!r}</span><span class="s2"> returned a Spec for </span><span class="si">{!r}</span><span class="s2"> while resolving </span><span class="si">{!r}</span><span class="s2">."</span>
+            <span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">provider</span><span class="o">.</span><span class="n">library_name</span><span class="p">,</span> <span class="n">operator_spec</span><span class="o">.</span><span class="n">operator_fqn</span><span class="p">,</span> <span class="n">operator_fqn</span><span class="p">)</span>
+        <span class="p">)</span>
+
+    <span class="n">execution_options</span> <span class="o">=</span> <span class="n">_validate_extension_execution_options</span><span class="p">(</span>
+        <span class="n">operator_kind</span><span class="o">=</span><span class="n">operator_spec</span><span class="o">.</span><span class="n">operator_kind</span><span class="p">,</span>
+        <span class="n">call_mode</span><span class="o">=</span><span class="n">operator_spec</span><span class="o">.</span><span class="n">call_mode</span><span class="p">,</span>
+        <span class="n">supported_func_types</span><span class="o">=</span><span class="nb">getattr</span><span class="p">(</span><span class="n">operator_spec</span><span class="p">,</span> <span class="s2">"supported_func_types"</span><span class="p">,</span> <span class="p">()),</span>
+        <span class="n">func_type</span><span class="o">=</span><span class="n">func_type</span><span class="p">,</span>
+        <span class="n">deterministic</span><span class="o">=</span><span class="n">deterministic</span><span class="p">,</span>
+        <span class="n">concurrency</span><span class="o">=</span><span class="n">concurrency</span><span class="p">,</span>
+        <span class="n">batch_size</span><span class="o">=</span><span class="n">batch_size</span><span class="p">,</span>
+        <span class="n">num_gpus</span><span class="o">=</span><span class="n">num_gpus</span><span class="p">,</span>
+        <span class="n">gpu_type</span><span class="o">=</span><span class="n">gpu_type</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">constructor_signature</span> <span class="o">=</span> <span class="n">operator_spec</span><span class="o">.</span><span class="n">get_constructor_signature</span><span class="p">()</span>
+
+    <span class="nd">@wraps</span><span class="p">(</span><span class="n">operator_symbol</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">bind_operator</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ExtensionOperator</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Bind explicit third-party arguments into a Driver-only operator value."""</span>
+        <span class="n">bound_args</span><span class="p">,</span> <span class="n">bound_kwargs</span> <span class="o">=</span> <span class="n">operator_spec</span><span class="o">.</span><span class="n">bind_arguments</span><span class="p">(</span><span class="n">args</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">ExtensionOperator</span><span class="p">(</span>
+            <span class="n">library_name</span><span class="o">=</span><span class="n">provider</span><span class="o">.</span><span class="n">library_name</span><span class="p">,</span>
+            <span class="n">operator_spec</span><span class="o">=</span><span class="n">operator_spec</span><span class="p">,</span>
+            <span class="n">execution_options</span><span class="o">=</span><span class="n">execution_options</span><span class="p">,</span>
+            <span class="n">operator_args</span><span class="o">=</span><span class="n">bound_args</span><span class="p">,</span>
+            <span class="n">operator_kwargs</span><span class="o">=</span><span class="n">bound_kwargs</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="c1"># ``functools.wraps`` cannot recover parameters hidden by third-party</span>
+    <span class="c1"># ``*args/**kwargs`` constructors. The concrete Spec is the runtime source of</span>
+    <span class="c1"># truth; child-package stubs provide the corresponding static IDE signature.</span>
+    <span class="n">bind_operator</span><span class="o">.</span><span class="n">__signature__</span> <span class="o">=</span> <span class="n">constructor_signature</span>  <span class="c1"># type: ignore[attr-defined]</span>
+    <span class="k">return</span> <span class="n">bind_operator</span></div>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_get_importable_symbol_fqn</span><span class="p">(</span><span class="n">operator_symbol</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="nb">object</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return the FQN of a module-level symbol resolved to the same object."""</span>
+    <span class="n">module_name</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">operator_symbol</span><span class="p">,</span> <span class="s2">"__module__"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="n">qualified_name</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">operator_symbol</span><span class="p">,</span> <span class="s2">"__qualname__"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">module_name</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">qualified_name</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"Extension operator must be an importable Python class or function."</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">module_name</span> <span class="o">==</span> <span class="s2">"__main__"</span> <span class="ow">or</span> <span class="s2">"&lt;locals&gt;"</span> <span class="ow">in</span> <span class="n">qualified_name</span> <span class="ow">or</span> <span class="n">qualified_name</span> <span class="o">==</span> <span class="s2">"&lt;lambda&gt;"</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="s2">"Extension operator </span><span class="si">{!r}</span><span class="s2"> has no stable import path; pass a module-level "</span>
+            <span class="s2">"class or function."</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">qualified_name</span><span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="s2">"."</span> <span class="ow">in</span> <span class="n">qualified_name</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="s2">"Extension Core only supports module-level classes or functions; got </span><span class="si">{!r}</span><span class="s2">."</span>
+            <span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">qualified_name</span><span class="p">)</span>
+        <span class="p">)</span>
+
+    <span class="n">imported_symbol</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">import_module</span><span class="p">(</span><span class="n">module_name</span><span class="p">),</span> <span class="n">qualified_name</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">imported_symbol</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">operator_symbol</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="s2">"Extension operator </span><span class="si">{!r}</span><span class="s2"> does not resolve to the same object when imported."</span>
+            <span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">"</span><span class="si">{}</span><span class="s2">.</span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">module_name</span><span class="p">,</span> <span class="n">qualified_name</span><span class="p">))</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="s2">"</span><span class="si">{}</span><span class="s2">.</span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">module_name</span><span class="p">,</span> <span class="n">qualified_name</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_validate_extension_execution_options</span><span class="p">(</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">operator_kind</span><span class="p">:</span> <span class="n">ExtensionOperatorKind</span><span class="p">,</span>
+    <span class="n">call_mode</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">ExtensionScalarFunctionCallMode</span><span class="p">],</span>
+    <span class="n">supported_func_types</span><span class="p">:</span> <span class="n">Collection</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">func_type</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">deterministic</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+    <span class="n">concurrency</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span>
+    <span class="n">batch_size</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span>
+    <span class="n">num_gpus</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span>
+    <span class="n">gpu_type</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Validate and copy PyFlink-owned execution options for later UDF planning."""</span>
+    <span class="k">if</span> <span class="n">func_type</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"general"</span><span class="p">,</span> <span class="s2">"arrow"</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="s2">"func_type must be one of 'general, arrow', got: </span><span class="si">{!r}</span><span class="s2">."</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">func_type</span><span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">operator_kind</span> <span class="o">==</span> <span class="n">ExtensionOperatorKind</span><span class="o">.</span><span class="n">SCALAR_FUNCTION</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">call_mode</span><span class="p">,</span> <span class="n">ExtensionScalarFunctionCallMode</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"Scalar Extension operator does not define a supported call mode."</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="n">func_type</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">supported_func_types</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"func_type </span><span class="si">{!r}</span><span class="s2"> is not supported by this Extension operator."</span>
+                <span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">func_type</span><span class="p">)</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="n">func_type</span> <span class="o">!=</span> <span class="s2">"arrow"</span> <span class="ow">and</span> <span class="n">batch_size</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"batch_size is only supported for arrow Extension functions."</span>
+            <span class="p">)</span>
+    <span class="k">elif</span> <span class="n">operator_kind</span> <span class="o">==</span> <span class="n">ExtensionOperatorKind</span><span class="o">.</span><span class="n">TABLE_FUNCTION</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">func_type</span> <span class="o">!=</span> <span class="s2">"general"</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"Table Function Extensions only support func_type='general' in phase one."</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="n">batch_size</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"batch_size is not supported for Table Function Extensions in phase one."</span>
+            <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
+            <span class="s2">"Extension operator kind </span><span class="si">{!r}</span><span class="s2"> is reserved for a future release."</span>
+            <span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">operator_kind</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">deterministic</span><span class="p">,</span> <span class="nb">bool</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="s2">"deterministic must be a boolean, got: </span><span class="si">{!r}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">deterministic</span><span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">concurrency</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span>
+        <span class="nb">isinstance</span><span class="p">(</span><span class="n">concurrency</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span>
+        <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">concurrency</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span>
+        <span class="ow">or</span> <span class="n">concurrency</span> <span class="o">&lt;=</span> <span class="mi">0</span>
+    <span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="s2">"concurrency must be a positive integer, got: </span><span class="si">{!r}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">concurrency</span><span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">batch_size</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span>
+        <span class="nb">isinstance</span><span class="p">(</span><span class="n">batch_size</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span>
+        <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">batch_size</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span>
+        <span class="ow">or</span> <span class="n">batch_size</span> <span class="o">&lt;=</span> <span class="mi">0</span>
+    <span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="s2">"batch_size must be a positive integer, got: </span><span class="si">{!r}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">batch_size</span><span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">num_gpus</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span>
+        <span class="nb">isinstance</span><span class="p">(</span><span class="n">num_gpus</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span>
+        <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">num_gpus</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span>
+        <span class="ow">or</span> <span class="n">num_gpus</span> <span class="o">&lt;=</span> <span class="mi">0</span>
+    <span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="s2">"num_gpus must be a positive number, got: </span><span class="si">{!r}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">num_gpus</span><span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">num_gpus</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">gpu_type</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"gpu_type must be specified when num_gpus is set"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"func_type"</span><span class="p">:</span> <span class="n">func_type</span><span class="p">,</span>
+        <span class="s2">"deterministic"</span><span class="p">:</span> <span class="n">deterministic</span><span class="p">,</span>
+        <span class="s2">"concurrency"</span><span class="p">:</span> <span class="n">concurrency</span><span class="p">,</span>
+        <span class="s2">"batch_size"</span><span class="p">:</span> <span class="n">batch_size</span><span class="p">,</span>
+        <span class="s2">"num_gpus"</span><span class="p">:</span> <span class="n">num_gpus</span><span class="p">,</span>
+        <span class="s2">"gpu_type"</span><span class="p">:</span> <span class="n">gpu_type</span><span class="p">,</span>
+    <span class="p">}</span>
+
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"ExtensionOperator"</span><span class="p">,</span>
+    <span class="s2">"ExtensionOperatorKind"</span><span class="p">,</span>
+    <span class="s2">"ExtensionOperatorSpec"</span><span class="p">,</span>
+    <span class="s2">"ExtensionProvider"</span><span class="p">,</span>
+    <span class="s2">"create_extension_operator_constructor"</span><span class="p">,</span>
+    <span class="s2">"ExtensionScalarFunctionCallMode"</span><span class="p">,</span>
+    <span class="s2">"ExtensionScalarFunctionSpec"</span><span class="p">,</span>
+    <span class="s2">"ExtensionTableFunctionSpec"</span><span class="p">,</span>
+<span class="p">]</span>
+</pre></div>
+
+            </article>
+            
+            
+            
+            <footer class="bd-footer-article">
+                <!-- Previous / next buttons -->
+<div class='prev-next-area'>
+</div>
+            </footer>
+            
+          </div>
+          
+          
+          
+            <div class="bd-sidebar-secondary bd-toc">
+              
+<div class="toc-item">
+  
+<div id="searchbox"></div>
+</div>
+
+<div class="toc-item">
+  
+</div>
+
+<div class="toc-item">
+  
+</div>
+
+            </div>
+          
+          
+        </div>
+        <footer class="bd-footer-content">
+          <div class="bd-footer-content__inner">
+            
+          </div>
+        </footer>
+        
+      </main>
+    </div>
+  </div>
+
+  
+    
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../../_static/scripts/pydata-sphinx-theme.js?digest=1e1de1a1873e13ef5536"></script>
+
+  <footer class="bd-footer"><div class="bd-footer__inner container">
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<p class="sphinx-version">
+Created using <a href="http://sphinx-doc.org/">Sphinx</a> 4.5.0.<br>
+</p>
+
+  </div>
+  
+</div>
+  </footer>
+  </body>
+</html>

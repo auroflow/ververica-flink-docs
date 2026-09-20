@@ -1,0 +1,1117 @@
+<!--
+Licensed to the Apache Software Foundation (ASF) under one
+or more contributor license agreements.  See the NOTICE file
+distributed with this work for additional information
+regarding copyright ownership.  The ASF licenses this file
+to you under the Apache License, Version 2.0 (the
+"License"); you may not use this file except in compliance
+with the License.  You may obtain a copy of the License at
+
+  http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing,
+software distributed under the License is distributed on an
+"AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+KIND, either express or implied.  See the License for the
+specific language governing permissions and limitations
+under the License.
+-->
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>pyflink.dataframe.convert &#8212; PyFlink 11.9.0 documentation</title>
+  <script>
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=1e1de1a1873e13ef5536" rel="stylesheet">
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=1e1de1a1873e13ef5536" rel="stylesheet">
+
+  
+  <link rel="stylesheet"
+    href="../../../_static/vendor/fontawesome/6.1.2/css/all.min.css">
+  <link rel="preload" as="font" type="font/woff2" crossorigin
+    href="../../../_static/vendor/fontawesome/6.1.2/webfonts/fa-solid-900.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin
+    href="../../../_static/vendor/fontawesome/6.1.2/webfonts/fa-brands-400.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin
+    href="../../../_static/vendor/fontawesome/6.1.2/webfonts/fa-regular-400.woff2">
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=1e1de1a1873e13ef5536">
+
+    <script data-url_root="../../../" id="documentation_options" src="../../../_static/documentation_options.js"></script>
+    <script src="../../../_static/jquery.js"></script>
+    <script src="../../../_static/underscore.js"></script>
+    <script src="../../../_static/doctools.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/pyflink/dataframe/convert';</script>
+    <link rel="shortcut icon" href="../../../_static/navbar-brand-logo.jpg"/>
+
+    <link rel="search" title="Search" href="../../../search.html" />
+<script src="_static/pyflink.js" ></script>
+<link rel="stylesheet" href="_static/pyflink.css" type="text/css" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="docsearch:language" content="None">
+  </head>
+  
+  
+  <body data-spy="scroll" data-target="#bd-toc-nav" data-offset="180" data-default-mode="">
+
+  
+  <input type="checkbox" class="sidebar-toggle" name="__primary" id="__primary">
+  <label class="overlay overlay-primary" for="__primary"></label>
+
+  
+  <input type="checkbox" class="sidebar-toggle" name="__secondary" id="__secondary">
+  <label class="overlay overlay-secondary" for="__secondary"></label>
+
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+      
+<form class="bd-search d-flex align-items-center" action="../../../search.html" method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search" class="form-control" name="q" id="search-input" placeholder="Search the docs ..." aria-label="Search the docs ..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+    </div>
+  </div>
+
+  
+  <nav class="bd-header navbar navbar-expand-lg bd-navbar" id="navbar-main"><div class="bd-header__inner bd-page-width">
+  <label class="sidebar-toggle primary-toggle" for="__primary">
+      <span class="fa-solid fa-bars"></span>
+  </label>
+  <div id="navbar-start">
+    
+    
+  
+
+
+<a class="navbar-brand logo" href="../../../index.html">
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <img src="../../../_static/navbar-brand-logo.jpg" class="logo__image only-light" alt="Logo image">
+    <img src="../../../_static/navbar-brand-logo.jpg" class="logo__image only-dark" alt="Logo image">
+  
+  
+</a>
+    
+  </div>
+
+  
+  <div class="col-lg-9 navbar-header-items">
+    <div id="navbar-center" class="mr-auto">
+      
+      <div class="navbar-center-item">
+        <nav class="navbar-nav">
+    <p class="sidebar-header-items__title" role="heading" aria-level="1" aria-label="Site Navigation">
+        Site Navigation
+    </p>
+    <ul id="navbar-main-elements" class="navbar-nav">
+        
+                <li class="nav-item">
+                    <a class="nav-link" href="../../../reference/index.html">
+                        API Reference
+                    </a>
+                </li>
+                
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../../../examples/index.html">
+                        Examples
+                    </a>
+                </li>
+                
+    </ul>
+</nav>
+      </div>
+      
+    </div>
+
+    <div id="navbar-end">
+      <div class="navbar-end-item navbar-end__search-button-container">
+        
+<button class="btn btn-sm navbar-btn search-button search-button__button" title="Search" data-toggle="tooltip">
+  <i class="fa-solid fa-magnifying-glass"></i>
+</button>
+      </div>
+      
+      <div class="navbar-end-item">
+        <span class="theme-switch-button btn btn-sm btn-outline-primary navbar-btn rounded-circle" title="light/dark" data-toggle="tooltip">
+    <a class="theme-switch" data-mode="light"><i class="fa-solid fa-sun"></i></a>
+    <a class="theme-switch" data-mode="dark"><i class="fa-regular fa-moon"></i></a>
+    <a class="theme-switch" data-mode="auto"><i class="fa-solid fa-circle-half-stroke"></i></a>
+</span>
+      </div>
+      
+      <div class="navbar-end-item">
+        <ul id="navbar-icon-links" class="navbar-nav" aria-label="Icon Links">
+      </ul>
+      </div>
+      
+    </div>
+  </div>
+
+
+  
+  <div class="search-button-container--mobile">
+<button class="btn btn-sm navbar-btn search-button search-button__button" title="Search" data-toggle="tooltip">
+  <i class="fa-solid fa-magnifying-glass"></i>
+</button>
+  </div>
+
+  
+  <label class="sidebar-toggle secondary-toggle" for="__secondary">
+      <span class="fa-solid fa-outdent"></span>
+  </label>
+  
+
+</div>
+  </nav>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      <div class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+      
+      <div class="navbar-center-item">
+        <nav class="navbar-nav">
+    <p class="sidebar-header-items__title" role="heading" aria-level="1" aria-label="Site Navigation">
+        Site Navigation
+    </p>
+    <ul id="navbar-main-elements" class="navbar-nav">
+        
+                <li class="nav-item">
+                    <a class="nav-link" href="../../../reference/index.html">
+                        API Reference
+                    </a>
+                </li>
+                
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../../../examples/index.html">
+                        Examples
+                    </a>
+                </li>
+                
+    </ul>
+</nav>
+      </div>
+      
+      </div>
+    
+
+    
+    
+    <div class="sidebar-header-items__end">
+      
+      <div class="navbar-end-item">
+        <span class="theme-switch-button btn btn-sm btn-outline-primary navbar-btn rounded-circle" title="light/dark" data-toggle="tooltip">
+    <a class="theme-switch" data-mode="light"><i class="fa-solid fa-sun"></i></a>
+    <a class="theme-switch" data-mode="dark"><i class="fa-regular fa-moon"></i></a>
+    <a class="theme-switch" data-mode="auto"><i class="fa-solid fa-circle-half-stroke"></i></a>
+</span>
+      </div>
+      
+      <div class="navbar-end-item">
+        <ul id="navbar-icon-links" class="navbar-nav" aria-label="Icon Links">
+      </ul>
+      </div>
+      
+    </div>
+    
+  </div>
+
+  
+
+  
+  <div class="sidebar-end-items sidebar-primary__section">
+    <div class="sidebar-end-items__item">
+    </div>
+  </div>
+
+      </div>
+      <main class="bd-main">
+        
+        
+        <div class="bd-content">
+          <div class="bd-article-container">
+            
+            <div class="bd-header-article">
+                
+            </div>
+            
+            
+            <article class="bd-article" role="main">
+              
+  <h1>Source code for pyflink.dataframe.convert</h1><div class="highlight"><pre>
+<span></span><span class="c1">################################################################################</span>
+<span class="c1">#  Licensed to the Apache Software Foundation (ASF) under one</span>
+<span class="c1">#  or more contributor license agreements.  See the NOTICE file</span>
+<span class="c1">#  distributed with this work for additional information</span>
+<span class="c1">#  regarding copyright ownership.  The ASF licenses this file</span>
+<span class="c1">#  to you under the Apache License, Version 2.0 (the</span>
+<span class="c1">#  "License"); you may not use this file except in compliance</span>
+<span class="c1">#  with the License.  You may obtain a copy of the License at</span>
+<span class="c1">#</span>
+<span class="c1">#      http://www.apache.org/licenses/LICENSE-2.0</span>
+<span class="c1">#</span>
+<span class="c1">#  Unless required by applicable law or agreed to in writing, software</span>
+<span class="c1">#  distributed under the License is distributed on an "AS IS" BASIS,</span>
+<span class="c1">#  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+<span class="c1">#  See the License for the specific language governing permissions and</span>
+<span class="c1"># limitations under the License.</span>
+<span class="c1">################################################################################</span>
+
+<span class="sd">"""</span>
+<span class="sd">Conversion utilities for creating DataFrame from Python objects.</span>
+<span class="sd">"""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">builtins</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">Any</span><span class="p">,</span> <span class="n">Collection</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">,</span> <span class="n">Union</span><span class="p">,</span>
+                    <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">cast</span><span class="p">)</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyflink.dataframe.context</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_or_create_table_environment</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyflink.dataframe.dataframe</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataFrame</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyflink.table</span><span class="w"> </span><span class="kn">import</span> <span class="n">Schema</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyflink.table.types</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">_create_converter</span><span class="p">,</span>
+    <span class="n">_create_type_verifier</span><span class="p">,</span>
+    <span class="n">_infer_schema_from_data</span><span class="p">,</span>
+    <span class="n">_has_nulltype</span><span class="p">,</span>
+    <span class="n">DataType</span><span class="p">,</span>
+    <span class="n">DataTypes</span><span class="p">,</span>
+    <span class="n">from_arrow_type</span><span class="p">,</span>
+    <span class="n">LocalZonedTimestampType</span><span class="p">,</span>
+    <span class="n">RowField</span><span class="p">,</span>
+    <span class="n">RowType</span><span class="p">,</span>
+    <span class="n">TimestampType</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">pyflink.table</span><span class="w"> </span><span class="kn">import</span> <span class="n">Table</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"from_dict"</span><span class="p">,</span> <span class="s2">"from_records"</span><span class="p">,</span> <span class="s2">"from_table"</span><span class="p">,</span> <span class="s2">"from_pandas"</span><span class="p">,</span> <span class="s2">"from_arrow"</span><span class="p">,</span> <span class="s2">"range"</span><span class="p">]</span>
+
+
+<span class="n">_SCALAR_SEQUENCE_TYPES</span> <span class="o">=</span> <span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">,</span> <span class="nb">bytearray</span><span class="p">,</span> <span class="nb">memoryview</span><span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_RecordType</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+    <span class="n">NAMED_TUPLE</span> <span class="o">=</span> <span class="s2">"named_tuple"</span>
+    <span class="n">MAPPING</span> <span class="o">=</span> <span class="s2">"mapping"</span>
+    <span class="n">SEQUENCE</span> <span class="o">=</span> <span class="s2">"sequence"</span>
+
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_record</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">record</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"_RecordType"</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span>
+            <span class="nb">getattr</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="s2">"_fields"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="nb">tuple</span>
+        <span class="p">):</span>
+            <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">NAMED_TUPLE</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">):</span>
+            <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">MAPPING</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span>
+            <span class="n">record</span><span class="p">,</span> <span class="n">_SCALAR_SEQUENCE_TYPES</span>
+        <span class="p">):</span>
+            <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">SEQUENCE</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
+            <span class="s2">"record must be a mapping or a sequence of values, "</span>
+            <span class="s2">"such as a list or tuple"</span>
+        <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">validate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">record</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">record_type</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">from_record</span><span class="p">(</span><span class="n">record</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">TypeError</span><span class="p">:</span>
+            <span class="n">record_type</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="k">if</span> <span class="n">record_type</span> <span class="ow">is</span> <span class="bp">self</span><span class="p">:</span>
+            <span class="k">return</span>
+        <span class="c1"># Treat named tuples as tuples when validating sequence records.</span>
+        <span class="k">if</span> <span class="bp">self</span> <span class="ow">is</span> <span class="n">_RecordType</span><span class="o">.</span><span class="n">SEQUENCE</span> <span class="ow">and</span> <span class="n">record_type</span> <span class="ow">is</span> <span class="n">_RecordType</span><span class="o">.</span><span class="n">NAMED_TUPLE</span><span class="p">:</span>
+            <span class="k">return</span>
+
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"record must be a </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">value</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'_'</span><span class="p">,</span><span class="w"> </span><span class="s1">' '</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">field_names</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">record</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Collection</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="bp">self</span> <span class="ow">is</span> <span class="n">_RecordType</span><span class="o">.</span><span class="n">NAMED_TUPLE</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">cast</span><span class="p">(</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="s2">"_fields"</span><span class="p">))</span>
+        <span class="k">if</span> <span class="bp">self</span> <span class="ow">is</span> <span class="n">_RecordType</span><span class="o">.</span><span class="n">MAPPING</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">cast</span><span class="p">(</span><span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">record</span><span class="p">)</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"sequence records do not have named fields"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">normalize_record</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">record</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+        <span class="n">schema</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+        <span class="n">require_exact_fields</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="bp">self</span> <span class="ow">is</span> <span class="n">_RecordType</span><span class="o">.</span><span class="n">SEQUENCE</span><span class="p">:</span>
+            <span class="n">row</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">record</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">require_exact_fields</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">row</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">schema</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"record has </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">row</span><span class="p">)</span><span class="si">}</span><span class="s2"> values but schema has </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">schema</span><span class="p">)</span><span class="si">}</span><span class="s2"> fields"</span>
+                <span class="p">)</span>
+            <span class="k">return</span> <span class="n">row</span>
+        <span class="n">record_fields</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">field_names</span><span class="p">(</span><span class="n">record</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">schema</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">record_fields</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"record is missing schema field </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">require_exact_fields</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">record_fields</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">schema</span><span class="p">):</span>
+            <span class="n">extra_fields</span> <span class="o">=</span> <span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">record_fields</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">schema</span><span class="p">]</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"record has fields not present in schema: </span><span class="si">{</span><span class="n">extra_fields</span><span class="si">!r}</span><span class="s2">"</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span> <span class="ow">is</span> <span class="n">_RecordType</span><span class="o">.</span><span class="n">MAPPING</span><span class="p">:</span>
+            <span class="n">field_values</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">record</span><span class="p">)</span>
+            <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">field_values</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">schema</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">schema</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_validate_schema</span><span class="p">(</span><span class="n">schema</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">schema</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">any</span><span class="p">(</span><span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">schema</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"schema must be a list of strings"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">schema</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"schema must not be empty"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="ow">not</span> <span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">schema</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"schema field names must not be empty"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">schema</span><span class="p">))</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">schema</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"schema field names must be unique"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_validate_watermark</span><span class="p">(</span><span class="n">watermark</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]:</span>
+    <span class="k">if</span> <span class="n">watermark</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">watermark</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">watermark</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"watermark must be a tuple of (column, expression)"</span><span class="p">)</span>
+
+    <span class="n">column_name</span><span class="p">,</span> <span class="n">watermark_expr</span> <span class="o">=</span> <span class="n">watermark</span>
+    <span class="k">if</span> <span class="p">(</span>
+        <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">column_name</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span>
+        <span class="ow">or</span> <span class="ow">not</span> <span class="n">column_name</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">watermark_expr</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span>
+        <span class="ow">or</span> <span class="ow">not</span> <span class="n">watermark_expr</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"watermark column and expression must be non-empty strings"</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">watermark</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_build_table_schema</span><span class="p">(</span><span class="n">row_type</span><span class="p">:</span> <span class="n">RowType</span><span class="p">,</span>
+                        <span class="n">watermark</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Schema</span><span class="p">]:</span>
+    <span class="n">watermark</span> <span class="o">=</span> <span class="n">_validate_watermark</span><span class="p">(</span><span class="n">watermark</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">watermark</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="n">row_type</span> <span class="o">=</span> <span class="n">_normalize_watermark_row_type</span><span class="p">(</span><span class="n">row_type</span><span class="p">,</span> <span class="n">watermark</span><span class="p">)</span>
+    <span class="n">builder</span> <span class="o">=</span> <span class="n">Schema</span><span class="o">.</span><span class="n">new_builder</span><span class="p">()</span><span class="o">.</span><span class="n">from_row_data_type</span><span class="p">(</span><span class="n">row_type</span><span class="p">)</span>
+    <span class="n">builder</span><span class="o">.</span><span class="n">watermark</span><span class="p">(</span><span class="o">*</span><span class="n">watermark</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">builder</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_normalize_watermark_row_type</span><span class="p">(</span><span class="n">row_type</span><span class="p">:</span> <span class="n">RowType</span><span class="p">,</span> <span class="n">watermark</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">RowType</span><span class="p">:</span>
+    <span class="n">column_name</span> <span class="o">=</span> <span class="n">watermark</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">matching</span> <span class="o">=</span> <span class="p">[</span><span class="n">field</span> <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="n">row_type</span><span class="o">.</span><span class="n">fields</span> <span class="k">if</span> <span class="n">field</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="n">column_name</span><span class="p">]</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">matching</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"watermark column </span><span class="si">{</span><span class="n">column_name</span><span class="si">!r}</span><span class="s2"> is not present in data"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">matching</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">data_type</span><span class="p">,</span> <span class="p">(</span><span class="n">TimestampType</span><span class="p">,</span> <span class="n">LocalZonedTimestampType</span><span class="p">)):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"watermark column </span><span class="si">{</span><span class="n">column_name</span><span class="si">!r}</span><span class="s2"> must have a timestamp type"</span><span class="p">)</span>
+    <span class="n">fields</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">changed</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="n">row_type</span><span class="o">.</span><span class="n">fields</span><span class="p">:</span>
+        <span class="n">data_type</span> <span class="o">=</span> <span class="n">field</span><span class="o">.</span><span class="n">data_type</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="n">field</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="n">column_name</span>
+            <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data_type</span><span class="p">,</span> <span class="p">(</span><span class="n">TimestampType</span><span class="p">,</span> <span class="n">LocalZonedTimestampType</span><span class="p">))</span>
+            <span class="ow">and</span> <span class="n">data_type</span><span class="o">.</span><span class="n">precision</span> <span class="o">!=</span> <span class="mi">3</span>
+        <span class="p">):</span>
+            <span class="n">data_type</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="n">data_type</span><span class="p">)(</span><span class="mi">3</span><span class="p">,</span> <span class="n">data_type</span><span class="o">.</span><span class="n">_nullable</span><span class="p">)</span>
+            <span class="n">changed</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="n">fields</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">RowField</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">data_type</span><span class="p">,</span> <span class="n">field</span><span class="o">.</span><span class="n">description</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">RowType</span><span class="p">(</span><span class="n">fields</span><span class="p">,</span> <span class="n">row_type</span><span class="o">.</span><span class="n">_nullable</span><span class="p">)</span> <span class="k">if</span> <span class="n">changed</span> <span class="k">else</span> <span class="n">row_type</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_from_rows</span><span class="p">(</span>
+    <span class="n">rows</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Any</span><span class="p">],</span>
+    <span class="n">schema</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="n">RowType</span><span class="p">,</span> <span class="n">DataType</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]]],</span>
+    <span class="n">watermark</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]],</span>
+    <span class="n">row_type</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">RowType</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DataFrame</span><span class="p">:</span>
+    <span class="n">scalar_type</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">row_type</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">schema</span><span class="p">,</span> <span class="n">RowType</span><span class="p">):</span>
+            <span class="n">row_type</span> <span class="o">=</span> <span class="n">schema</span>
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">schema</span><span class="p">,</span> <span class="n">DataType</span><span class="p">):</span>
+            <span class="n">scalar_type</span> <span class="o">=</span> <span class="n">schema</span>
+            <span class="n">row_type</span> <span class="o">=</span> <span class="n">RowType</span><span class="p">()</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"value"</span><span class="p">,</span> <span class="n">schema</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">row_type</span> <span class="o">=</span> <span class="n">_infer_schema_from_data</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="n">schema</span><span class="p">)</span>
+            <span class="n">converter</span> <span class="o">=</span> <span class="n">_create_converter</span><span class="p">(</span><span class="n">row_type</span><span class="p">)</span>
+            <span class="n">rows</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="n">converter</span><span class="p">,</span> <span class="n">rows</span><span class="p">))</span>
+
+    <span class="k">if</span> <span class="n">watermark</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">row_type</span> <span class="o">=</span> <span class="n">_normalize_watermark_row_type</span><span class="p">(</span><span class="n">row_type</span><span class="p">,</span> <span class="n">watermark</span><span class="p">)</span>
+    <span class="n">verify_row</span> <span class="o">=</span> <span class="n">_create_type_verifier</span><span class="p">(</span><span class="n">scalar_type</span> <span class="ow">or</span> <span class="n">row_type</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
+        <span class="n">verify_row</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+    <span class="n">sql_rows</span> <span class="o">=</span> <span class="p">[</span><span class="n">row_type</span><span class="o">.</span><span class="n">to_sql_type</span><span class="p">(</span><span class="n">row</span><span class="p">)</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">]</span>
+    <span class="n">table_schema</span> <span class="o">=</span> <span class="n">_build_table_schema</span><span class="p">(</span><span class="n">row_type</span><span class="p">,</span> <span class="n">watermark</span><span class="p">)</span>
+    <span class="n">t_env</span> <span class="o">=</span> <span class="n">get_or_create_table_environment</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">DataFrame</span><span class="p">(</span><span class="n">t_env</span><span class="o">.</span><span class="n">_from_elements</span><span class="p">(</span><span class="n">sql_rows</span><span class="p">,</span> <span class="n">row_type</span><span class="p">,</span> <span class="n">table_schema</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_row_type_from_pandas</span><span class="p">(</span><span class="n">pdf</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">schema</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">RowType</span><span class="p">:</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">pyarrow</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pa</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">pyarrow_hotfix</span>  <span class="c1"># noqa # pylint: disable=unused-import</span>
+
+    <span class="n">arrow_schema</span> <span class="o">=</span> <span class="n">pa</span><span class="o">.</span><span class="n">Schema</span><span class="o">.</span><span class="n">from_pandas</span><span class="p">(</span><span class="n">pdf</span><span class="p">,</span> <span class="n">preserve_index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">schema</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">schema</span><span class="p">,</span> <span class="n">RowType</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">schema</span>
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">schema</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">))</span> <span class="ow">and</span> <span class="n">schema</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">schema</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="nb">str</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">RowType</span><span class="p">(</span>
+                <span class="p">[</span><span class="n">RowField</span><span class="p">(</span><span class="n">field_name</span><span class="p">,</span> <span class="n">from_arrow_type</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">type</span><span class="p">,</span> <span class="n">field</span><span class="o">.</span><span class="n">nullable</span><span class="p">))</span>
+                 <span class="k">for</span> <span class="n">field_name</span><span class="p">,</span> <span class="n">field</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">schema</span><span class="p">,</span> <span class="n">arrow_schema</span><span class="p">)])</span>
+        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">schema</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">))</span> <span class="ow">and</span> <span class="n">schema</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">schema</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">DataType</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">RowType</span><span class="p">(</span>
+                <span class="p">[</span><span class="n">RowField</span><span class="p">(</span><span class="n">field_name</span><span class="p">,</span> <span class="n">field_type</span><span class="p">)</span> <span class="k">for</span> <span class="n">field_name</span><span class="p">,</span> <span class="n">field_type</span>
+                 <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">arrow_schema</span><span class="o">.</span><span class="n">names</span><span class="p">,</span> <span class="n">schema</span><span class="p">)])</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"Unsupported schema type, it could only be of RowType, a "</span>
+                            <span class="s2">"list of str or a list of DataType, got </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="n">schema</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">RowType</span><span class="p">([</span><span class="n">RowField</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">from_arrow_type</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">type</span><span class="p">,</span> <span class="n">field</span><span class="o">.</span><span class="n">nullable</span><span class="p">))</span>
+                    <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="n">arrow_schema</span><span class="p">])</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_pandas_scalar_to_python</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">bool</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">isna</span><span class="p">(</span><span class="n">value</span><span class="p">)):</span>
+            <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>
+        <span class="k">pass</span>
+
+    <span class="n">to_pydatetime</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="s2">"to_pydatetime"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">to_pydatetime</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">to_pydatetime</span><span class="p">()</span>
+
+    <span class="n">to_pytimedelta</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="s2">"to_pytimedelta"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">to_pytimedelta</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">to_pytimedelta</span><span class="p">()</span>
+
+    <span class="n">item</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="s2">"item"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">item</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">item</span><span class="p">()</span>
+        <span class="k">except</span> <span class="p">(</span><span class="ne">AttributeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">value</span>
+
+    <span class="k">return</span> <span class="n">value</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_pandas_rows_to_python</span><span class="p">(</span><span class="n">pdf</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="o">...</span><span class="p">]]:</span>
+    <span class="k">return</span> <span class="p">[</span>
+        <span class="nb">tuple</span><span class="p">(</span><span class="n">_pandas_scalar_to_python</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">row</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">pdf</span><span class="o">.</span><span class="n">itertuples</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+    <span class="p">]</span>
+
+
+<div class="viewcode-block" id="from_table"><a class="viewcode-back" href="../../../reference/pyflink.dataframe/api/pyflink.dataframe.from_table.html#pyflink.dataframe.from_table">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">from_table</span><span class="p">(</span><span class="n">table</span><span class="p">:</span> <span class="s2">"Table"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Create a DataFrame from a PyFlink Table.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        table: The PyFlink Table to wrap.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        A new DataFrame instance.</span>
+
+<span class="sd">    Example::</span>
+<span class="sd">        &gt;&gt;&gt; import pyflink.dataframe as pf</span>
+<span class="sd">        &gt;&gt;&gt; table = t_env.from_elements([(1, 'a')], ['id', 'name'])</span>
+<span class="sd">        &gt;&gt;&gt; df = pf.from_table(table)</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">pyflink.table</span><span class="w"> </span><span class="kn">import</span> <span class="n">Table</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">Table</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"table must be a pyflink.table.Table"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">DataFrame</span><span class="p">(</span><span class="n">table</span><span class="p">)</span></div>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_resolve_column_names</span><span class="p">(</span>
+    <span class="n">input_names</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">schema</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">schema</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">):</span>
+        <span class="n">schema</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">schema</span><span class="p">)</span>
+    <span class="n">column_names</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">input_names</span><span class="p">)</span> <span class="k">if</span> <span class="n">schema</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">schema</span>
+    <span class="k">if</span> <span class="p">(</span>
+        <span class="n">schema</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+        <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">schema</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span>
+        <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">schema</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">input_names</span><span class="p">)</span>
+    <span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"schema has </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">schema</span><span class="p">)</span><span class="si">}</span><span class="s2"> fields but data has "</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">input_names</span><span class="p">)</span><span class="si">}</span><span class="s2"> columns"</span>
+        <span class="p">)</span>
+    <span class="n">_validate_schema</span><span class="p">(</span><span class="n">column_names</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">column_names</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_normalize_pandas_column_name</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Normalize a pandas column label to the corresponding Arrow field name."""</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">name</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">name</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">_normalize_pandas_column_name</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">name</span><span class="p">))</span>
+    <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="from_pandas"><a class="viewcode-back" href="../../../reference/pyflink.dataframe/api/pyflink.dataframe.from_pandas.html#pyflink.dataframe.from_pandas">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">from_pandas</span><span class="p">(</span>
+    <span class="n">pdf</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+    <span class="n">schema</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">watermark</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Create a DataFrame from a pandas DataFrame.</span>
+
+<span class="sd">    Types are inferred from the Arrow representation of the pandas columns. An explicit ``schema``</span>
+<span class="sd">    renames columns positionally and must contain exactly one unique, non-empty name per input</span>
+<span class="sd">    column. Empty inputs are supported when their pandas dtypes can be converted to Flink types.</span>
+<span class="sd">    Timezone-aware timestamps are represented as ``TIMESTAMP`` in the TableEnvironment's</span>
+<span class="sd">    configured local timezone; timezone-naive timestamps are unchanged.</span>
+
+<span class="sd">    ``watermark`` declares an event-time column and its SQL watermark expression. The selected</span>
+<span class="sd">    column must have a timestamp-compatible type. Its precision is normalized to milliseconds;</span>
+<span class="sd">    values with finer precision are truncated to ``TIMESTAMP(3)``.</span>
+
+<span class="sd">    :param pdf: pandas DataFrame to convert.</span>
+<span class="sd">    :param schema: Optional list of positional result column names.</span>
+<span class="sd">    :param watermark: Optional ``(column, expression)`` watermark declaration.</span>
+<span class="sd">    :return: A DataFrame containing the pandas rows.</span>
+<span class="sd">    :raises TypeError: If the input, schema, watermark, or inferred types are invalid.</span>
+<span class="sd">    :raises ValueError: If schema width or watermark column requirements are not met.</span>
+
+<span class="sd">    Example::</span>
+
+<span class="sd">        &gt;&gt;&gt; import pandas as pd</span>
+<span class="sd">        &gt;&gt;&gt; import pyflink.dataframe as pf</span>
+<span class="sd">        &gt;&gt;&gt; pdf = pd.DataFrame({"identifier": [1, 2], "name": ["Alice", "Bob"]})</span>
+<span class="sd">        &gt;&gt;&gt; dataframe = pf.from_pandas(pdf, schema=["id", "name"])</span>
+<span class="sd">        &gt;&gt;&gt; events = pf.from_pandas(</span>
+<span class="sd">        ...     pd.DataFrame({"ts": pd.to_datetime(["2026-01-01T00:00:00Z"])}),</span>
+<span class="sd">        ...     watermark=("ts", "ts - INTERVAL '5' SECOND"),</span>
+<span class="sd">        ... )</span>
+
+<span class="sd">    """</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">pdf</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"data must be a pandas.DataFrame, but was </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">pdf</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">)</span>
+
+    <span class="c1"># Keep release's explicit Table data-type schemas and extension-type conversion.</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">schema</span><span class="p">,</span> <span class="n">RowType</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span>
+        <span class="nb">isinstance</span><span class="p">(</span><span class="n">schema</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">))</span> <span class="ow">and</span> <span class="n">schema</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">schema</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">DataType</span><span class="p">)</span>
+    <span class="p">):</span>
+        <span class="k">if</span> <span class="n">watermark</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">DataFrame</span><span class="p">(</span><span class="n">get_or_create_table_environment</span><span class="p">()</span><span class="o">.</span><span class="n">from_pandas</span><span class="p">(</span><span class="n">pdf</span><span class="p">,</span> <span class="n">schema</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">_from_rows</span><span class="p">(</span><span class="n">_pandas_rows_to_python</span><span class="p">(</span><span class="n">pdf</span><span class="p">),</span> <span class="n">schema</span><span class="p">,</span> <span class="n">watermark</span><span class="p">,</span>
+                          <span class="n">_row_type_from_pandas</span><span class="p">(</span><span class="n">pdf</span><span class="p">,</span> <span class="n">schema</span><span class="p">))</span>
+
+    <span class="kn">import</span><span class="w"> </span><span class="nn">pyarrow</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pa</span>
+
+    <span class="n">input_names</span> <span class="o">=</span> <span class="p">[</span><span class="n">_normalize_pandas_column_name</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">pdf</span><span class="o">.</span><span class="n">columns</span><span class="p">]</span>
+    <span class="n">arrow_pdf</span> <span class="o">=</span> <span class="n">pdf</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">deep</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">arrow_pdf</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="sa">f</span><span class="s2">"__pyflink_dataframe_column_</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">builtins</span><span class="o">.</span><span class="n">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">input_names</span><span class="p">))</span>
+    <span class="p">]</span>
+    <span class="k">return</span> <span class="n">from_arrow</span><span class="p">(</span>
+        <span class="n">pa</span><span class="o">.</span><span class="n">Table</span><span class="o">.</span><span class="n">from_pandas</span><span class="p">(</span><span class="n">arrow_pdf</span><span class="p">,</span> <span class="n">preserve_index</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+        <span class="n">schema</span><span class="o">=</span><span class="n">input_names</span> <span class="k">if</span> <span class="n">schema</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">schema</span><span class="p">,</span>
+        <span class="n">watermark</span><span class="o">=</span><span class="n">watermark</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_normalize_arrow_input_type</span><span class="p">(</span><span class="n">arrow_type</span><span class="p">):</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">pyarrow</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pa</span>
+
+    <span class="k">if</span> <span class="n">pa</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">is_dictionary</span><span class="p">(</span><span class="n">arrow_type</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">_normalize_arrow_input_type</span><span class="p">(</span><span class="n">arrow_type</span><span class="o">.</span><span class="n">value_type</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">pa</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">is_decimal128</span><span class="p">(</span><span class="n">arrow_type</span><span class="p">)</span> <span class="ow">or</span> <span class="n">pa</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">is_decimal256</span><span class="p">(</span><span class="n">arrow_type</span><span class="p">):</span>
+        <span class="c1"># Flink requires nonnegative scales; retain room for the implied trailing zeros.</span>
+        <span class="n">scale</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="mi">38</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">arrow_type</span><span class="o">.</span><span class="n">scale</span><span class="p">))</span>
+        <span class="n">precision</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="mi">38</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="n">scale</span><span class="p">,</span> <span class="n">arrow_type</span><span class="o">.</span><span class="n">precision</span> <span class="o">+</span> <span class="n">scale</span> <span class="o">-</span> <span class="n">arrow_type</span><span class="o">.</span><span class="n">scale</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">pa</span><span class="o">.</span><span class="n">decimal128</span><span class="p">(</span><span class="n">precision</span><span class="p">,</span> <span class="n">scale</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">pa</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">is_large_string</span><span class="p">(</span><span class="n">arrow_type</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">pa</span><span class="o">.</span><span class="n">string</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">pa</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">is_large_binary</span><span class="p">(</span><span class="n">arrow_type</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">pa</span><span class="o">.</span><span class="n">binary</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">pa</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">is_fixed_size_binary</span><span class="p">(</span><span class="n">arrow_type</span><span class="p">)</span> <span class="ow">and</span> <span class="n">arrow_type</span><span class="o">.</span><span class="n">byte_width</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">pa</span><span class="o">.</span><span class="n">binary</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">pa</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">is_date64</span><span class="p">(</span><span class="n">arrow_type</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">pa</span><span class="o">.</span><span class="n">date32</span><span class="p">()</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">pa</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">is_list</span><span class="p">(</span><span class="n">arrow_type</span><span class="p">)</span> <span class="ow">or</span> <span class="n">pa</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">is_large_list</span><span class="p">(</span><span class="n">arrow_type</span><span class="p">)</span>
+            <span class="ow">or</span> <span class="n">pa</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">is_fixed_size_list</span><span class="p">(</span><span class="n">arrow_type</span><span class="p">)):</span>
+        <span class="n">field</span> <span class="o">=</span> <span class="n">arrow_type</span><span class="o">.</span><span class="n">value_field</span>
+        <span class="k">return</span> <span class="n">pa</span><span class="o">.</span><span class="n">list_</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">with_type</span><span class="p">(</span><span class="n">_normalize_arrow_input_type</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">type</span><span class="p">)))</span>
+    <span class="k">if</span> <span class="n">pa</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">is_struct</span><span class="p">(</span><span class="n">arrow_type</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">pa</span><span class="o">.</span><span class="n">struct</span><span class="p">([</span>
+            <span class="n">field</span><span class="o">.</span><span class="n">with_type</span><span class="p">(</span><span class="n">_normalize_arrow_input_type</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">type</span><span class="p">))</span> <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="n">arrow_type</span><span class="p">])</span>
+    <span class="k">if</span> <span class="n">pa</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">is_map</span><span class="p">(</span><span class="n">arrow_type</span><span class="p">):</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="n">arrow_type</span><span class="o">.</span><span class="n">key_field</span>
+        <span class="n">item</span> <span class="o">=</span> <span class="n">arrow_type</span><span class="o">.</span><span class="n">item_field</span>
+        <span class="k">return</span> <span class="n">pa</span><span class="o">.</span><span class="n">map_</span><span class="p">(</span><span class="n">key</span><span class="o">.</span><span class="n">with_type</span><span class="p">(</span><span class="n">_normalize_arrow_input_type</span><span class="p">(</span><span class="n">key</span><span class="o">.</span><span class="n">type</span><span class="p">)),</span>
+                       <span class="n">item</span><span class="o">.</span><span class="n">with_type</span><span class="p">(</span><span class="n">_normalize_arrow_input_type</span><span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">type</span><span class="p">)),</span>
+                       <span class="n">keys_sorted</span><span class="o">=</span><span class="n">arrow_type</span><span class="o">.</span><span class="n">equals</span><span class="p">(</span><span class="n">pa</span><span class="o">.</span><span class="n">map_</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">item</span><span class="p">,</span> <span class="n">keys_sorted</span><span class="o">=</span><span class="kc">True</span><span class="p">)))</span>
+    <span class="k">return</span> <span class="n">arrow_type</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_cast_arrow_input_array</span><span class="p">(</span><span class="n">array</span><span class="p">,</span> <span class="n">arrow_type</span><span class="p">):</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">pyarrow</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pa</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">pyarrow.compute</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pc</span>
+
+    <span class="k">if</span> <span class="n">pa</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">is_date64</span><span class="p">(</span><span class="n">array</span><span class="o">.</span><span class="n">type</span><span class="p">):</span>
+        <span class="c1"># Timestamp-to-date conversion floors negative epochs, matching the former pandas path.</span>
+        <span class="k">return</span> <span class="n">array</span><span class="o">.</span><span class="n">cast</span><span class="p">(</span><span class="n">pa</span><span class="o">.</span><span class="n">timestamp</span><span class="p">(</span><span class="s2">"ms"</span><span class="p">))</span><span class="o">.</span><span class="n">cast</span><span class="p">(</span><span class="n">arrow_type</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">array</span><span class="o">.</span><span class="n">cast</span><span class="p">(</span><span class="n">arrow_type</span><span class="p">)</span>
+    <span class="k">except</span> <span class="p">(</span><span class="n">pa</span><span class="o">.</span><span class="n">ArrowNotImplementedError</span><span class="p">,</span> <span class="n">pa</span><span class="o">.</span><span class="n">ArrowInvalid</span><span class="p">):</span>
+        <span class="c1"># Older Arrow versions cannot cast fixed-size lists. Nested date64 values may also</span>
+        <span class="c1"># require the date conversion above instead of a truncating container cast.</span>
+        <span class="k">if</span> <span class="n">pa</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">is_fixed_size_list</span><span class="p">(</span><span class="n">array</span><span class="o">.</span><span class="n">type</span><span class="p">):</span>
+            <span class="n">size</span> <span class="o">=</span> <span class="n">array</span><span class="o">.</span><span class="n">type</span><span class="o">.</span><span class="n">list_size</span>
+            <span class="n">values</span> <span class="o">=</span> <span class="n">array</span><span class="o">.</span><span class="n">values</span><span class="o">.</span><span class="n">slice</span><span class="p">(</span><span class="n">array</span><span class="o">.</span><span class="n">offset</span> <span class="o">*</span> <span class="n">size</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">array</span><span class="p">)</span> <span class="o">*</span> <span class="n">size</span><span class="p">)</span>
+            <span class="n">offsets</span> <span class="o">=</span> <span class="n">pa</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">index</span> <span class="o">*</span> <span class="n">size</span> <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">builtins</span><span class="o">.</span><span class="n">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">array</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)],</span>
+                               <span class="nb">type</span><span class="o">=</span><span class="n">pa</span><span class="o">.</span><span class="n">int32</span><span class="p">())</span>
+        <span class="k">elif</span> <span class="n">pa</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">is_list</span><span class="p">(</span><span class="n">array</span><span class="o">.</span><span class="n">type</span><span class="p">)</span> <span class="ow">or</span> <span class="n">pa</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">is_large_list</span><span class="p">(</span><span class="n">array</span><span class="o">.</span><span class="n">type</span><span class="p">):</span>
+            <span class="n">start</span> <span class="o">=</span> <span class="n">array</span><span class="o">.</span><span class="n">offsets</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">as_py</span><span class="p">()</span>
+            <span class="n">values</span> <span class="o">=</span> <span class="n">array</span><span class="o">.</span><span class="n">values</span><span class="o">.</span><span class="n">slice</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">array</span><span class="o">.</span><span class="n">offsets</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">as_py</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span><span class="p">)</span>
+            <span class="n">offsets</span> <span class="o">=</span> <span class="n">pc</span><span class="o">.</span><span class="n">subtract</span><span class="p">(</span><span class="n">array</span><span class="o">.</span><span class="n">offsets</span><span class="p">,</span> <span class="n">start</span><span class="p">)</span><span class="o">.</span><span class="n">cast</span><span class="p">(</span><span class="n">pa</span><span class="o">.</span><span class="n">int32</span><span class="p">())</span>
+        <span class="k">elif</span> <span class="n">pa</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">is_struct</span><span class="p">(</span><span class="n">array</span><span class="o">.</span><span class="n">type</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">pa</span><span class="o">.</span><span class="n">StructArray</span><span class="o">.</span><span class="n">from_arrays</span><span class="p">(</span>
+                <span class="p">[</span><span class="n">_cast_arrow_input_array</span><span class="p">(</span><span class="n">array</span><span class="o">.</span><span class="n">field</span><span class="p">(</span><span class="n">index</span><span class="p">),</span> <span class="n">field</span><span class="o">.</span><span class="n">type</span><span class="p">)</span>
+                 <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">field</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">arrow_type</span><span class="p">)],</span>
+                <span class="n">fields</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">arrow_type</span><span class="p">),</span> <span class="n">mask</span><span class="o">=</span><span class="n">array</span><span class="o">.</span><span class="n">is_null</span><span class="p">())</span>
+        <span class="k">elif</span> <span class="n">pa</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">is_map</span><span class="p">(</span><span class="n">array</span><span class="o">.</span><span class="n">type</span><span class="p">):</span>
+            <span class="n">entries</span> <span class="o">=</span> <span class="n">pa</span><span class="o">.</span><span class="n">StructArray</span><span class="o">.</span><span class="n">from_arrays</span><span class="p">(</span>
+                <span class="p">[</span><span class="n">_cast_arrow_input_array</span><span class="p">(</span><span class="n">array</span><span class="o">.</span><span class="n">keys</span><span class="p">,</span> <span class="n">arrow_type</span><span class="o">.</span><span class="n">key_type</span><span class="p">),</span>
+                 <span class="n">_cast_arrow_input_array</span><span class="p">(</span><span class="n">array</span><span class="o">.</span><span class="n">items</span><span class="p">,</span> <span class="n">arrow_type</span><span class="o">.</span><span class="n">item_type</span><span class="p">)],</span>
+                <span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="n">arrow_type</span><span class="o">.</span><span class="n">key_field</span><span class="p">,</span> <span class="n">arrow_type</span><span class="o">.</span><span class="n">item_field</span><span class="p">])</span>
+            <span class="k">return</span> <span class="n">pa</span><span class="o">.</span><span class="n">Array</span><span class="o">.</span><span class="n">from_buffers</span><span class="p">(</span>
+                <span class="n">arrow_type</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">array</span><span class="p">),</span> <span class="n">array</span><span class="o">.</span><span class="n">buffers</span><span class="p">()[:</span><span class="mi">2</span><span class="p">],</span> <span class="n">children</span><span class="o">=</span><span class="p">[</span><span class="n">entries</span><span class="p">],</span>
+                <span class="n">null_count</span><span class="o">=</span><span class="n">array</span><span class="o">.</span><span class="n">null_count</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="n">array</span><span class="o">.</span><span class="n">offset</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span>
+        <span class="k">return</span> <span class="n">pa</span><span class="o">.</span><span class="n">ListArray</span><span class="o">.</span><span class="n">from_arrays</span><span class="p">(</span>
+            <span class="n">offsets</span><span class="p">,</span> <span class="n">_cast_arrow_input_array</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">arrow_type</span><span class="o">.</span><span class="n">value_type</span><span class="p">),</span>
+            <span class="nb">type</span><span class="o">=</span><span class="n">arrow_type</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="n">array</span><span class="o">.</span><span class="n">is_null</span><span class="p">())</span>
+
+
+<div class="viewcode-block" id="from_arrow"><a class="viewcode-back" href="../../../reference/pyflink.dataframe/api/pyflink.dataframe.from_arrow.html#pyflink.dataframe.from_arrow">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">from_arrow</span><span class="p">(</span>
+    <span class="n">table</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+    <span class="n">schema</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">watermark</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Create a DataFrame from a PyArrow Table without converting through pandas.</span>
+
+<span class="sd">    An explicit ``schema`` renames columns positionally and must contain exactly one unique,</span>
+<span class="sd">    non-empty name per input column. Empty tables are supported when their Arrow field types can be</span>
+<span class="sd">    converted to Flink types.</span>
+
+<span class="sd">    ``watermark`` declares an event-time column and its SQL watermark expression. The selected</span>
+<span class="sd">    column must have a timestamp-compatible type. Its precision is normalized to milliseconds;</span>
+<span class="sd">    values with finer precision are truncated to ``TIMESTAMP(3)``.</span>
+
+<span class="sd">    :param table: PyArrow Table to convert.</span>
+<span class="sd">    :param schema: Optional list of positional result column names.</span>
+<span class="sd">    :param watermark: Optional ``(column, expression)`` watermark declaration.</span>
+<span class="sd">    :return: A DataFrame containing the Arrow rows.</span>
+<span class="sd">    :raises TypeError: If the input, schema, watermark, or inferred types are invalid.</span>
+<span class="sd">    :raises ValueError: If schema width or watermark column requirements are not met.</span>
+
+<span class="sd">    Example::</span>
+
+<span class="sd">        &gt;&gt;&gt; import pyarrow as pa</span>
+<span class="sd">        &gt;&gt;&gt; import pyflink.dataframe as pf</span>
+<span class="sd">        &gt;&gt;&gt; table = pa.table({"id": [1, 2], "name": ["Alice", "Bob"]})</span>
+<span class="sd">        &gt;&gt;&gt; dataframe = pf.from_arrow(table)</span>
+<span class="sd">        &gt;&gt;&gt; events = pf.from_arrow(</span>
+<span class="sd">        ...     pa.table({"ts": pa.array([0], type=pa.timestamp("ms"))}),</span>
+<span class="sd">        ...     watermark=("ts", "ts - INTERVAL '5' SECOND"),</span>
+<span class="sd">        ... )</span>
+
+<span class="sd">    """</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">pyarrow</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pa</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">pa</span><span class="o">.</span><span class="n">Table</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"data must be a pyarrow.Table, but was </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">table</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">schema</span><span class="p">,</span> <span class="n">RowType</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span>
+        <span class="nb">isinstance</span><span class="p">(</span><span class="n">schema</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">))</span> <span class="ow">and</span> <span class="n">schema</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">schema</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">DataType</span><span class="p">)</span>
+    <span class="p">):</span>
+        <span class="k">return</span> <span class="n">from_pandas</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">to_pandas</span><span class="p">(),</span> <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span> <span class="n">watermark</span><span class="o">=</span><span class="n">watermark</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">schema</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">):</span>
+        <span class="n">schema</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">schema</span><span class="p">)</span>
+    <span class="n">watermark_spec</span> <span class="o">=</span> <span class="n">_validate_watermark</span><span class="p">(</span><span class="n">watermark</span><span class="p">)</span>
+    <span class="n">names</span> <span class="o">=</span> <span class="n">_resolve_column_names</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">column_names</span><span class="p">,</span> <span class="n">schema</span><span class="p">)</span>
+    <span class="c1"># Preserve variants previously accepted through pandas without re-inferring other fields.</span>
+    <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">field</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">schema</span><span class="p">):</span>
+        <span class="n">arrow_type</span> <span class="o">=</span> <span class="n">_normalize_arrow_input_type</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">type</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">arrow_type</span> <span class="o">!=</span> <span class="n">field</span><span class="o">.</span><span class="n">type</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">column</span> <span class="o">=</span> <span class="n">pa</span><span class="o">.</span><span class="n">chunked_array</span><span class="p">(</span>
+                    <span class="p">[</span><span class="n">_cast_arrow_input_array</span><span class="p">(</span><span class="n">chunk</span><span class="p">,</span> <span class="n">arrow_type</span><span class="p">)</span>
+                     <span class="k">for</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="n">table</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="n">index</span><span class="p">)</span><span class="o">.</span><span class="n">chunks</span><span class="p">],</span> <span class="nb">type</span><span class="o">=</span><span class="n">arrow_type</span><span class="p">)</span>
+            <span class="k">except</span> <span class="p">(</span><span class="n">pa</span><span class="o">.</span><span class="n">ArrowInvalid</span><span class="p">,</span> <span class="n">pa</span><span class="o">.</span><span class="n">ArrowNotImplementedError</span><span class="p">,</span> <span class="n">pa</span><span class="o">.</span><span class="n">ArrowTypeError</span><span class="p">)</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"Could not normalize Arrow input column '</span><span class="si">{</span><span class="n">field</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">' "</span>
+                    <span class="sa">f</span><span class="s2">"from </span><span class="si">{</span><span class="n">field</span><span class="o">.</span><span class="n">type</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">arrow_type</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+            <span class="n">table</span> <span class="o">=</span> <span class="n">table</span><span class="o">.</span><span class="n">set_column</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="n">field</span><span class="o">.</span><span class="n">with_type</span><span class="p">(</span><span class="n">arrow_type</span><span class="p">),</span> <span class="n">column</span><span class="p">)</span>
+    <span class="n">row_type</span> <span class="o">=</span> <span class="n">RowType</span><span class="p">(</span>
+        <span class="p">[</span>
+            <span class="n">RowField</span><span class="p">(</span>
+                <span class="n">name</span><span class="p">,</span>
+                <span class="n">from_arrow_type</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">type</span><span class="p">,</span> <span class="n">field</span><span class="o">.</span><span class="n">nullable</span><span class="p">),</span>
+            <span class="p">)</span>
+            <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">field</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">table</span><span class="o">.</span><span class="n">schema</span><span class="p">)</span>
+        <span class="p">]</span>
+    <span class="p">)</span>
+    <span class="n">null_field_names</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">field</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="n">row_type</span><span class="o">.</span><span class="n">fields</span> <span class="k">if</span> <span class="n">_has_nulltype</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">data_type</span><span class="p">)</span>
+    <span class="p">]</span>
+    <span class="k">if</span> <span class="n">null_field_names</span><span class="p">:</span>
+        <span class="n">columns</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">repr</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">null_field_names</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Cannot infer Flink data types for columns with Arrow null types: </span><span class="si">{</span><span class="n">columns</span><span class="si">}</span><span class="s2">. "</span>
+            <span class="s2">"Use explicit pandas or Arrow dtypes for these columns."</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">watermark_spec</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">table_schema</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">row_type</span> <span class="o">=</span> <span class="n">_normalize_watermark_row_type</span><span class="p">(</span><span class="n">row_type</span><span class="p">,</span> <span class="n">watermark_spec</span><span class="p">)</span>
+        <span class="n">table_schema</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">Schema</span><span class="o">.</span><span class="n">new_builder</span><span class="p">()</span>
+            <span class="o">.</span><span class="n">from_row_data_type</span><span class="p">(</span><span class="n">row_type</span><span class="p">)</span>
+            <span class="o">.</span><span class="n">watermark</span><span class="p">(</span><span class="o">*</span><span class="n">watermark_spec</span><span class="p">)</span>
+            <span class="o">.</span><span class="n">build</span><span class="p">()</span>
+        <span class="p">)</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">get_or_create_table_environment</span><span class="p">()</span><span class="o">.</span><span class="n">_from_arrow</span><span class="p">(</span>
+        <span class="n">table</span><span class="p">,</span> <span class="n">row_type</span><span class="p">,</span> <span class="n">table_schema</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">DataFrame</span><span class="p">(</span><span class="n">result</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="from_dict"><a class="viewcode-back" href="../../../reference/pyflink.dataframe/api/pyflink.dataframe.from_dict.html#pyflink.dataframe.from_dict">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">from_dict</span><span class="p">(</span>
+    <span class="n">data</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Any</span><span class="p">]],</span>
+    <span class="n">schema</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">watermark</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Create a DataFrame from a column-oriented dictionary.</span>
+
+<span class="sd">    All selected columns must contain the same non-zero number of values. ``schema`` can select a</span>
+<span class="sd">    subset of columns and controls their order. If omitted, dictionary insertion order is used.</span>
+
+<span class="sd">    ``watermark`` declares an event-time column and its SQL watermark expression. The selected</span>
+<span class="sd">    column must have a timestamp-compatible type. Its precision is normalized to milliseconds;</span>
+<span class="sd">    values with finer precision are truncated to ``TIMESTAMP(3)`` or ``TIMESTAMP_LTZ(3)``.</span>
+
+<span class="sd">    :param data: Non-empty mapping of column names to value sequences.</span>
+<span class="sd">    :param schema: Optional non-empty list of selected column names.</span>
+<span class="sd">    :param watermark: Optional ``(column, expression)`` watermark declaration.</span>
+<span class="sd">    :return: A DataFrame containing the selected columns.</span>
+<span class="sd">    :raises TypeError: If ``data`` is not a mapping, or the selected schema or a selected column</span>
+<span class="sd">        value has an invalid type.</span>
+<span class="sd">    :raises ValueError: If the input is empty, schema field names are invalid, selected column</span>
+<span class="sd">        lengths differ, or a selected column is missing.</span>
+
+<span class="sd">    Example::</span>
+
+<span class="sd">        &gt;&gt;&gt; from datetime import datetime</span>
+<span class="sd">        &gt;&gt;&gt; import pyflink.dataframe as pf</span>
+<span class="sd">        &gt;&gt;&gt; users = pf.from_dict(</span>
+<span class="sd">        ...     {"name": ["Alice", "Bob"], "id": [1, 2]},</span>
+<span class="sd">        ...     schema=["id", "name"],</span>
+<span class="sd">        ... )</span>
+<span class="sd">        &gt;&gt;&gt; events = pf.from_dict(</span>
+<span class="sd">        ...     {"id": [1], "ts": [datetime(2026, 1, 1)]},</span>
+<span class="sd">        ...     watermark=("ts", "ts - INTERVAL '5' SECOND"),</span>
+<span class="sd">        ... )</span>
+
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"data must be a mapping"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">data</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"data must not be empty"</span><span class="p">)</span>
+    <span class="n">watermark_spec</span> <span class="o">=</span> <span class="n">_validate_watermark</span><span class="p">(</span><span class="n">watermark</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">schema</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">schema</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">schema</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">):</span>
+        <span class="n">schema</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">schema</span><span class="p">)</span>
+    <span class="n">_validate_schema</span><span class="p">(</span><span class="n">schema</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">schema</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">data</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"column </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> is not present in data"</span><span class="p">)</span>
+        <span class="n">values</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span>
+            <span class="n">values</span><span class="p">,</span> <span class="n">_SCALAR_SEQUENCE_TYPES</span>
+        <span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"column </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> values must be a sequence, "</span>
+                <span class="s2">"such as a list or tuple"</span>
+            <span class="p">)</span>
+    <span class="n">lengths</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="n">name</span><span class="p">])</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">schema</span><span class="p">}</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">lengths</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"columns must have equal lengths"</span><span class="p">)</span>
+    <span class="n">row_count</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">lengths</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span>
+    <span class="k">if</span> <span class="n">row_count</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"data must contain at least one row"</span><span class="p">)</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="nb">tuple</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="n">row_index</span><span class="p">]</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">schema</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">row_index</span> <span class="ow">in</span> <span class="n">builtins</span><span class="o">.</span><span class="n">range</span><span class="p">(</span><span class="n">row_count</span><span class="p">)</span>
+    <span class="p">]</span>
+    <span class="k">return</span> <span class="n">_from_rows</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">schema</span><span class="p">,</span> <span class="n">watermark_spec</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="from_records"><a class="viewcode-back" href="../../../reference/pyflink.dataframe/api/pyflink.dataframe.from_records.html#pyflink.dataframe.from_records">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">from_records</span><span class="p">(</span>
+    <span class="n">data</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="n">Any</span><span class="p">],</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]],</span>
+    <span class="n">schema</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">watermark</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Create a DataFrame from row-oriented records.</span>
+
+<span class="sd">    For mapping and named tuple records with an explicit ``schema``, every record must contain all</span>
+<span class="sd">    schema fields; other fields are ignored. When ``schema`` is omitted, the keys or fields from</span>
+<span class="sd">    the first record are used as the schema and every record must have exactly those fields.</span>
+
+<span class="sd">    For other sequence records, every record must have the same number of values. A ``schema`` is</span>
+<span class="sd">    required to provide the field names.</span>
+
+<span class="sd">    Field types are inferred from the record values.</span>
+
+<span class="sd">    ``watermark`` declares an event-time column and its SQL watermark expression. The selected</span>
+<span class="sd">    column must have a timestamp-compatible type. Its precision is normalized to milliseconds;</span>
+<span class="sd">    values with finer precision are truncated to ``TIMESTAMP(3)`` or ``TIMESTAMP_LTZ(3)``.</span>
+
+<span class="sd">    :param data: Non-empty sequence of mapping or sequence records.</span>
+<span class="sd">    :param schema: Optional non-empty list of field names.</span>
+<span class="sd">    :param watermark: Optional ``(column, expression)`` watermark declaration.</span>
+<span class="sd">    :return: A DataFrame containing the records.</span>
+<span class="sd">    :raises TypeError: If a record or schema has an invalid type.</span>
+<span class="sd">    :raises ValueError: If data or schema is empty, schema field names are invalid, a required</span>
+<span class="sd">        schema is omitted, a required field is absent, inferred record fields differ, or record</span>
+<span class="sd">        widths differ.</span>
+
+<span class="sd">    Example::</span>
+
+<span class="sd">        &gt;&gt;&gt; import pyflink.dataframe as pf</span>
+<span class="sd">        &gt;&gt;&gt; users = pf.from_records([</span>
+<span class="sd">        ...     {"id": 1, "name": "Alice"},</span>
+<span class="sd">        ...     {"id": 2, "name": "Bob"},</span>
+<span class="sd">        ... ])</span>
+<span class="sd">        &gt;&gt;&gt; users = pf.from_records(</span>
+<span class="sd">        ...     [(1, "Alice"), (2, "Bob")], schema=["id", "name"]</span>
+<span class="sd">        ... )</span>
+<span class="sd">        &gt;&gt;&gt; from typing import NamedTuple</span>
+<span class="sd">        &gt;&gt;&gt; class User(NamedTuple):</span>
+<span class="sd">        ...     id: int</span>
+<span class="sd">        ...     name: str</span>
+<span class="sd">        &gt;&gt;&gt; users = pf.from_records([User(1, "Alice"), User(2, "Bob")])</span>
+<span class="sd">        &gt;&gt;&gt; selected_users = pf.from_records(</span>
+<span class="sd">        ...     [User(1, "Alice")], schema=["name", "id"]</span>
+<span class="sd">        ... )</span>
+<span class="sd">        &gt;&gt;&gt; from datetime import datetime</span>
+<span class="sd">        &gt;&gt;&gt; events = pf.from_records(</span>
+<span class="sd">        ...     [{"id": 1, "ts": datetime(2026, 1, 1)}],</span>
+<span class="sd">        ...     watermark=("ts", "ts - INTERVAL '5' SECOND"),</span>
+<span class="sd">        ... )</span>
+
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">_SCALAR_SEQUENCE_TYPES</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
+            <span class="s2">"data must be a sequence of records, such as a list or tuple"</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">data</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"data must not be empty"</span><span class="p">)</span>
+    <span class="n">watermark_spec</span> <span class="o">=</span> <span class="n">_validate_watermark</span><span class="p">(</span><span class="n">watermark</span><span class="p">)</span>
+
+    <span class="n">first_record</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">expected_record_type</span> <span class="o">=</span> <span class="n">_RecordType</span><span class="o">.</span><span class="n">from_record</span><span class="p">(</span><span class="n">first_record</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">TypeError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"invalid record at index 0"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
+
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">schema</span><span class="p">,</span> <span class="n">RowType</span><span class="p">)</span> <span class="ow">and</span> <span class="n">expected_record_type</span> <span class="ow">in</span> <span class="p">(</span>
+        <span class="n">_RecordType</span><span class="o">.</span><span class="n">SEQUENCE</span><span class="p">,</span> <span class="n">_RecordType</span><span class="o">.</span><span class="n">NAMED_TUPLE</span>
+    <span class="p">):</span>
+        <span class="k">return</span> <span class="n">_from_rows</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">schema</span><span class="p">,</span> <span class="n">watermark_spec</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">expected_record_type</span> <span class="ow">is</span> <span class="n">_RecordType</span><span class="o">.</span><span class="n">SEQUENCE</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">schema</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"schema is required for sequence records"</span><span class="p">)</span>
+        <span class="n">require_exact_fields</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">elif</span> <span class="n">schema</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">schema</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">expected_record_type</span><span class="o">.</span><span class="n">field_names</span><span class="p">(</span><span class="n">first_record</span><span class="p">))</span>
+        <span class="n">require_exact_fields</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">require_exact_fields</span> <span class="o">=</span> <span class="kc">False</span>
+
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">schema</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">):</span>
+        <span class="n">schema</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">schema</span><span class="p">)</span>
+    <span class="n">_validate_schema</span><span class="p">(</span><span class="n">schema</span><span class="p">)</span>
+    <span class="n">rows</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">record</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">index</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">expected_record_type</span><span class="o">.</span><span class="n">validate</span><span class="p">(</span><span class="n">record</span><span class="p">)</span>
+            <span class="n">row</span> <span class="o">=</span> <span class="n">expected_record_type</span><span class="o">.</span><span class="n">normalize_record</span><span class="p">(</span>
+                <span class="n">record</span><span class="p">,</span> <span class="n">schema</span><span class="p">,</span> <span class="n">require_exact_fields</span>
+            <span class="p">)</span>
+        <span class="k">except</span> <span class="ne">TypeError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"invalid record at index </span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
+        <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"invalid record at index </span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">_from_rows</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">schema</span><span class="p">,</span> <span class="n">watermark_spec</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="range"><a class="viewcode-back" href="../../../reference/pyflink.dataframe/api/pyflink.dataframe.range.html#pyflink.dataframe.range">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">range</span><span class="p">(</span><span class="n">start_or_end</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">end</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">step</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Create a DataFrame containing a single ``id`` column over an integer range.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">start_or_end</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"start_or_end must be an integer"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">end</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">end</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"end must be an integer"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">step</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"step must be an integer"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">step</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"step must not be zero"</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">end</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">start</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">stop</span> <span class="o">=</span> <span class="n">start_or_end</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">start</span> <span class="o">=</span> <span class="n">start_or_end</span>
+        <span class="n">stop</span> <span class="o">=</span> <span class="n">end</span>
+
+    <span class="n">values</span> <span class="o">=</span> <span class="n">builtins</span><span class="o">.</span><span class="n">range</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">stop</span><span class="p">,</span> <span class="n">step</span><span class="p">)</span>
+    <span class="n">has_values</span> <span class="o">=</span> <span class="n">start</span> <span class="o">&lt;</span> <span class="n">stop</span> <span class="k">if</span> <span class="n">step</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">start</span> <span class="o">&gt;</span> <span class="n">stop</span>
+    <span class="k">if</span> <span class="n">has_values</span> <span class="ow">and</span> <span class="ow">not</span> <span class="p">(</span>
+        <span class="o">-</span><span class="p">(</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="mi">63</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">values</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;</span> <span class="p">(</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="mi">63</span><span class="p">)</span>
+        <span class="ow">and</span> <span class="o">-</span><span class="p">(</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="mi">63</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">values</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">&lt;</span> <span class="p">(</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="mi">63</span><span class="p">)</span>
+    <span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"range values must fit in signed BIGINT"</span><span class="p">)</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[(</span><span class="n">value</span><span class="p">,)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">values</span><span class="p">]</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">rows</span><span class="p">:</span>
+        <span class="n">row_type</span> <span class="o">=</span> <span class="n">DataTypes</span><span class="o">.</span><span class="n">ROW</span><span class="p">([</span><span class="n">DataTypes</span><span class="o">.</span><span class="n">FIELD</span><span class="p">(</span><span class="s2">"id"</span><span class="p">,</span> <span class="n">DataTypes</span><span class="o">.</span><span class="n">BIGINT</span><span class="p">())])</span>
+        <span class="k">return</span> <span class="n">_from_rows</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">row_type</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">row_type</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">from_records</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">schema</span><span class="o">=</span><span class="p">[</span><span class="s2">"id"</span><span class="p">])</span></div>
+</pre></div>
+
+            </article>
+            
+            
+            
+            <footer class="bd-footer-article">
+                <!-- Previous / next buttons -->
+<div class='prev-next-area'>
+</div>
+            </footer>
+            
+          </div>
+          
+          
+          
+            <div class="bd-sidebar-secondary bd-toc">
+              
+<div class="toc-item">
+  
+<div id="searchbox"></div>
+</div>
+
+<div class="toc-item">
+  
+</div>
+
+<div class="toc-item">
+  
+</div>
+
+            </div>
+          
+          
+        </div>
+        <footer class="bd-footer-content">
+          <div class="bd-footer-content__inner">
+            
+          </div>
+        </footer>
+        
+      </main>
+    </div>
+  </div>
+
+  
+    
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../../_static/scripts/pydata-sphinx-theme.js?digest=1e1de1a1873e13ef5536"></script>
+
+  <footer class="bd-footer"><div class="bd-footer__inner container">
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<p class="sphinx-version">
+Created using <a href="http://sphinx-doc.org/">Sphinx</a> 4.5.0.<br>
+</p>
+
+  </div>
+  
+</div>
+  </footer>
+  </body>
+</html>
