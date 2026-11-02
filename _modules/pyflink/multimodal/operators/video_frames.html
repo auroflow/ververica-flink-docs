@@ -1,0 +1,1310 @@
+<!--
+Licensed to the Apache Software Foundation (ASF) under one
+or more contributor license agreements.  See the NOTICE file
+distributed with this work for additional information
+regarding copyright ownership.  The ASF licenses this file
+to you under the Apache License, Version 2.0 (the
+"License"); you may not use this file except in compliance
+with the License.  You may obtain a copy of the License at
+
+  http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing,
+software distributed under the License is distributed on an
+"AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+KIND, either express or implied.  See the License for the
+specific language governing permissions and limitations
+under the License.
+-->
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>pyflink.multimodal.operators.video_frames &#8212; PyFlink 11.10.0a1 documentation</title>
+  <script>
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=1e1de1a1873e13ef5536" rel="stylesheet">
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=1e1de1a1873e13ef5536" rel="stylesheet">
+
+  
+  <link rel="stylesheet"
+    href="../../../../_static/vendor/fontawesome/6.1.2/css/all.min.css">
+  <link rel="preload" as="font" type="font/woff2" crossorigin
+    href="../../../../_static/vendor/fontawesome/6.1.2/webfonts/fa-solid-900.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin
+    href="../../../../_static/vendor/fontawesome/6.1.2/webfonts/fa-brands-400.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin
+    href="../../../../_static/vendor/fontawesome/6.1.2/webfonts/fa-regular-400.woff2">
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=1e1de1a1873e13ef5536">
+
+    <script data-url_root="../../../../" id="documentation_options" src="../../../../_static/documentation_options.js"></script>
+    <script src="../../../../_static/jquery.js"></script>
+    <script src="../../../../_static/underscore.js"></script>
+    <script src="../../../../_static/doctools.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/pyflink/multimodal/operators/video_frames';</script>
+    <link rel="shortcut icon" href="../../../../_static/navbar-brand-logo.jpg"/>
+
+    <link rel="search" title="Search" href="../../../../search.html" />
+<script src="_static/pyflink.js" ></script>
+<link rel="stylesheet" href="_static/pyflink.css" type="text/css" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="docsearch:language" content="None">
+  </head>
+  
+  
+  <body data-spy="scroll" data-target="#bd-toc-nav" data-offset="180" data-default-mode="">
+
+  
+  <input type="checkbox" class="sidebar-toggle" name="__primary" id="__primary">
+  <label class="overlay overlay-primary" for="__primary"></label>
+
+  
+  <input type="checkbox" class="sidebar-toggle" name="__secondary" id="__secondary">
+  <label class="overlay overlay-secondary" for="__secondary"></label>
+
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+      
+<form class="bd-search d-flex align-items-center" action="../../../../search.html" method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search" class="form-control" name="q" id="search-input" placeholder="Search the docs ..." aria-label="Search the docs ..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+    </div>
+  </div>
+
+  
+  <nav class="bd-header navbar navbar-expand-lg bd-navbar" id="navbar-main"><div class="bd-header__inner bd-page-width">
+  <label class="sidebar-toggle primary-toggle" for="__primary">
+      <span class="fa-solid fa-bars"></span>
+  </label>
+  <div id="navbar-start">
+    
+    
+  
+
+
+<a class="navbar-brand logo" href="../../../../index.html">
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <img src="../../../../_static/navbar-brand-logo.jpg" class="logo__image only-light" alt="Logo image">
+    <img src="../../../../_static/navbar-brand-logo.jpg" class="logo__image only-dark" alt="Logo image">
+  
+  
+</a>
+    
+  </div>
+
+  
+  <div class="col-lg-9 navbar-header-items">
+    <div id="navbar-center" class="mr-auto">
+      
+      <div class="navbar-center-item">
+        <nav class="navbar-nav">
+    <p class="sidebar-header-items__title" role="heading" aria-level="1" aria-label="Site Navigation">
+        Site Navigation
+    </p>
+    <ul id="navbar-main-elements" class="navbar-nav">
+        
+                <li class="nav-item">
+                    <a class="nav-link" href="../../../../reference/index.html">
+                        API Reference
+                    </a>
+                </li>
+                
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../../../../examples/index.html">
+                        Examples
+                    </a>
+                </li>
+                
+    </ul>
+</nav>
+      </div>
+      
+    </div>
+
+    <div id="navbar-end">
+      <div class="navbar-end-item navbar-end__search-button-container">
+        
+<button class="btn btn-sm navbar-btn search-button search-button__button" title="Search" data-toggle="tooltip">
+  <i class="fa-solid fa-magnifying-glass"></i>
+</button>
+      </div>
+      
+      <div class="navbar-end-item">
+        <span class="theme-switch-button btn btn-sm btn-outline-primary navbar-btn rounded-circle" title="light/dark" data-toggle="tooltip">
+    <a class="theme-switch" data-mode="light"><i class="fa-solid fa-sun"></i></a>
+    <a class="theme-switch" data-mode="dark"><i class="fa-regular fa-moon"></i></a>
+    <a class="theme-switch" data-mode="auto"><i class="fa-solid fa-circle-half-stroke"></i></a>
+</span>
+      </div>
+      
+      <div class="navbar-end-item">
+        <ul id="navbar-icon-links" class="navbar-nav" aria-label="Icon Links">
+      </ul>
+      </div>
+      
+    </div>
+  </div>
+
+
+  
+  <div class="search-button-container--mobile">
+<button class="btn btn-sm navbar-btn search-button search-button__button" title="Search" data-toggle="tooltip">
+  <i class="fa-solid fa-magnifying-glass"></i>
+</button>
+  </div>
+
+  
+  <label class="sidebar-toggle secondary-toggle" for="__secondary">
+      <span class="fa-solid fa-outdent"></span>
+  </label>
+  
+
+</div>
+  </nav>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      <div class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+      
+      <div class="navbar-center-item">
+        <nav class="navbar-nav">
+    <p class="sidebar-header-items__title" role="heading" aria-level="1" aria-label="Site Navigation">
+        Site Navigation
+    </p>
+    <ul id="navbar-main-elements" class="navbar-nav">
+        
+                <li class="nav-item">
+                    <a class="nav-link" href="../../../../reference/index.html">
+                        API Reference
+                    </a>
+                </li>
+                
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../../../../examples/index.html">
+                        Examples
+                    </a>
+                </li>
+                
+    </ul>
+</nav>
+      </div>
+      
+      </div>
+    
+
+    
+    
+    <div class="sidebar-header-items__end">
+      
+      <div class="navbar-end-item">
+        <span class="theme-switch-button btn btn-sm btn-outline-primary navbar-btn rounded-circle" title="light/dark" data-toggle="tooltip">
+    <a class="theme-switch" data-mode="light"><i class="fa-solid fa-sun"></i></a>
+    <a class="theme-switch" data-mode="dark"><i class="fa-regular fa-moon"></i></a>
+    <a class="theme-switch" data-mode="auto"><i class="fa-solid fa-circle-half-stroke"></i></a>
+</span>
+      </div>
+      
+      <div class="navbar-end-item">
+        <ul id="navbar-icon-links" class="navbar-nav" aria-label="Icon Links">
+      </ul>
+      </div>
+      
+    </div>
+    
+  </div>
+
+  
+
+  
+  <div class="sidebar-end-items sidebar-primary__section">
+    <div class="sidebar-end-items__item">
+    </div>
+  </div>
+
+      </div>
+      <main class="bd-main">
+        
+        
+        <div class="bd-content">
+          <div class="bd-article-container">
+            
+            <div class="bd-header-article">
+                
+            </div>
+            
+            
+            <article class="bd-article" role="main">
+              
+  <h1>Source code for pyflink.multimodal.operators.video_frames</h1><div class="highlight"><pre>
+<span></span><span class="c1">################################################################################</span>
+<span class="c1">#  Licensed to the Apache Software Foundation (ASF) under one</span>
+<span class="c1">#  or more contributor license agreements.  See the NOTICE file</span>
+<span class="c1">#  distributed with this work for additional information</span>
+<span class="c1">#  regarding copyright ownership.  The ASF licenses this file</span>
+<span class="c1">#  to you under the Apache License, Version 2.0 (the</span>
+<span class="c1">#  "License"); you may not use this file except in compliance</span>
+<span class="c1">#  with the License.  You may obtain a copy of the License at</span>
+<span class="c1">#</span>
+<span class="c1">#      http://www.apache.org/licenses/LICENSE-2.0</span>
+<span class="c1">#</span>
+<span class="c1">#  Unless required by applicable law or agreed to in writing, software</span>
+<span class="c1">#  distributed under the License is distributed on an "AS IS" BASIS,</span>
+<span class="c1">#  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+<span class="c1">#  See the License for the specific language governing permissions and</span>
+<span class="c1"># limitations under the License.</span>
+<span class="c1">################################################################################</span>
+<span class="sd">"""Video frame operators for extraction pipelines."""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">Optional</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyflink.common</span><span class="w"> </span><span class="kn">import</span> <span class="n">Row</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyflink.dataframe</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataType</span><span class="p">,</span> <span class="n">udf</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyflink.table</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataTypes</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyflink.table.expression</span><span class="w"> </span><span class="kn">import</span> <span class="n">Expression</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyflink.table.udf</span><span class="w"> </span><span class="kn">import</span> <span class="n">ScalarFunction</span><span class="p">,</span> <span class="n">TableFunction</span><span class="p">,</span> <span class="n">udtf</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyflink.multimodal.codec.video</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">_normalize_frame_selector</span><span class="p">,</span>
+    <span class="n">_normalize_image_size</span><span class="p">,</span>
+    <span class="n">_normalize_video_ref</span><span class="p">,</span>
+    <span class="n">_validate_positive_int</span><span class="p">,</span>
+    <span class="n">extract_video_frames</span><span class="p">,</span>
+    <span class="n">is_video_data_error</span><span class="p">,</span>
+    <span class="n">probe_video_metadata</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyflink.multimodal.types.video</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">VIDEO_FRAME_METADATA_TABLE_TYPE</span><span class="p">,</span>
+    <span class="n">VIDEO_METADATA_FIELDS</span><span class="p">,</span>
+    <span class="n">VIDEO_METADATA_TYPE</span><span class="p">,</span>
+    <span class="n">VIDEO_STRUCT_TABLE_TYPE</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyflink.multimodal.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">_build_or_apply_udf</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"video_metadata"</span><span class="p">,</span>
+    <span class="s2">"video_split"</span><span class="p">,</span>
+    <span class="s2">"video_explode_frames"</span><span class="p">,</span>
+    <span class="s2">"video_extract_frames"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="n">_VALID_VIDEO_VALUE_ON_ERROR</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"raise"</span><span class="p">,</span> <span class="s2">"null"</span><span class="p">}</span>
+<span class="n">_VALID_VIDEO_ROW_ON_ERROR</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"raise"</span><span class="p">,</span> <span class="s2">"skip"</span><span class="p">}</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_VideoSplitDataError</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Invalid split metadata or boundaries carried by one input row."""</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_normalize_on_error</span><span class="p">(</span><span class="n">on_error</span><span class="p">,</span> <span class="n">valid_values</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">on_error</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">valid_values</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"on_error must be one of </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">valid_values</span><span class="p">)</span><span class="si">}</span><span class="s2">, got </span><span class="si">{</span><span class="n">on_error</span><span class="si">!r}</span><span class="s2">"</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">on_error</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_optional_time_ms</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span> <span class="ow">or</span> <span class="n">value</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> must be a non-negative integer, got </span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">value</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_optional_positive_int</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="n">_validate_positive_int</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_optional_non_negative_int</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span> <span class="ow">or</span> <span class="n">value</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> must be a non-negative integer, got </span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">value</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_validated_file_read_options</span><span class="p">(</span><span class="n">read_chunk_size</span><span class="p">,</span> <span class="n">max_cached_blocks</span><span class="p">,</span> <span class="n">read_ahead_blocks</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Validate public file-read options before passing them to codec helpers."""</span>
+    <span class="n">options</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">read_chunk_size</span> <span class="o">=</span> <span class="n">_optional_positive_int</span><span class="p">(</span><span class="s2">"read_chunk_size"</span><span class="p">,</span> <span class="n">read_chunk_size</span><span class="p">)</span>
+    <span class="n">max_cached_blocks</span> <span class="o">=</span> <span class="n">_optional_non_negative_int</span><span class="p">(</span>
+        <span class="s2">"max_cached_blocks"</span><span class="p">,</span> <span class="n">max_cached_blocks</span><span class="p">)</span>
+    <span class="n">read_ahead_blocks</span> <span class="o">=</span> <span class="n">_optional_non_negative_int</span><span class="p">(</span>
+        <span class="s2">"read_ahead_blocks"</span><span class="p">,</span> <span class="n">read_ahead_blocks</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">read_chunk_size</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">options</span><span class="p">[</span><span class="s2">"read_chunk_size"</span><span class="p">]</span> <span class="o">=</span> <span class="n">read_chunk_size</span>
+    <span class="k">if</span> <span class="n">max_cached_blocks</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">options</span><span class="p">[</span><span class="s2">"max_cached_blocks"</span><span class="p">]</span> <span class="o">=</span> <span class="n">max_cached_blocks</span>
+    <span class="k">if</span> <span class="n">read_ahead_blocks</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">options</span><span class="p">[</span><span class="s2">"read_ahead_blocks"</span><span class="p">]</span> <span class="o">=</span> <span class="n">read_ahead_blocks</span>
+    <span class="k">return</span> <span class="n">options</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_bridge_client</span><span class="p">(</span><span class="n">function_context</span><span class="p">,</span> <span class="n">operator_name</span><span class="p">):</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">function_context</span><span class="p">,</span> <span class="s2">"_get_file_system_bridge_client"</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">operator_name</span><span class="si">}</span><span class="s2"> requires a FunctionContext with FileSystem bridge access."</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">function_context</span><span class="o">.</span><span class="n">_get_file_system_bridge_client</span><span class="p">()</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_VideoMetadata</span><span class="p">(</span><span class="n">ScalarFunction</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Probe lightweight video container metadata."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">on_error</span><span class="o">=</span><span class="s2">"raise"</span><span class="p">,</span> <span class="n">container_options</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                 <span class="n">read_chunk_size</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">max_cached_blocks</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                 <span class="n">read_ahead_blocks</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">on_error</span> <span class="o">=</span> <span class="n">_normalize_on_error</span><span class="p">(</span><span class="n">on_error</span><span class="p">,</span> <span class="n">_VALID_VIDEO_VALUE_ON_ERROR</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">container_options</span> <span class="o">=</span> <span class="n">container_options</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">file_read_options</span> <span class="o">=</span> <span class="n">_validated_file_read_options</span><span class="p">(</span>
+            <span class="n">read_chunk_size</span><span class="p">,</span> <span class="n">max_cached_blocks</span><span class="p">,</span> <span class="n">read_ahead_blocks</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">open</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">function_context</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_bridge_client</span> <span class="o">=</span> <span class="n">_bridge_client</span><span class="p">(</span><span class="n">function_context</span><span class="p">,</span> <span class="s2">"video_metadata"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">eval</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">uri</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">uri</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">probe_video_metadata</span><span class="p">(</span>
+                <span class="n">uri</span><span class="p">,</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_bridge_client</span><span class="p">,</span>
+                <span class="n">container_options</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">container_options</span><span class="p">,</span>
+                <span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">file_read_options</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">on_error</span> <span class="o">==</span> <span class="s2">"null"</span> <span class="ow">and</span> <span class="n">is_video_data_error</span><span class="p">(</span><span class="n">error</span><span class="p">):</span>
+                <span class="k">return</span> <span class="kc">None</span>
+            <span class="k">raise</span>
+
+
+<div class="viewcode-block" id="video_metadata"><a class="viewcode-back" href="../../../../reference/pyflink.multimodal/api/pyflink.multimodal.operators.video_metadata.html#pyflink.multimodal.operators.video_metadata">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">video_metadata</span><span class="p">(</span>
+    <span class="o">*</span><span class="n">columns</span><span class="p">,</span>
+    <span class="n">on_error</span><span class="o">=</span><span class="s2">"raise"</span><span class="p">,</span>
+    <span class="n">container_options</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">read_chunk_size</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">max_cached_blocks</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">read_ahead_blocks</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">concurrency</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Probe lightweight video metadata from a URI/path.</span>
+
+<span class="sd">    The operator opens the video container through the Java-backed FileSystem</span>
+<span class="sd">    bridge and reads header metadata. It does not decode frames.</span>
+<span class="sd">    ``duration_ms`` is the declared duration rounded to milliseconds, not an</span>
+<span class="sd">    exact picture boundary; some containers report the longest track's duration.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        *columns: Optional URI column. When provided, the UDF is applied</span>
+<span class="sd">            directly instead of returning a factory.</span>
+<span class="sd">        on_error: Error handling policy. ``"raise"`` propagates failures;</span>
+<span class="sd">            ``"null"`` returns ``None`` for classified invalid media. Recognized</span>
+<span class="sd">            invalid options, dependency failures, URI I/O errors (including</span>
+<span class="sd">            missing files) and unclassified failures always propagate.</span>
+<span class="sd">        container_options: Optional PyAV ``av.open`` arguments. A valid forced</span>
+<span class="sd">            ``format`` that does not match the input is a media error governed</span>
+<span class="sd">            by ``on_error``; it is not an invalid option value. For example,</span>
+<span class="sd">            ``{"format": "mp4"}`` rejects Matroska input.</span>
+<span class="sd">        read_chunk_size: Optional Java-backed file read chunk size in bytes.</span>
+<span class="sd">            Must not exceed the 16 MiB Java bridge read range limit.</span>
+<span class="sd">        max_cached_blocks: Optional per-file cache block count. ``0`` disables</span>
+<span class="sd">            block caching.</span>
+<span class="sd">        read_ahead_blocks: Optional number of blocks to prefetch after a cache</span>
+<span class="sd">            miss. ``0`` disables read-ahead.</span>
+<span class="sd">        concurrency: UDF concurrency. ``None`` uses the framework default.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        A scalar UDF producing one struct column:</span>
+<span class="sd">        ``ROW&lt;width INT, height INT, fps DOUBLE, duration_ms BIGINT,</span>
+<span class="sd">        frame_count BIGINT, time_base DOUBLE, codec_name STRING,</span>
+<span class="sd">        video_stream_index INT&gt;``. ``codec_name`` is the PyAV/FFmpeg codec</span>
+<span class="sd">        short name, such as ``"h264"`` or ``"hevc"``; it is included for</span>
+<span class="sd">        decode compatibility and performance diagnostics. ``video_stream_index``</span>
+<span class="sd">        identifies the selected video stream within containers that also carry</span>
+<span class="sd">        audio or multiple video streams. The metadata is not expanded into</span>
+<span class="sd">        separate columns.</span>
+
+<span class="sd">    Example::</span>
+<span class="sd">        &gt;&gt;&gt; df = df.with_column("video_meta", video_metadata(col("uri")))</span>
+<span class="sd">    """</span>
+    <span class="n">wrapper</span> <span class="o">=</span> <span class="n">udf</span><span class="p">(</span>
+        <span class="n">_VideoMetadata</span><span class="p">(</span>
+            <span class="n">on_error</span><span class="o">=</span><span class="n">on_error</span><span class="p">,</span>
+            <span class="n">container_options</span><span class="o">=</span><span class="n">container_options</span><span class="p">,</span>
+            <span class="n">read_chunk_size</span><span class="o">=</span><span class="n">read_chunk_size</span><span class="p">,</span>
+            <span class="n">max_cached_blocks</span><span class="o">=</span><span class="n">max_cached_blocks</span><span class="p">,</span>
+            <span class="n">read_ahead_blocks</span><span class="o">=</span><span class="n">read_ahead_blocks</span><span class="p">),</span>
+        <span class="n">return_dtype</span><span class="o">=</span><span class="n">VIDEO_METADATA_TYPE</span><span class="p">,</span>
+        <span class="n">concurrency</span><span class="o">=</span><span class="n">concurrency</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">_build_or_apply_udf</span><span class="p">(</span><span class="n">wrapper</span><span class="p">,</span> <span class="o">*</span><span class="n">columns</span><span class="p">)</span></div>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_VideoSplit</span><span class="p">(</span><span class="n">TableFunction</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Split a video URI or segment ref into metadata-only segment refs."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">segment_duration_ms</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">num_segments</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">video_duration_ms</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">max_segments</span><span class="o">=</span><span class="mi">1024</span><span class="p">,</span>
+        <span class="n">on_error</span><span class="o">=</span><span class="s2">"raise"</span><span class="p">,</span>
+        <span class="n">container_options</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">read_chunk_size</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">max_cached_blocks</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">read_ahead_blocks</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">split_at</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="n">overlap_ms</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+    <span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">split_at</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">segment_duration_ms</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">num_segments</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="s2">"at_ms cannot be combined with segment_duration_ms or num_segments"</span>
+                <span class="p">)</span>
+        <span class="k">elif</span> <span class="p">(</span><span class="n">segment_duration_ms</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="n">num_segments</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"exactly one of segment_duration_ms or num_segments is required"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">segment_duration_ms</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="kc">None</span> <span class="k">if</span> <span class="n">segment_duration_ms</span> <span class="ow">is</span> <span class="kc">None</span>
+            <span class="k">else</span> <span class="n">_validate_positive_int</span><span class="p">(</span><span class="s2">"segment_duration_ms"</span><span class="p">,</span> <span class="n">segment_duration_ms</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">num_segments</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="kc">None</span> <span class="k">if</span> <span class="n">num_segments</span> <span class="ow">is</span> <span class="kc">None</span>
+            <span class="k">else</span> <span class="n">_validate_positive_int</span><span class="p">(</span><span class="s2">"num_segments"</span><span class="p">,</span> <span class="n">num_segments</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">video_duration_ms</span> <span class="o">=</span> <span class="n">_optional_time_ms</span><span class="p">(</span>
+            <span class="s2">"video_duration_ms"</span><span class="p">,</span> <span class="n">video_duration_ms</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">max_segments</span> <span class="o">=</span> <span class="n">_validate_positive_int</span><span class="p">(</span><span class="s2">"max_segments"</span><span class="p">,</span> <span class="n">max_segments</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">split_at</span> <span class="o">=</span> <span class="n">split_at</span>
+        <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">overlap_ms</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">int</span> <span class="ow">or</span> <span class="n">overlap_ms</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"overlap_ms must be a non-negative integer"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">overlap_ms</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">segment_duration_ms</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="s2">"overlap_ms requires segment_duration_ms"</span>
+                <span class="p">)</span>
+            <span class="k">if</span> <span class="n">overlap_ms</span> <span class="o">&gt;=</span> <span class="n">segment_duration_ms</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="s2">"overlap_ms must be smaller than segment_duration_ms"</span>
+                <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">overlap_ms</span> <span class="o">=</span> <span class="n">overlap_ms</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">on_error</span> <span class="o">=</span> <span class="n">_normalize_on_error</span><span class="p">(</span><span class="n">on_error</span><span class="p">,</span> <span class="n">_VALID_VIDEO_ROW_ON_ERROR</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">container_options</span> <span class="o">=</span> <span class="n">container_options</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">file_read_options</span> <span class="o">=</span> <span class="n">_validated_file_read_options</span><span class="p">(</span>
+            <span class="n">read_chunk_size</span><span class="p">,</span> <span class="n">max_cached_blocks</span><span class="p">,</span> <span class="n">read_ahead_blocks</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">open</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">function_context</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_bridge_client</span> <span class="o">=</span> <span class="n">_bridge_client</span><span class="p">(</span><span class="n">function_context</span><span class="p">,</span> <span class="s2">"video_split"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">eval</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">video_input</span><span class="p">,</span> <span class="n">metadata</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">video_ref</span> <span class="o">=</span> <span class="n">_normalize_video_ref</span><span class="p">(</span><span class="n">video_input</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">video_ref</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">return</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">split_at</span> <span class="ow">and</span> <span class="n">metadata</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">return</span>
+            <span class="n">duration_ms</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="kc">None</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">split_at</span> <span class="k">else</span> <span class="n">_duration_ms_from_metadata</span><span class="p">(</span><span class="n">metadata</span><span class="p">)</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="p">(</span>
+                <span class="n">duration_ms</span> <span class="ow">is</span> <span class="kc">None</span>
+                <span class="ow">and</span> <span class="n">video_ref</span><span class="o">.</span><span class="n">end_time_ms</span> <span class="ow">is</span> <span class="kc">None</span>
+                <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">video_duration_ms</span> <span class="ow">is</span> <span class="kc">None</span>
+            <span class="p">):</span>
+                <span class="n">duration_ms</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_probe_duration_ms</span><span class="p">(</span><span class="n">video_ref</span><span class="o">.</span><span class="n">uri</span><span class="p">)</span>
+            <span class="n">start_time_ms</span> <span class="o">=</span> <span class="n">video_ref</span><span class="o">.</span><span class="n">start_time_ms</span> <span class="ow">or</span> <span class="mi">0</span>
+            <span class="n">end_time_ms</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">video_ref</span><span class="o">.</span><span class="n">end_time_ms</span>
+                <span class="k">if</span> <span class="n">video_ref</span><span class="o">.</span><span class="n">end_time_ms</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                <span class="k">else</span> <span class="n">duration_ms</span> <span class="o">-</span> <span class="mi">1</span>
+                <span class="k">if</span> <span class="n">duration_ms</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">video_duration_ms</span> <span class="o">-</span> <span class="mi">1</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">video_duration_ms</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                <span class="k">else</span> <span class="kc">None</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">end_time_ms</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">_VideoSplitDataError</span><span class="p">(</span>
+                    <span class="s2">"video_split requires video end_time_ms, video metadata "</span>
+                    <span class="s2">"duration_ms, or video_duration_ms"</span>
+                <span class="p">)</span>
+            <span class="k">if</span> <span class="n">end_time_ms</span> <span class="o">&lt;</span> <span class="n">start_time_ms</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">_VideoSplitDataError</span><span class="p">(</span>
+                    <span class="s2">"segment end_time_ms must be &gt;= start_time_ms"</span>
+                <span class="p">)</span>
+
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">split_at</span><span class="p">:</span>
+                <span class="k">yield from</span> <span class="bp">self</span><span class="o">.</span><span class="n">_split_at</span><span class="p">(</span>
+                    <span class="n">video_ref</span><span class="o">.</span><span class="n">uri</span><span class="p">,</span> <span class="n">start_time_ms</span><span class="p">,</span> <span class="n">end_time_ms</span><span class="p">,</span> <span class="n">metadata</span>
+                <span class="p">)</span>
+            <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">segment_duration_ms</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">yield from</span> <span class="bp">self</span><span class="o">.</span><span class="n">_split_by_duration</span><span class="p">(</span>
+                    <span class="n">video_ref</span><span class="o">.</span><span class="n">uri</span><span class="p">,</span> <span class="n">start_time_ms</span><span class="p">,</span> <span class="n">end_time_ms</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">yield from</span> <span class="bp">self</span><span class="o">.</span><span class="n">_split_by_count</span><span class="p">(</span>
+                    <span class="n">video_ref</span><span class="o">.</span><span class="n">uri</span><span class="p">,</span> <span class="n">start_time_ms</span><span class="p">,</span> <span class="n">end_time_ms</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">on_error</span> <span class="o">==</span> <span class="s2">"skip"</span> <span class="ow">and</span> <span class="p">(</span>
+                <span class="nb">isinstance</span><span class="p">(</span><span class="n">error</span><span class="p">,</span> <span class="n">_VideoSplitDataError</span><span class="p">)</span>
+                <span class="ow">or</span> <span class="n">is_video_data_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+            <span class="p">):</span>
+                <span class="k">return</span>
+            <span class="k">raise</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_split_by_duration</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">uri</span><span class="p">,</span> <span class="n">start_time_ms</span><span class="p">,</span> <span class="n">end_time_ms</span><span class="p">):</span>
+        <span class="n">total_ms</span> <span class="o">=</span> <span class="n">end_time_ms</span> <span class="o">-</span> <span class="n">start_time_ms</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="n">step_ms</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">segment_duration_ms</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">overlap_ms</span>
+        <span class="n">required_segments</span> <span class="o">=</span> <span class="p">(</span><span class="n">total_ms</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">//</span> <span class="n">step_ms</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">overlap_ms</span> <span class="ow">and</span> <span class="n">required_segments</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_segments</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">_VideoSplitDataError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"video_split produces more than max_segments=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">max_segments</span><span class="si">}</span><span class="s2"> segments"</span>
+            <span class="p">)</span>
+        <span class="n">segment_start</span> <span class="o">=</span> <span class="n">start_time_ms</span>
+        <span class="n">emitted</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">while</span> <span class="n">segment_start</span> <span class="o">&lt;=</span> <span class="n">end_time_ms</span> <span class="ow">and</span> <span class="n">emitted</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_segments</span><span class="p">:</span>
+            <span class="n">segment_end</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span>
+                <span class="n">segment_start</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">segment_duration_ms</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">end_time_ms</span><span class="p">)</span>
+            <span class="k">yield</span> <span class="n">Row</span><span class="p">(</span><span class="n">_video_segment_ref</span><span class="p">(</span><span class="n">uri</span><span class="p">,</span> <span class="n">segment_start</span><span class="p">,</span> <span class="n">segment_end</span><span class="p">))</span>
+            <span class="n">segment_start</span> <span class="o">+=</span> <span class="n">step_ms</span>
+            <span class="n">emitted</span> <span class="o">+=</span> <span class="mi">1</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_split_by_count</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">uri</span><span class="p">,</span> <span class="n">start_time_ms</span><span class="p">,</span> <span class="n">end_time_ms</span><span class="p">):</span>
+        <span class="n">total_ms</span> <span class="o">=</span> <span class="n">end_time_ms</span> <span class="o">-</span> <span class="n">start_time_ms</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="n">segment_duration_ms</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">total_ms</span><span class="p">)</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">num_segments</span><span class="p">))</span>
+        <span class="n">emitted</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">segment_start</span> <span class="o">=</span> <span class="n">start_time_ms</span>
+        <span class="k">while</span> <span class="p">(</span>
+            <span class="n">segment_start</span> <span class="o">&lt;=</span> <span class="n">end_time_ms</span>
+            <span class="ow">and</span> <span class="n">emitted</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">num_segments</span>
+            <span class="ow">and</span> <span class="n">emitted</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_segments</span>
+        <span class="p">):</span>
+            <span class="n">segment_end</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">segment_start</span> <span class="o">+</span> <span class="n">segment_duration_ms</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span>
+                              <span class="n">end_time_ms</span><span class="p">)</span>
+            <span class="k">yield</span> <span class="n">Row</span><span class="p">(</span><span class="n">_video_segment_ref</span><span class="p">(</span><span class="n">uri</span><span class="p">,</span> <span class="n">segment_start</span><span class="p">,</span> <span class="n">segment_end</span><span class="p">))</span>
+            <span class="n">segment_start</span> <span class="o">=</span> <span class="n">segment_end</span> <span class="o">+</span> <span class="mi">1</span>
+            <span class="n">emitted</span> <span class="o">+=</span> <span class="mi">1</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_split_at</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">uri</span><span class="p">,</span> <span class="n">start_time_ms</span><span class="p">,</span> <span class="n">end_time_ms</span><span class="p">,</span> <span class="n">at_ms</span><span class="p">):</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">points</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">at_ms</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">TypeError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">_VideoSplitDataError</span><span class="p">(</span>
+                <span class="s2">"at_ms must be an array of milliseconds"</span>
+            <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span>
+
+        <span class="n">duration_ms</span> <span class="o">=</span> <span class="n">end_time_ms</span> <span class="o">-</span> <span class="n">start_time_ms</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="n">previous</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">point</span> <span class="ow">in</span> <span class="n">points</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">point</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">int</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">_VideoSplitDataError</span><span class="p">(</span><span class="s2">"at_ms entries must be integers"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">point</span> <span class="o">&lt;=</span> <span class="n">previous</span> <span class="ow">or</span> <span class="n">point</span> <span class="o">&gt;=</span> <span class="n">duration_ms</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">_VideoSplitDataError</span><span class="p">(</span>
+                    <span class="s2">"at_ms entries must be strictly increasing and within the video"</span>
+                <span class="p">)</span>
+            <span class="n">previous</span> <span class="o">=</span> <span class="n">point</span>
+
+        <span class="n">boundaries</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">points</span> <span class="o">+</span> <span class="p">[</span><span class="n">duration_ms</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">boundaries</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_segments</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">_VideoSplitDataError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"at_ms produces more than max_segments=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">max_segments</span><span class="si">}</span><span class="s2"> segments"</span>
+            <span class="p">)</span>
+        <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">boundaries</span><span class="p">,</span> <span class="n">boundaries</span><span class="p">[</span><span class="mi">1</span><span class="p">:])):</span>
+            <span class="k">yield</span> <span class="n">Row</span><span class="p">(</span>
+                <span class="n">_video_segment_ref</span><span class="p">(</span>
+                    <span class="n">uri</span><span class="p">,</span>
+                    <span class="n">start_time_ms</span> <span class="o">+</span> <span class="n">start</span><span class="p">,</span>
+                    <span class="n">start_time_ms</span> <span class="o">+</span> <span class="n">end</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_probe_duration_ms</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">uri</span><span class="p">):</span>
+        <span class="n">metadata</span> <span class="o">=</span> <span class="n">probe_video_metadata</span><span class="p">(</span>
+            <span class="n">uri</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_bridge_client</span><span class="p">,</span>
+            <span class="n">container_options</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">container_options</span><span class="p">,</span>
+            <span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">file_read_options</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">_duration_ms_from_metadata</span><span class="p">(</span><span class="n">metadata</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="video_split"><a class="viewcode-back" href="../../../../reference/pyflink.multimodal/api/pyflink.multimodal.operators.video_split.html#pyflink.multimodal.operators.video_split">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">video_split</span><span class="p">(</span>
+    <span class="o">*</span><span class="n">columns</span><span class="p">:</span> <span class="n">Expression</span><span class="p">,</span>
+    <span class="n">segment_duration_ms</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">num_segments</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">video_duration_ms</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">at_ms</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Expression</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">overlap_ms</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="n">max_segments</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1024</span><span class="p">,</span>
+    <span class="n">on_error</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"raise"</span><span class="p">,</span>
+    <span class="n">container_options</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">read_chunk_size</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">max_cached_blocks</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">read_ahead_blocks</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">concurrency</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Split a video URI or segment ref into metadata-only segment refs.</span>
+
+<span class="sd">    For full-video URI inputs, the operator probes video metadata when no</span>
+<span class="sd">    metadata row, duration_ms value, explicit ``video_duration_ms``, or segment</span>
+<span class="sd">    ``end_time_ms`` is provided. Passing metadata from ``video_metadata`` keeps</span>
+<span class="sd">    this as a metadata-only split and avoids the extra probe.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        *columns: Optional video URI or ``VIDEO_STRUCT`` expression, followed by</span>
+<span class="sd">            an optional video metadata row or duration in milliseconds. Omit</span>
+<span class="sd">            the columns to return a reusable UDTF, or provide them to apply it</span>
+<span class="sd">            directly. ``at_ms`` requires the video expression in the same call.</span>
+<span class="sd">        segment_duration_ms: Fixed segment duration in milliseconds. Use this</span>
+<span class="sd">            when each output segment should cover the same time window, such as</span>
+<span class="sd">            one segment per second. It conflicts with ``num_segments`` and</span>
+<span class="sd">            ``at_ms``.</span>
+<span class="sd">        num_segments: Target number of approximately equal segments. Use this</span>
+<span class="sd">            when each input should produce a bounded number of segments</span>
+<span class="sd">            regardless of duration. It conflicts with ``segment_duration_ms``</span>
+<span class="sd">            and ``at_ms``.</span>
+<span class="sd">        video_duration_ms: Optional constant duration fallback in milliseconds.</span>
+<span class="sd">        at_ms: Optional ``ARRAY&lt;BIGINT&gt;`` expression containing clip-relative</span>
+<span class="sd">            split points. Values must be strictly increasing and inside the</span>
+<span class="sd">            logical input. It requires a video expression in the same call and</span>
+<span class="sd">            cannot be combined with ``segment_duration_ms`` or ``num_segments``.</span>
+<span class="sd">        overlap_ms: Overlap between adjacent fixed-duration segments. It must</span>
+<span class="sd">            be smaller than ``segment_duration_ms`` and cannot be used with</span>
+<span class="sd">            ``num_segments`` or ``at_ms``. Defaults to zero.</span>
+<span class="sd">        max_segments: Safety limit for emitted segments per input row. Existing</span>
+<span class="sd">            fixed-duration and count modes stop at the limit. Overlap and</span>
+<span class="sd">            ``at_ms`` modes reject rows that would exceed it so they never emit</span>
+<span class="sd">            a partially covered logical input.</span>
+<span class="sd">        on_error: Error handling policy. ``"raise"`` propagates failures;</span>
+<span class="sd">            ``"skip"`` drops rows with invalid media or split boundaries.</span>
+<span class="sd">            Dependency, runtime lifecycle, invalid configuration, and invalid</span>
+<span class="sd">            direct-call argument failures always raise.</span>
+<span class="sd">        container_options: Optional PyAV ``av.open`` options used only when</span>
+<span class="sd">            this operator probes metadata itself.</span>
+<span class="sd">        read_chunk_size: Optional Java-backed file read chunk size in bytes</span>
+<span class="sd">            used only when this operator probes metadata itself. Must not</span>
+<span class="sd">            exceed the 16 MiB Java bridge read range limit.</span>
+<span class="sd">        max_cached_blocks: Optional per-file cache block count. ``0`` disables</span>
+<span class="sd">            block caching.</span>
+<span class="sd">        read_ahead_blocks: Optional number of blocks to prefetch after a cache</span>
+<span class="sd">            miss. ``0`` disables read-ahead.</span>
+<span class="sd">        concurrency: Optional UDTF operator parallelism.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        A reusable UDTF when no columns are supplied, otherwise a table-function</span>
+<span class="sd">        expression producing one ``VIDEO_STRUCT`` column:</span>
+<span class="sd">        ``ROW&lt;uri STRING, start_time_ms BIGINT, end_time_ms BIGINT&gt;``.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If split modes or direct-call arguments conflict. With</span>
+<span class="sd">            ``on_error="raise"``, invalid input rows and split points also raise.</span>
+
+<span class="sd">    Note:</span>
+<span class="sd">        The output only references source time ranges; it does not copy or</span>
+<span class="sd">        decode media. ``end_time_ms`` is inclusive, and ``at_ms`` values are</span>
+<span class="sd">        relative to the logical input start.</span>
+<span class="sd">        Header durations are estimates and may include a longer audio track.</span>
+<span class="sd">        For exact clipping, provide upstream picture bounds in ``VIDEO_STRUCT``</span>
+<span class="sd">        or an accurate duration, rounded up to milliseconds. This operator does</span>
+<span class="sd">        not scan packets to correct metadata; ``video_transcode`` rejects ranges</span>
+<span class="sd">        beyond the actual picture end.</span>
+
+<span class="sd">    Example::</span>
+<span class="sd">        &gt;&gt;&gt; segments = table.join_lateral(</span>
+<span class="sd">        ...     video_split(segment_duration_ms=10_000, overlap_ms=1_000)(</span>
+<span class="sd">        ...         col("video")</span>
+<span class="sd">        ...     ).alias("segment")</span>
+<span class="sd">        ... )</span>
+<span class="sd">        &gt;&gt;&gt; shot_segments = table.join_lateral(</span>
+<span class="sd">        ...     video_split(</span>
+<span class="sd">        ...         col("video"), at_ms=col("shot_boundaries_ms")</span>
+<span class="sd">        ...     ).alias("segment")</span>
+<span class="sd">        ... )</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">at_ms</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">columns</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"at_ms requires exactly one video column"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">segment_duration_ms</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">num_segments</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"at_ms cannot be combined with segment_duration_ms or num_segments"</span>
+            <span class="p">)</span>
+        <span class="n">input_columns</span> <span class="o">=</span> <span class="n">columns</span> <span class="o">+</span> <span class="p">(</span><span class="n">at_ms</span><span class="p">,)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">input_columns</span> <span class="o">=</span> <span class="n">columns</span>
+
+    <span class="n">wrapper</span> <span class="o">=</span> <span class="n">udtf</span><span class="p">(</span>
+        <span class="n">_VideoSplit</span><span class="p">(</span>
+            <span class="n">segment_duration_ms</span><span class="o">=</span><span class="n">segment_duration_ms</span><span class="p">,</span>
+            <span class="n">num_segments</span><span class="o">=</span><span class="n">num_segments</span><span class="p">,</span>
+            <span class="n">video_duration_ms</span><span class="o">=</span><span class="n">video_duration_ms</span><span class="p">,</span>
+            <span class="n">max_segments</span><span class="o">=</span><span class="n">max_segments</span><span class="p">,</span>
+            <span class="n">on_error</span><span class="o">=</span><span class="n">on_error</span><span class="p">,</span>
+            <span class="n">container_options</span><span class="o">=</span><span class="n">container_options</span><span class="p">,</span>
+            <span class="n">read_chunk_size</span><span class="o">=</span><span class="n">read_chunk_size</span><span class="p">,</span>
+            <span class="n">max_cached_blocks</span><span class="o">=</span><span class="n">max_cached_blocks</span><span class="p">,</span>
+            <span class="n">read_ahead_blocks</span><span class="o">=</span><span class="n">read_ahead_blocks</span><span class="p">,</span>
+            <span class="n">split_at</span><span class="o">=</span><span class="n">at_ms</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">overlap_ms</span><span class="o">=</span><span class="n">overlap_ms</span><span class="p">,</span>
+        <span class="p">),</span>
+        <span class="n">result_types</span><span class="o">=</span><span class="p">[</span><span class="n">VIDEO_STRUCT_TABLE_TYPE</span><span class="p">],</span>
+        <span class="n">concurrency</span><span class="o">=</span><span class="n">concurrency</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">_build_or_apply_udf</span><span class="p">(</span><span class="n">wrapper</span><span class="p">,</span> <span class="o">*</span><span class="n">input_columns</span><span class="p">)</span></div>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_VideoExplodeFrames</span><span class="p">(</span><span class="n">TableFunction</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Extract selected frames from a video or metadata-only segment."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">frame_selector</span><span class="o">=</span><span class="s2">"all_frames"</span><span class="p">,</span>
+        <span class="n">sample_interval_ms</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">max_frames</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">image_height</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">image_width</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">on_error</span><span class="o">=</span><span class="s2">"raise"</span><span class="p">,</span>
+        <span class="n">container_options</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">read_chunk_size</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">max_cached_blocks</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">read_ahead_blocks</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">frame_selector</span> <span class="o">=</span> <span class="n">_normalize_frame_selector</span><span class="p">(</span><span class="n">frame_selector</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">sample_interval_ms</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="kc">None</span> <span class="k">if</span> <span class="n">sample_interval_ms</span> <span class="ow">is</span> <span class="kc">None</span>
+            <span class="k">else</span> <span class="n">_validate_positive_int</span><span class="p">(</span><span class="s2">"sample_interval_ms"</span><span class="p">,</span> <span class="n">sample_interval_ms</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">max_frames</span> <span class="o">=</span> <span class="n">_optional_positive_int</span><span class="p">(</span><span class="s2">"max_frames"</span><span class="p">,</span> <span class="n">max_frames</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">image_height</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">image_width</span> <span class="o">=</span> <span class="n">_normalize_image_size</span><span class="p">(</span>
+            <span class="n">image_height</span><span class="p">,</span> <span class="n">image_width</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">on_error</span> <span class="o">=</span> <span class="n">_normalize_on_error</span><span class="p">(</span><span class="n">on_error</span><span class="p">,</span> <span class="n">_VALID_VIDEO_ROW_ON_ERROR</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">container_options</span> <span class="o">=</span> <span class="n">container_options</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">file_read_options</span> <span class="o">=</span> <span class="n">_validated_file_read_options</span><span class="p">(</span>
+            <span class="n">read_chunk_size</span><span class="p">,</span> <span class="n">max_cached_blocks</span><span class="p">,</span> <span class="n">read_ahead_blocks</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">open</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">function_context</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_bridge_client</span> <span class="o">=</span> <span class="n">_bridge_client</span><span class="p">(</span>
+            <span class="n">function_context</span><span class="p">,</span> <span class="s2">"video_explode_frames"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">eval</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">video_input</span><span class="p">):</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">video_input</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="s2">"video_explode_frames accepts a URI or VideoRef, not BYTES"</span>
+                <span class="p">)</span>
+            <span class="k">yield from</span> <span class="n">extract_video_frames</span><span class="p">(</span>
+                <span class="n">video_input</span><span class="p">,</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_bridge_client</span><span class="p">,</span>
+                <span class="n">frame_selector</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">frame_selector</span><span class="p">,</span>
+                <span class="n">sample_interval_ms</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">sample_interval_ms</span><span class="p">,</span>
+                <span class="n">max_frames</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">max_frames</span><span class="p">,</span>
+                <span class="n">image_height</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">image_height</span><span class="p">,</span>
+                <span class="n">image_width</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">image_width</span><span class="p">,</span>
+                <span class="n">container_options</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">container_options</span><span class="p">,</span>
+                <span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">file_read_options</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">on_error</span> <span class="o">==</span> <span class="s2">"skip"</span> <span class="ow">and</span> <span class="n">is_video_data_error</span><span class="p">(</span><span class="n">error</span><span class="p">):</span>
+                <span class="k">return</span>
+            <span class="k">raise</span>
+
+
+<div class="viewcode-block" id="video_explode_frames"><a class="viewcode-back" href="../../../../reference/pyflink.multimodal/api/pyflink.multimodal.operators.video_explode_frames.html#pyflink.multimodal.operators.video_explode_frames">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">video_explode_frames</span><span class="p">(</span>
+    <span class="o">*</span><span class="n">columns</span><span class="p">,</span>
+    <span class="n">frame_selector</span><span class="o">=</span><span class="s2">"all_frames"</span><span class="p">,</span>
+    <span class="n">sample_interval_ms</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">max_frames</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">image_height</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">image_width</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">on_error</span><span class="o">=</span><span class="s2">"raise"</span><span class="p">,</span>
+    <span class="n">container_options</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">read_chunk_size</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">max_cached_blocks</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">read_ahead_blocks</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">concurrency</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Expand selected video frames into one output row per frame.</span>
+
+<span class="sd">    Use the returned UDTF with ``Table.join_lateral`` / ``flat_map``. URI</span>
+<span class="sd">    inputs read the full video; segment refs only emit frames within</span>
+<span class="sd">    ``start_time_ms`` and ``end_time_ms``.</span>
+<span class="sd">    Ref boundaries and output ``time_ms`` are relative to the first decoded</span>
+<span class="sd">    picture, matching ``video_extract_frames``. Output ``pts`` retains the</span>
+<span class="sd">    encoded timestamp. Input frames must have presentation timestamps; seek</span>
+<span class="sd">    failures propagate rather than falling back to a full scan.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        *columns: Optional URI or segment column. When provided, the UDTF is</span>
+<span class="sd">            applied directly instead of returning a factory.</span>
+<span class="sd">        frame_selector: Frame selection mode, ``"all_frames"`` (default),</span>
+<span class="sd">            ``"keyframe"``, or ``"sample"``.</span>
+<span class="sd">        sample_interval_ms: Sampling interval for ``frame_selector="sample"``.</span>
+<span class="sd">        max_frames: Optional safety limit for emitted frames per input row.</span>
+<span class="sd">            ``None`` emits all selected frames.</span>
+<span class="sd">        image_height: Optional output frame height in pixels. Must be provided</span>
+<span class="sd">            together with ``image_width``. When set, PyAV resizes each decoded</span>
+<span class="sd">            frame during materialization before it becomes an ``IMAGE`` value.</span>
+<span class="sd">        image_width: Optional output frame width in pixels. Must be provided</span>
+<span class="sd">            together with ``image_height``.</span>
+<span class="sd">        on_error: Error handling policy. ``"raise"`` (default) propagates</span>
+<span class="sd">            failures; ``"skip"`` stops the current input on classified media</span>
+<span class="sd">            errors and preserves rows already emitted. Recognized invalid options,</span>
+<span class="sd">            dependency failures, URI I/O errors (including missing files) and</span>
+<span class="sd">            unclassified failures always propagate, even after emitting rows.</span>
+<span class="sd">        container_options: Optional PyAV ``av.open`` arguments. A valid forced</span>
+<span class="sd">            ``format`` that does not match the input is a media error governed</span>
+<span class="sd">            by ``on_error``; it is not an invalid option value. For example,</span>
+<span class="sd">            ``{"format": "mp4"}`` rejects Matroska input.</span>
+<span class="sd">        read_chunk_size: Optional Java-backed file read chunk size in bytes.</span>
+<span class="sd">            Must not exceed the 16 MiB Java bridge read range limit.</span>
+<span class="sd">        max_cached_blocks: Optional per-file cache block count. ``0`` disables</span>
+<span class="sd">            block caching.</span>
+<span class="sd">        read_ahead_blocks: Optional number of blocks to prefetch after a cache</span>
+<span class="sd">            miss. ``0`` disables read-ahead.</span>
+<span class="sd">        concurrency: Optional UDTF operator parallelism.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        A UDTF producing two columns: ``IMAGE`` and ``VIDEO_FRAME_METADATA``.</span>
+
+<span class="sd">    Note:</span>
+<span class="sd">        Earlier versions exposed encoded ``time_ms``. A first picture at 1000 ms</span>
+<span class="sd">        now has ``time_ms=0``; refs use the same origin. This also affects SQL</span>
+<span class="sd">        callers of the shared operator. Convert externally stored encoded ranges</span>
+<span class="sd">        to picture-relative ranges before passing them as refs.</span>
+<span class="sd">        Some negative-PTS Matroska inputs decode sequentially but cannot seek in</span>
+<span class="sd">        PyAV 14.2; selecting a later segment can therefore raise a seek error.</span>
+
+<span class="sd">    Example::</span>
+<span class="sd">        &gt;&gt;&gt; frames = table.join_lateral(</span>
+<span class="sd">        ...     video_explode_frames()(</span>
+<span class="sd">        ...         col("uri")).alias("frame", "metadata"))</span>
+<span class="sd">    """</span>
+    <span class="n">wrapper</span> <span class="o">=</span> <span class="n">udtf</span><span class="p">(</span>
+        <span class="n">_VideoExplodeFrames</span><span class="p">(</span>
+            <span class="n">frame_selector</span><span class="o">=</span><span class="n">frame_selector</span><span class="p">,</span>
+            <span class="n">sample_interval_ms</span><span class="o">=</span><span class="n">sample_interval_ms</span><span class="p">,</span>
+            <span class="n">max_frames</span><span class="o">=</span><span class="n">max_frames</span><span class="p">,</span>
+            <span class="n">image_height</span><span class="o">=</span><span class="n">image_height</span><span class="p">,</span>
+            <span class="n">image_width</span><span class="o">=</span><span class="n">image_width</span><span class="p">,</span>
+            <span class="n">on_error</span><span class="o">=</span><span class="n">on_error</span><span class="p">,</span>
+            <span class="n">container_options</span><span class="o">=</span><span class="n">container_options</span><span class="p">,</span>
+            <span class="n">read_chunk_size</span><span class="o">=</span><span class="n">read_chunk_size</span><span class="p">,</span>
+            <span class="n">max_cached_blocks</span><span class="o">=</span><span class="n">max_cached_blocks</span><span class="p">,</span>
+            <span class="n">read_ahead_blocks</span><span class="o">=</span><span class="n">read_ahead_blocks</span><span class="p">,</span>
+        <span class="p">),</span>
+        <span class="n">result_types</span><span class="o">=</span><span class="p">[</span><span class="n">DataTypes</span><span class="o">.</span><span class="n">IMAGE</span><span class="p">(),</span> <span class="n">VIDEO_FRAME_METADATA_TABLE_TYPE</span><span class="p">],</span>
+        <span class="n">concurrency</span><span class="o">=</span><span class="n">concurrency</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">_build_or_apply_udf</span><span class="p">(</span><span class="n">wrapper</span><span class="p">,</span> <span class="o">*</span><span class="n">columns</span><span class="p">)</span></div>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_VideoExtractFrames</span><span class="p">(</span><span class="n">ScalarFunction</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Extract selected frames as one list per input video."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">frame_selector</span><span class="o">=</span><span class="s2">"all_frames"</span><span class="p">,</span>
+        <span class="n">sample_interval_ms</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">max_frames</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">image_height</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">image_width</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">on_error</span><span class="o">=</span><span class="s2">"raise"</span><span class="p">,</span>
+        <span class="n">container_options</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">read_chunk_size</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">max_cached_blocks</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">read_ahead_blocks</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">extract_at_timestamps</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="n">fps</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">output</span><span class="o">=</span><span class="s2">"image"</span><span class="p">,</span>
+        <span class="nb">format</span><span class="o">=</span><span class="s2">"jpeg"</span><span class="p">,</span>
+        <span class="n">quality</span><span class="o">=</span><span class="mi">85</span><span class="p">,</span>
+    <span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">frame_selector</span> <span class="o">=</span> <span class="n">_normalize_frame_selector</span><span class="p">(</span><span class="n">frame_selector</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">sample_interval_ms</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="kc">None</span> <span class="k">if</span> <span class="n">sample_interval_ms</span> <span class="ow">is</span> <span class="kc">None</span>
+            <span class="k">else</span> <span class="n">_validate_positive_int</span><span class="p">(</span><span class="s2">"sample_interval_ms"</span><span class="p">,</span> <span class="n">sample_interval_ms</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fps</span> <span class="o">=</span> <span class="n">_optional_fps</span><span class="p">(</span><span class="n">fps</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">sample_interval_ms</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">fps</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"sample_interval_ms and fps are mutually exclusive"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">frame_selector</span> <span class="o">!=</span> <span class="s2">"sample"</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">fps</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"fps requires frame_selector='sample'"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">max_frames</span> <span class="o">=</span> <span class="n">_optional_positive_int</span><span class="p">(</span><span class="s2">"max_frames"</span><span class="p">,</span> <span class="n">max_frames</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">image_height</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">image_width</span> <span class="o">=</span> <span class="n">_normalize_image_size</span><span class="p">(</span>
+            <span class="n">image_height</span><span class="p">,</span> <span class="n">image_width</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">extract_at_timestamps</span> <span class="ow">and</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">frame_selector</span> <span class="o">!=</span> <span class="s2">"all_frames"</span>
+            <span class="ow">or</span> <span class="n">sample_interval_ms</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">fps</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+        <span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"timestamps_ms cannot be combined with frame selection options"</span>
+            <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">extract_at_timestamps</span> <span class="o">=</span> <span class="n">extract_at_timestamps</span>
+        <span class="k">if</span> <span class="n">output</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"image"</span><span class="p">,</span> <span class="s2">"data_url"</span><span class="p">}:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"output must be 'image' or 'data_url'"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">format</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"jpeg"</span><span class="p">,</span> <span class="s2">"png"</span><span class="p">,</span> <span class="s2">"webp"</span><span class="p">}:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"format must be 'jpeg', 'png', or 'webp'"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">quality</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">int</span> <span class="ow">or</span> <span class="ow">not</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="n">quality</span> <span class="o">&lt;=</span> <span class="mi">100</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"quality must be an integer from 1 to 100"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">output</span> <span class="o">==</span> <span class="s2">"image"</span> <span class="ow">and</span> <span class="p">(</span><span class="nb">format</span> <span class="o">!=</span> <span class="s2">"jpeg"</span> <span class="ow">or</span> <span class="n">quality</span> <span class="o">!=</span> <span class="mi">85</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"format and quality require output='data_url'"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">format</span> <span class="o">==</span> <span class="s2">"png"</span> <span class="ow">and</span> <span class="n">quality</span> <span class="o">!=</span> <span class="mi">85</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"quality is not supported for PNG output"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">output</span> <span class="o">=</span> <span class="n">output</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">format</span> <span class="o">=</span> <span class="nb">format</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">quality</span> <span class="o">=</span> <span class="n">quality</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">on_error</span> <span class="o">=</span> <span class="n">_normalize_on_error</span><span class="p">(</span><span class="n">on_error</span><span class="p">,</span> <span class="n">_VALID_VIDEO_VALUE_ON_ERROR</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">container_options</span> <span class="o">=</span> <span class="n">container_options</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">file_read_options</span> <span class="o">=</span> <span class="n">_validated_file_read_options</span><span class="p">(</span>
+            <span class="n">read_chunk_size</span><span class="p">,</span> <span class="n">max_cached_blocks</span><span class="p">,</span> <span class="n">read_ahead_blocks</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">open</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">function_context</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_bridge_client</span> <span class="o">=</span> <span class="n">_bridge_client</span><span class="p">(</span>
+            <span class="n">function_context</span><span class="p">,</span> <span class="s2">"video_extract_frames"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">eval</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">video_input</span><span class="p">,</span> <span class="n">timestamps_ms</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">video_input</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">extract_at_timestamps</span> <span class="ow">and</span> <span class="n">timestamps_ms</span> <span class="ow">is</span> <span class="kc">None</span>
+        <span class="p">):</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">selection_options</span> <span class="o">=</span> <span class="p">{}</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">extract_at_timestamps</span><span class="p">:</span>
+                <span class="n">selection_options</span><span class="p">[</span><span class="s2">"timestamps_ms"</span><span class="p">]</span> <span class="o">=</span> <span class="n">timestamps_ms</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">fps</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">selection_options</span><span class="p">[</span><span class="s2">"fps"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">fps</span>
+            <span class="n">frames</span> <span class="o">=</span> <span class="p">[</span>
+                <span class="n">frame</span>
+                <span class="k">for</span> <span class="n">frame</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">extract_video_frames</span><span class="p">(</span>
+                    <span class="n">video_input</span><span class="p">,</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_bridge_client</span><span class="p">,</span>
+                    <span class="n">frame_selector</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">frame_selector</span><span class="p">,</span>
+                    <span class="n">sample_interval_ms</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">sample_interval_ms</span><span class="p">,</span>
+                    <span class="n">max_frames</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">max_frames</span><span class="p">,</span>
+                    <span class="n">image_height</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">image_height</span><span class="p">,</span>
+                    <span class="n">image_width</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">image_width</span><span class="p">,</span>
+                    <span class="n">container_options</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">container_options</span><span class="p">,</span>
+                    <span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">file_read_options</span><span class="p">,</span>
+                    <span class="o">**</span><span class="n">selection_options</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">]</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">output</span> <span class="o">==</span> <span class="s2">"image"</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">frames</span>
+            <span class="k">return</span> <span class="p">[</span>
+                <span class="n">_frame_data_url</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">format</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">quality</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">frame</span> <span class="ow">in</span> <span class="n">frames</span>
+            <span class="p">]</span>
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">on_error</span> <span class="o">==</span> <span class="s2">"null"</span> <span class="ow">and</span> <span class="n">is_video_data_error</span><span class="p">(</span><span class="n">error</span><span class="p">):</span>
+                <span class="k">return</span> <span class="kc">None</span>
+            <span class="k">raise</span>
+
+
+<div class="viewcode-block" id="video_extract_frames"><a class="viewcode-back" href="../../../../reference/pyflink.multimodal/api/pyflink.multimodal.operators.video_extract_frames.html#pyflink.multimodal.operators.video_extract_frames">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">video_extract_frames</span><span class="p">(</span>
+    <span class="o">*</span><span class="n">columns</span><span class="p">:</span> <span class="n">Expression</span><span class="p">,</span>
+    <span class="n">timestamps_ms</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Expression</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">frame_selector</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"all_frames"</span><span class="p">,</span>
+    <span class="n">sample_interval_ms</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">fps</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">max_frames</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">image_height</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">image_width</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">output</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"image"</span><span class="p">,</span>
+    <span class="nb">format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"jpeg"</span><span class="p">,</span>
+    <span class="n">quality</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">85</span><span class="p">,</span>
+    <span class="n">on_error</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"raise"</span><span class="p">,</span>
+    <span class="n">container_options</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">read_chunk_size</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">max_cached_blocks</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">read_ahead_blocks</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">concurrency</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Extract selected frames as an array on the same output row.</span>
+
+<span class="sd">    This scalar UDF is useful when downstream logic expects all selected frames</span>
+<span class="sd">    from one video together. It accepts an encoded video ``BYTES`` value, URI,</span>
+<span class="sd">    or ``VideoRef``. For streaming one frame per row, prefer</span>
+<span class="sd">    ``video_explode_frames``.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        *columns: Optional encoded video ``BYTES``, URI ``STRING``, or</span>
+<span class="sd">            ``VIDEO_STRUCT`` expression. Omit it to return a reusable UDF, or</span>
+<span class="sd">            provide it to apply the UDF directly. ``timestamps_ms`` requires the</span>
+<span class="sd">            video expression in the same call.</span>
+<span class="sd">        timestamps_ms: Optional ``ARRAY&lt;BIGINT&gt;`` expression of clip-relative</span>
+<span class="sd">            timestamps. The nearest source frame is returned for each value in</span>
+<span class="sd">            request order; ties select the earlier frame.</span>
+<span class="sd">        frame_selector: Frame selection mode, ``"all_frames"`` (default),</span>
+<span class="sd">            ``"keyframe"``, or ``"sample"``.</span>
+<span class="sd">        sample_interval_ms: Sampling interval for ``frame_selector="sample"``.</span>
+<span class="sd">        fps: Sampling rate for ``frame_selector="sample"``. Mutually exclusive</span>
+<span class="sd">            with ``sample_interval_ms``.</span>
+<span class="sd">        max_frames: Optional safety limit for frames retained in memory.</span>
+<span class="sd">            ``None`` retains all selected frames.</span>
+<span class="sd">        image_height: Optional output frame height in pixels. Must be provided</span>
+<span class="sd">            together with ``image_width``. When set, PyAV resizes each decoded</span>
+<span class="sd">            frame during materialization before it becomes an ``IMAGE`` value.</span>
+<span class="sd">        image_width: Optional output frame width in pixels. Must be provided</span>
+<span class="sd">            together with ``image_height``.</span>
+<span class="sd">        output: ``"image"`` (default) for decoded images or ``"data_url"``</span>
+<span class="sd">            for base64-encoded image URLs.</span>
+<span class="sd">        format: Data URL image format: ``"jpeg"`` (default), ``"png"``, or</span>
+<span class="sd">            ``"webp"``. It can only be configured with ``output="data_url"``.</span>
+<span class="sd">        quality: JPEG or WebP quality from 1 to 100. Defaults to 85. It can only</span>
+<span class="sd">            be configured with ``output="data_url"`` and does not apply to PNG.</span>
+<span class="sd">        on_error: Error handling policy. ``"raise"`` propagates failures;</span>
+<span class="sd">            ``"null"`` returns ``NULL`` for classified media or selection errors.</span>
+<span class="sd">            Recognized invalid options, URI I/O errors (including missing files)</span>
+<span class="sd">            and unclassified native failures (including ambiguous ``EINVAL``)</span>
+<span class="sd">            always raise.</span>
+<span class="sd">        container_options: Optional PyAV ``av.open`` arguments. A valid forced</span>
+<span class="sd">            ``format`` that does not match the input is a media error governed</span>
+<span class="sd">            by ``on_error``; it is not an invalid option value. For example,</span>
+<span class="sd">            ``{"format": "mp4"}`` rejects Matroska input.</span>
+<span class="sd">        read_chunk_size: Optional Java-backed file read chunk size in bytes.</span>
+<span class="sd">            Must not exceed the 16 MiB Java bridge read range limit.</span>
+<span class="sd">        max_cached_blocks: Optional per-file cache block count. ``0`` disables</span>
+<span class="sd">            block caching.</span>
+<span class="sd">        read_ahead_blocks: Optional number of blocks to prefetch after a cache</span>
+<span class="sd">            miss. ``0`` disables read-ahead.</span>
+<span class="sd">        concurrency: UDF concurrency. ``None`` uses the framework default.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        A reusable UDF when no column is supplied, otherwise a DataFrame</span>
+<span class="sd">        expression producing ``ARRAY&lt;IMAGE&gt;`` or, with ``output="data_url"``,</span>
+<span class="sd">        ``ARRAY&lt;STRING&gt;``. The array is retained in memory on the same output</span>
+<span class="sd">        row.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If selection options or direct-call arguments conflict.</span>
+<span class="sd">            With ``on_error="raise"``, invalid timestamps and media also raise.</span>
+
+<span class="sd">    Note:</span>
+<span class="sd">        ``timestamps_ms`` cannot be combined with selector sampling options.</span>
+<span class="sd">        Duplicate timestamps produce duplicate outputs. An empty timestamp</span>
+<span class="sd">        array produces an empty output array. Selection times are relative to</span>
+<span class="sd">        the logical input start even when encoded container timestamps start at</span>
+<span class="sd">        a nonzero value.</span>
+<span class="sd">        Segment and timestamp selection may require backend seek support. Some</span>
+<span class="sd">        negative-PTS Matroska inputs decode sequentially but cannot seek in</span>
+<span class="sd">        PyAV 14.2; seek failures propagate without a full-scan fallback.</span>
+
+<span class="sd">    Example::</span>
+<span class="sd">        &gt;&gt;&gt; extract = video_extract_frames(</span>
+<span class="sd">        ...     frame_selector="sample", fps=1.0, max_frames=16</span>
+<span class="sd">        ... )</span>
+<span class="sd">        &gt;&gt;&gt; df = df.with_column(</span>
+<span class="sd">        ...     "frames", extract(col("video"))</span>
+<span class="sd">        ... )</span>
+<span class="sd">        &gt;&gt;&gt; df = df.with_column(</span>
+<span class="sd">        ...     "frame_urls",</span>
+<span class="sd">        ...     video_extract_frames(</span>
+<span class="sd">        ...         col("video"),</span>
+<span class="sd">        ...         timestamps_ms=col("timestamps_ms"),</span>
+<span class="sd">        ...         output="data_url",</span>
+<span class="sd">        ...         format="jpeg",</span>
+<span class="sd">        ...         quality=85,</span>
+<span class="sd">        ...     ),</span>
+<span class="sd">        ... )</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">timestamps_ms</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">columns</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"timestamps_ms requires exactly one video column"</span><span class="p">)</span>
+        <span class="n">input_columns</span> <span class="o">=</span> <span class="n">columns</span> <span class="o">+</span> <span class="p">(</span><span class="n">timestamps_ms</span><span class="p">,)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">input_columns</span> <span class="o">=</span> <span class="n">columns</span>
+
+    <span class="n">wrapper</span> <span class="o">=</span> <span class="n">udf</span><span class="p">(</span>
+        <span class="n">_VideoExtractFrames</span><span class="p">(</span>
+            <span class="n">frame_selector</span><span class="o">=</span><span class="n">frame_selector</span><span class="p">,</span>
+            <span class="n">sample_interval_ms</span><span class="o">=</span><span class="n">sample_interval_ms</span><span class="p">,</span>
+            <span class="n">fps</span><span class="o">=</span><span class="n">fps</span><span class="p">,</span>
+            <span class="n">max_frames</span><span class="o">=</span><span class="n">max_frames</span><span class="p">,</span>
+            <span class="n">image_height</span><span class="o">=</span><span class="n">image_height</span><span class="p">,</span>
+            <span class="n">image_width</span><span class="o">=</span><span class="n">image_width</span><span class="p">,</span>
+            <span class="n">output</span><span class="o">=</span><span class="n">output</span><span class="p">,</span>
+            <span class="nb">format</span><span class="o">=</span><span class="nb">format</span><span class="p">,</span>
+            <span class="n">quality</span><span class="o">=</span><span class="n">quality</span><span class="p">,</span>
+            <span class="n">on_error</span><span class="o">=</span><span class="n">on_error</span><span class="p">,</span>
+            <span class="n">container_options</span><span class="o">=</span><span class="n">container_options</span><span class="p">,</span>
+            <span class="n">read_chunk_size</span><span class="o">=</span><span class="n">read_chunk_size</span><span class="p">,</span>
+            <span class="n">max_cached_blocks</span><span class="o">=</span><span class="n">max_cached_blocks</span><span class="p">,</span>
+            <span class="n">read_ahead_blocks</span><span class="o">=</span><span class="n">read_ahead_blocks</span><span class="p">,</span>
+            <span class="n">extract_at_timestamps</span><span class="o">=</span><span class="n">timestamps_ms</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="p">),</span>
+        <span class="n">return_dtype</span><span class="o">=</span><span class="n">DataType</span><span class="o">.</span><span class="n">list</span><span class="p">(</span>
+            <span class="n">DataType</span><span class="o">.</span><span class="n">string</span><span class="p">()</span> <span class="k">if</span> <span class="n">output</span> <span class="o">==</span> <span class="s2">"data_url"</span> <span class="k">else</span> <span class="n">DataType</span><span class="o">.</span><span class="n">image</span><span class="p">()</span>
+        <span class="p">),</span>
+        <span class="n">concurrency</span><span class="o">=</span><span class="n">concurrency</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">_build_or_apply_udf</span><span class="p">(</span><span class="n">wrapper</span><span class="p">,</span> <span class="o">*</span><span class="n">input_columns</span><span class="p">)</span></div>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_duration_ms_from_metadata</span><span class="p">(</span><span class="n">metadata</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">metadata</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">metadata</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">metadata</span><span class="p">,</span> <span class="nb">bool</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">_row_duration_ms</span><span class="p">(</span><span class="n">metadata</span><span class="p">)</span>
+
+    <span class="n">duration_ms</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">metadata</span><span class="p">,</span> <span class="s2">"duration_ms"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">duration_ms</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">_row_duration_ms</span><span class="p">(</span><span class="n">duration_ms</span><span class="p">)</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">duration_ms</span> <span class="o">=</span> <span class="n">metadata</span><span class="p">[</span><span class="n">VIDEO_METADATA_FIELDS</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">"duration_ms"</span><span class="p">)]</span>
+    <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">IndexError</span><span class="p">)</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">_VideoSplitDataError</span><span class="p">(</span>
+            <span class="s2">"video_metadata must be a duration_ms value or video_metadata row"</span>
+        <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span>
+    <span class="k">return</span> <span class="n">_row_duration_ms</span><span class="p">(</span><span class="n">duration_ms</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_row_duration_ms</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Validate a duration supplied by one input row."""</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">_optional_time_ms</span><span class="p">(</span><span class="s2">"duration_ms"</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">_VideoSplitDataError</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">))</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_optional_fps</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="p">(</span>
+        <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span>
+        <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span>
+        <span class="ow">or</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+        <span class="ow">or</span> <span class="n">value</span> <span class="o">&lt;=</span> <span class="mi">0</span>
+    <span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"fps must be a positive finite number, got </span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_frame_data_url</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="nb">format</span><span class="p">,</span> <span class="n">quality</span><span class="p">):</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">base64</span>
+
+    <span class="kn">from</span><span class="w"> </span><span class="nn">pyflink.multimodal.codec.image</span><span class="w"> </span><span class="kn">import</span> <span class="n">encode_image_input</span>
+
+    <span class="n">encoded</span> <span class="o">=</span> <span class="n">encode_image_input</span><span class="p">(</span>
+        <span class="n">frame</span><span class="p">,</span> <span class="n">output_format</span><span class="o">=</span><span class="nb">format</span><span class="o">.</span><span class="n">upper</span><span class="p">(),</span> <span class="n">quality</span><span class="o">=</span><span class="n">quality</span>
+    <span class="p">)</span>
+    <span class="n">payload</span> <span class="o">=</span> <span class="n">base64</span><span class="o">.</span><span class="n">b64encode</span><span class="p">(</span><span class="n">encoded</span><span class="p">)</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"ascii"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"data:image/</span><span class="si">{</span><span class="nb">format</span><span class="si">}</span><span class="s2">;base64,</span><span class="si">{</span><span class="n">payload</span><span class="si">}</span><span class="s2">"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_video_segment_ref</span><span class="p">(</span><span class="n">uri</span><span class="p">,</span> <span class="n">start_time_ms</span><span class="p">,</span> <span class="n">end_time_ms</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">Row</span><span class="p">(</span><span class="n">uri</span><span class="o">=</span><span class="n">uri</span><span class="p">,</span> <span class="n">start_time_ms</span><span class="o">=</span><span class="n">start_time_ms</span><span class="p">,</span> <span class="n">end_time_ms</span><span class="o">=</span><span class="n">end_time_ms</span><span class="p">)</span>
+</pre></div>
+
+            </article>
+            
+            
+            
+            <footer class="bd-footer-article">
+                <!-- Previous / next buttons -->
+<div class='prev-next-area'>
+</div>
+            </footer>
+            
+          </div>
+          
+          
+          
+            <div class="bd-sidebar-secondary bd-toc">
+              
+<div class="toc-item">
+  
+<div id="searchbox"></div>
+</div>
+
+<div class="toc-item">
+  
+</div>
+
+<div class="toc-item">
+  
+</div>
+
+            </div>
+          
+          
+        </div>
+        <footer class="bd-footer-content">
+          <div class="bd-footer-content__inner">
+            
+          </div>
+        </footer>
+        
+      </main>
+    </div>
+  </div>
+
+  
+    
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=1e1de1a1873e13ef5536"></script>
+
+  <footer class="bd-footer"><div class="bd-footer__inner container">
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<p class="sphinx-version">
+Created using <a href="http://sphinx-doc.org/">Sphinx</a> 4.5.0.<br>
+</p>
+
+  </div>
+  
+</div>
+  </footer>
+  </body>
+</html>

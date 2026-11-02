@@ -1,0 +1,938 @@
+<!--
+Licensed to the Apache Software Foundation (ASF) under one
+or more contributor license agreements.  See the NOTICE file
+distributed with this work for additional information
+regarding copyright ownership.  The ASF licenses this file
+to you under the Apache License, Version 2.0 (the
+"License"); you may not use this file except in compliance
+with the License.  You may obtain a copy of the License at
+
+  http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing,
+software distributed under the License is distributed on an
+"AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+KIND, either express or implied.  See the License for the
+specific language governing permissions and limitations
+under the License.
+-->
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>PyFlink Extensions &#8212; PyFlink 11.10.0a1 documentation</title>
+  <script>
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=1e1de1a1873e13ef5536" rel="stylesheet">
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=1e1de1a1873e13ef5536" rel="stylesheet">
+
+  
+  <link rel="stylesheet"
+    href="../../_static/vendor/fontawesome/6.1.2/css/all.min.css">
+  <link rel="preload" as="font" type="font/woff2" crossorigin
+    href="../../_static/vendor/fontawesome/6.1.2/webfonts/fa-solid-900.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin
+    href="../../_static/vendor/fontawesome/6.1.2/webfonts/fa-brands-400.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin
+    href="../../_static/vendor/fontawesome/6.1.2/webfonts/fa-regular-400.woff2">
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=1e1de1a1873e13ef5536">
+
+    <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+    <script src="../../_static/jquery.js"></script>
+    <script src="../../_static/underscore.js"></script>
+    <script src="../../_static/doctools.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/pyflink.extension/index';</script>
+    <link rel="shortcut icon" href="../../_static/navbar-brand-logo.jpg"/>
+
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="pyflink.extension.ExtensionOperator" href="api/pyflink.extension.ExtensionOperator.html" />
+    <link rel="prev" title="pyflink.multimodal.expression.AudioExpressionAccessor.detect_language" href="../pyflink.dataframe/api/pyflink.multimodal.expression.AudioExpressionAccessor.detect_language.html" />
+<script src="_static/pyflink.js" ></script>
+<link rel="stylesheet" href="_static/pyflink.css" type="text/css" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="docsearch:language" content="None">
+  </head>
+  
+  
+  <body data-spy="scroll" data-target="#bd-toc-nav" data-offset="180" data-default-mode="">
+
+  
+  <input type="checkbox" class="sidebar-toggle" name="__primary" id="__primary">
+  <label class="overlay overlay-primary" for="__primary"></label>
+
+  
+  <input type="checkbox" class="sidebar-toggle" name="__secondary" id="__secondary">
+  <label class="overlay overlay-secondary" for="__secondary"></label>
+
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+      
+<form class="bd-search d-flex align-items-center" action="../../search.html" method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search" class="form-control" name="q" id="search-input" placeholder="Search the docs ..." aria-label="Search the docs ..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+    </div>
+  </div>
+
+  
+  <nav class="bd-header navbar navbar-expand-lg bd-navbar" id="navbar-main"><div class="bd-header__inner bd-page-width">
+  <label class="sidebar-toggle primary-toggle" for="__primary">
+      <span class="fa-solid fa-bars"></span>
+  </label>
+  <div id="navbar-start">
+    
+    
+  
+
+
+<a class="navbar-brand logo" href="../../index.html">
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <img src="../../_static/navbar-brand-logo.jpg" class="logo__image only-light" alt="Logo image">
+    <img src="../../_static/navbar-brand-logo.jpg" class="logo__image only-dark" alt="Logo image">
+  
+  
+</a>
+    
+  </div>
+
+  
+  <div class="col-lg-9 navbar-header-items">
+    <div id="navbar-center" class="mr-auto">
+      
+      <div class="navbar-center-item">
+        <nav class="navbar-nav">
+    <p class="sidebar-header-items__title" role="heading" aria-level="1" aria-label="Site Navigation">
+        Site Navigation
+    </p>
+    <ul id="navbar-main-elements" class="navbar-nav">
+        
+                <li class="nav-item current active">
+                    <a class="nav-link" href="../index.html">
+                        API Reference
+                    </a>
+                </li>
+                
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../../examples/index.html">
+                        Examples
+                    </a>
+                </li>
+                
+    </ul>
+</nav>
+      </div>
+      
+    </div>
+
+    <div id="navbar-end">
+      <div class="navbar-end-item navbar-end__search-button-container">
+        
+<button class="btn btn-sm navbar-btn search-button search-button__button" title="Search" data-toggle="tooltip">
+  <i class="fa-solid fa-magnifying-glass"></i>
+</button>
+      </div>
+      
+      <div class="navbar-end-item">
+        <span class="theme-switch-button btn btn-sm btn-outline-primary navbar-btn rounded-circle" title="light/dark" data-toggle="tooltip">
+    <a class="theme-switch" data-mode="light"><i class="fa-solid fa-sun"></i></a>
+    <a class="theme-switch" data-mode="dark"><i class="fa-regular fa-moon"></i></a>
+    <a class="theme-switch" data-mode="auto"><i class="fa-solid fa-circle-half-stroke"></i></a>
+</span>
+      </div>
+      
+      <div class="navbar-end-item">
+        <ul id="navbar-icon-links" class="navbar-nav" aria-label="Icon Links">
+      </ul>
+      </div>
+      
+    </div>
+  </div>
+
+
+  
+  <div class="search-button-container--mobile">
+<button class="btn btn-sm navbar-btn search-button search-button__button" title="Search" data-toggle="tooltip">
+  <i class="fa-solid fa-magnifying-glass"></i>
+</button>
+  </div>
+
+  
+  <label class="sidebar-toggle secondary-toggle" for="__secondary">
+      <span class="fa-solid fa-outdent"></span>
+  </label>
+  
+
+</div>
+  </nav>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+      
+      <div class="navbar-center-item">
+        <nav class="navbar-nav">
+    <p class="sidebar-header-items__title" role="heading" aria-level="1" aria-label="Site Navigation">
+        Site Navigation
+    </p>
+    <ul id="navbar-main-elements" class="navbar-nav">
+        
+                <li class="nav-item current active">
+                    <a class="nav-link" href="../index.html">
+                        API Reference
+                    </a>
+                </li>
+                
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../../examples/index.html">
+                        Examples
+                    </a>
+                </li>
+                
+    </ul>
+</nav>
+      </div>
+      
+      </div>
+    
+
+    
+    
+    <div class="sidebar-header-items__end">
+      
+      <div class="navbar-end-item">
+        <span class="theme-switch-button btn btn-sm btn-outline-primary navbar-btn rounded-circle" title="light/dark" data-toggle="tooltip">
+    <a class="theme-switch" data-mode="light"><i class="fa-solid fa-sun"></i></a>
+    <a class="theme-switch" data-mode="dark"><i class="fa-regular fa-moon"></i></a>
+    <a class="theme-switch" data-mode="auto"><i class="fa-solid fa-circle-half-stroke"></i></a>
+</span>
+      </div>
+      
+      <div class="navbar-end-item">
+        <ul id="navbar-icon-links" class="navbar-nav" aria-label="Icon Links">
+      </ul>
+      </div>
+      
+    </div>
+    
+  </div>
+
+  
+  <div class="sidebar-start-items sidebar-primary__section">
+    <div class="sidebar-start-items__item"><nav class="bd-links" id="bd-docs-nav" aria-label="Section navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">
+    Section Navigation
+  </p>
+  <div class="bd-toc-item navbar-nav">
+    <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../pyflink.dataframe/index.html">PyFlink DataFrame</a></li>
+<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">PyFlink Extensions</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" type="checkbox"/><label class="toctree-toggle" for="toctree-checkbox-1"><i class="fa-solid fa-chevron-down"></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="api/pyflink.extension.ExtensionOperator.html">pyflink.extension.ExtensionOperator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/pyflink.extension.EXTENSION_CORE_API_VERSION.html">pyflink.extension.EXTENSION_CORE_API_VERSION</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/pyflink.extension.ExtensionOperatorKind.html">pyflink.extension.ExtensionOperatorKind</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/pyflink.extension.ExtensionOperatorSpec.html">pyflink.extension.ExtensionOperatorSpec</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/pyflink.extension.ExtensionProvider.html">pyflink.extension.ExtensionProvider</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/pyflink.extension.ExtensionScalarFunctionAdapter.html">pyflink.extension.ExtensionScalarFunctionAdapter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/pyflink.extension.ExtensionScalarFunctionCallMode.html">pyflink.extension.ExtensionScalarFunctionCallMode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/pyflink.extension.ExtensionScalarFunctionSpec.html">pyflink.extension.ExtensionScalarFunctionSpec</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/pyflink.extension.ExtensionTableFunctionAdapter.html">pyflink.extension.ExtensionTableFunctionAdapter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/pyflink.extension.ExtensionTableFunctionSpec.html">pyflink.extension.ExtensionTableFunctionSpec</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../pyflink.multimodal/index.html">PyFlink Multimodal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pyflink.table/index.html">PyFlink Table</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pyflink.datastream/index.html">PyFlink DataStream</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pyflink.common/index.html">PyFlink Common</a></li>
+</ul>
+
+  </div>
+</nav>
+    </div>
+  </div>
+  
+
+  
+  <div class="sidebar-end-items sidebar-primary__section">
+    <div class="sidebar-end-items__item">
+    </div>
+  </div>
+
+      </div>
+      <main class="bd-main">
+        
+        
+        <div class="bd-content">
+          <div class="bd-article-container">
+            
+            <div class="bd-header-article">
+                
+            </div>
+            
+            
+            <article class="bd-article" role="main">
+              
+  <section id="pyflink-extensions">
+<h1>PyFlink Extensions<a class="headerlink" href="#pyflink-extensions" title="Permalink to this headline">#</a></h1>
+<p>PyFlink Extensions adapt operators from independently released Python libraries to
+the existing PyFlink UDF and UDTF execution path. The PyFlink wheel contains only the
+Extension Core contracts. Each supported library is installed separately and owns a
+named child module such as <code class="docutils literal notranslate"><span class="pre">pyflink.extension.example</span></code>.</p>
+<section id="using-an-extension-operator">
+<h2>Using an Extension operator<a class="headerlink" href="#using-an-extension-operator" title="Permalink to this headline">#</a></h2>
+<p>An Extension library exposes an <code class="docutils literal notranslate"><span class="pre">operator</span></code> function under its own namespace. The
+library name is part of the API so that neither PyFlink nor the user has to register or
+guess which library owns an imported symbol.</p>
+<p>The API deliberately uses two calls. The following example uses the same illustrative
+library implemented in <code class="docutils literal notranslate"><span class="pre">Writing</span> <span class="pre">an</span> <span class="pre">Extension</span> <span class="pre">package</span></code> below. Assume that:</p>
+<ul class="simple">
+<li><p>The third-party distribution <code class="docutils literal notranslate"><span class="pre">example-library==2.3.0</span></code> provides
+<code class="docutils literal notranslate"><span class="pre">example_library.NormalizeText(text_key=&quot;text&quot;)</span></code>. Its <code class="docutils literal notranslate"><span class="pre">process(record)</span></code> method
+normalizes whitespace in that string field and preserves all other fields.
+The Adapter below preserves null text values without invoking the third-party method.</p></li>
+<li><p>An independently installed Extension provides <code class="docutils literal notranslate"><span class="pre">pyflink.extension.example</span></code>.
+These package names illustrate the contract; they are not built-in packages.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">df</span></code> is an existing DataFrame with a <code class="docutils literal notranslate"><span class="pre">body</span></code> column of type <code class="docutils literal notranslate"><span class="pre">STRING</span></code>.</p></li>
+</ul>
+<p>This example supports only <code class="docutils literal notranslate"><span class="pre">general</span></code> execution and the constructor argument
+<code class="docutils literal notranslate"><span class="pre">text_key</span></code>. Concrete libraries publish their own supported formats and parameters:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pyflink.dataframe</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pf</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">example_library</span><span class="w"> </span><span class="kn">import</span> <span class="n">NormalizeText</span>
+
+<span class="c1"># Call 1 selects the library-owned planning rule and configures Flink execution.</span>
+<span class="n">Normalize</span> <span class="o">=</span> <span class="n">pf</span><span class="o">.</span><span class="n">extension</span><span class="o">.</span><span class="n">example</span><span class="o">.</span><span class="n">operator</span><span class="p">(</span>
+    <span class="n">NormalizeText</span><span class="p">,</span>
+    <span class="n">func_type</span><span class="o">=</span><span class="s2">"general"</span><span class="p">,</span>
+    <span class="n">concurrency</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># Call 2 binds the third-party constructor arguments. It does not construct</span>
+<span class="c1"># the third-party object on the Driver.</span>
+<span class="n">normalize</span> <span class="o">=</span> <span class="n">Normalize</span><span class="p">(</span><span class="n">text_key</span><span class="o">=</span><span class="s2">"body"</span><span class="p">)</span>
+
+<span class="c1"># The concrete Spec checks the lazy DataFrame schema and infers the output.</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">normalize</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The first call returns a normal Python constructor-binding function. Its runtime
+<code class="docutils literal notranslate"><span class="pre">inspect.signature</span></code> comes from the concrete operator Spec, while the independently
+installed Extension package can ship <code class="docutils literal notranslate"><span class="pre">.pyi</span></code> declarations for static IDE completion.
+The second call returns a shallowly read-only <code class="xref py py-class docutils literal notranslate"><span class="pre">ExtensionOperator</span></code> Driver value:
+its fields cannot be reassigned and its argument mappings cannot be edited at the top
+level. Nested argument values are not copied or recursively frozen. Users must not
+mutate these values after binding; for example, changing a nested <code class="docutils literal notranslate"><span class="pre">model_params</span></code> dict
+would change the configuration observed by later planning and serialization.</p>
+<p>Core describes the common <code class="docutils literal notranslate"><span class="pre">operator</span></code> signature for lazily loaded library modules,
+so accessing <code class="docutils literal notranslate"><span class="pre">pf.extension.&lt;library&gt;.operator</span></code> preserves the third-party constructor
+parameters without importing or registering that library in Core. This is a static
+type description, not another runtime wrapper. The PyFlink wheel includes
+<code class="docutils literal notranslate"><span class="pre">py.typed</span></code> markers for its DataFrame and Extension subpackages; an Extension wheel
+owns any additional third-party constructor stubs. Runtime <code class="docutils literal notranslate"><span class="pre">inspect.signature</span></code>
+alone does not replace these static declarations.</p>
+<p>For a library that supports Arrow, <code class="docutils literal notranslate"><span class="pre">batch_size</span></code> in the first call controls the Flink
+Arrow bundle. A same-named argument in the second call is valid only if that library’s
+third-party constructor supports it. These are independent settings; neither is
+supported by the general-only normalization example above.</p>
+<section id="application-modes">
+<h3>Application modes<a class="headerlink" href="#application-modes" title="Permalink to this headline">#</a></h3>
+<p>The concrete Spec selects exactly one application position. A mismatch fails while the
+Python Driver is building the job, before JobGraph submission.</p>
+<table class="table">
+<colgroup>
+<col style="width: 45%" />
+<col style="width: 55%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Declared contract</p></th>
+<th class="head"><p>User application</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DATAFRAME_MAP</span></code> scalar function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">df.map(operator)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DATAFRAME_FILTER</span></code> scalar function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">df.filter(operator)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">EXPRESSION</span></code> scalar function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">operator(df[&quot;column&quot;])</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Table function</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">df.flat_map(operator)</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">func_type=&quot;arrow&quot;</span></code> is a transport choice for the same <code class="docutils literal notranslate"><span class="pre">df.map(operator)</span></code> API; it
+does not make the operator a <code class="docutils literal notranslate"><span class="pre">map_batches</span></code> function. <code class="docutils literal notranslate"><span class="pre">DataFrame.map_batches</span></code> does
+not accept an <code class="xref py py-class docutils literal notranslate"><span class="pre">ExtensionOperator</span></code> in the initial release.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Extension operators use the existing Flink planner without changing native UDF
+evaluation semantics. In particular, native <code class="docutils literal notranslate"><span class="pre">Table.map</span></code> may evaluate a
+non-deterministic ROW-returning function separately for different output fields.
+The Extension API does not fix that existing call-boundary limitation or guarantee
+one invocation per input row. Fixing it requires a separate planner change; setting
+<code class="docutils literal notranslate"><span class="pre">deterministic=True</span></code> is valid only for genuinely deterministic operators, not as
+a workaround for stochastic results or side effects.</p>
+</div>
+<p>For Arrow ROW results, a package Adapter should return a <code class="docutils literal notranslate"><span class="pre">RecordBatch</span></code> containing
+one <code class="docutils literal notranslate"><span class="pre">StructArray</span></code> column, with the declared output fields as its children. For
+example, <code class="docutils literal notranslate"><span class="pre">ROW&lt;id</span> <span class="pre">BIGINT,</span> <span class="pre">body</span> <span class="pre">STRING&gt;</span></code> is one struct column containing <code class="docutils literal notranslate"><span class="pre">id</span></code> and
+<code class="docutils literal notranslate"><span class="pre">body</span></code>, not two top-level batch columns. This preserves each function result’s
+boundary when Flink combines several calls in one Arrow batch. A package’s
+result converter performs this packing; it does not change
+the DataFrame’s visible column names or require a shared Arrow coder modification.</p>
+<p>The initial Core reserves <code class="docutils literal notranslate"><span class="pre">EXPRESSION</span></code> for Specs whose validation and result type do
+not depend on the argument Expressions’ logical types. Propagating input-dependent
+types, such as fixed <code class="docutils literal notranslate"><span class="pre">IMAGE</span></code> dimensions, requires the separate Typed Expression work
+and is not part of this release.</p>
+<p>Users must not pass <code class="docutils literal notranslate"><span class="pre">return_dtype</span></code> when applying an Extension. The concrete Spec owns
+input validation and exact result-type inference. This keeps third-party output fields,
+configured column names, and predicate nullability consistent between Driver planning
+and Worker conversion.</p>
+</section>
+<section id="execution-lifecycle">
+<h3>Execution lifecycle<a class="headerlink" href="#execution-lifecycle" title="Permalink to this headline">#</a></h3>
+<p>The Extension Core is planning glue, not another execution engine:</p>
+<ol class="arabic simple">
+<li><p>The library-specific <code class="docutils literal notranslate"><span class="pre">operator</span></code> facade asks its <code class="xref py py-class docutils literal notranslate"><span class="pre">ExtensionProvider</span></code> for the
+concrete Spec identified by the imported symbol’s fully qualified name.</p></li>
+<li><p>The Spec validates the third-party constructor call and the second call returns an
+<code class="xref py py-class docutils literal notranslate"><span class="pre">ExtensionOperator</span></code>. No third-party object or model is created.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">map</span></code>, <code class="docutils literal notranslate"><span class="pre">filter</span></code> and <code class="docutils literal notranslate"><span class="pre">flat_map</span></code> supply the lazy DataFrame’s input schema.
+The Spec validates it, infers the exact result type, and selects an Adapter.
+Expression calls instead pass <code class="docutils literal notranslate"><span class="pre">input_schema=None</span></code> and empty input type/name
+lists; their result type must not depend on input Expression types. Core checks
+their argument count against the Adapter’s Python <code class="docutils literal notranslate"><span class="pre">eval</span></code> signature.</p></li>
+<li><p>Core creates an existing PyFlink UDF or UDTF wrapper around a lightweight Adapter.
+Only the operator name, explicit constructor arguments, field names, result type,
+and serializable Adapter options cross the Driver/Worker boundary.</p></li>
+<li><p>On the Worker, the Adapter’s <code class="docutils literal notranslate"><span class="pre">open</span></code> method imports and constructs the third-party
+operator. <code class="docutils literal notranslate"><span class="pre">eval</span></code> converts values, calls the library API, validates the result, and
+returns values matching the inferred Flink type. <code class="docutils literal notranslate"><span class="pre">close</span></code> releases resources owned
+by that Adapter.</p></li>
+</ol>
+<p>The Provider, Spec, and package manifest remain on the Driver. The imported third-party
+symbol is used by the first call to prove a stable FQN and preserve constructor metadata;
+the resulting <code class="xref py py-class docutils literal notranslate"><span class="pre">ExtensionOperator</span></code> retains only that Spec/FQN identity, not the
+class object. Live models, threads, file handles, and third-party operator instances must
+never be captured in the serialized Adapter.</p>
+</section>
+</section>
+<section id="writing-an-extension-package">
+<h2>Writing an Extension package<a class="headerlink" href="#writing-an-extension-package" title="Permalink to this headline">#</a></h2>
+<p>An Extension package implements three responsibilities. They are separate because they
+have different owners and lifecycles, not to create a second runtime stack.</p>
+<p>Because Extension wheels are installed independently from PyFlink, each Provider should
+validate <a class="reference internal" href="api/pyflink.extension.EXTENSION_CORE_API_VERSION.html#pyflink.extension.EXTENSION_CORE_API_VERSION" title="pyflink.extension.EXTENSION_CORE_API_VERSION"><code class="xref py py-data docutils literal notranslate"><span class="pre">pyflink.extension.EXTENSION_CORE_API_VERSION</span></code></a> before using its Core
+contracts. This produces an explicit compatibility error when a wheel is combined with
+the wrong PyFlink release.</p>
+<table class="table">
+<colgroup>
+<col style="width: 49%" />
+<col style="width: 51%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Component</p></th>
+<th class="head"><p>Responsibility and example</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="xref py py-class docutils literal notranslate"><span class="pre">ExtensionProvider</span></code></p></td>
+<td><p>Own one library version, validate its Python
+environment, and map an operator FQN to one
+immutable Spec.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-class docutils literal notranslate"><span class="pre">ExtensionOperatorSpec</span></code></p></td>
+<td><p>Describe one symbol’s constructor, Function
+kind, application mode, input checks, result
+type, and Adapter choice on the Driver.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-class docutils literal notranslate"><span class="pre">ExtensionScalarFunctionAdapter</span></code> or</p></td>
+<td><p>Enter the native Flink Function lifecycle on</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-class docutils literal notranslate"><span class="pre">ExtensionTableFunctionAdapter</span></code></p></td>
+<td><p>the Worker, convert data, and invoke the
+third-party operator.</p></td>
+</tr>
+</tbody>
+</table>
+<section id="provider-example">
+<h3>Provider example<a class="headerlink" href="#provider-example" title="Permalink to this headline">#</a></h3>
+<p>The Provider is a small, library-owned index. It does not scan entry points, route other
+libraries, or construct operators:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">importlib.metadata</span><span class="w"> </span><span class="kn">import</span> <span class="n">PackageNotFoundError</span><span class="p">,</span> <span class="n">version</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">pyflink.extension</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">extension_core</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">ExampleProvider</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Expose the validated Specs shipped by one Extension wheel."""</span>
+
+    <span class="n">library_name</span> <span class="o">=</span> <span class="s2">"example"</span>
+    <span class="n">extension_version</span> <span class="o">=</span> <span class="s2">"0.1.0"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">specs</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_specs</span> <span class="o">=</span> <span class="p">{</span><span class="n">spec</span><span class="o">.</span><span class="n">operator_fqn</span><span class="p">:</span> <span class="n">spec</span> <span class="k">for</span> <span class="n">spec</span> <span class="ow">in</span> <span class="n">specs</span><span class="p">}</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">validate_environment</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Check Core compatibility and the certified third-party version."""</span>
+        <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">extension_core</span><span class="p">,</span> <span class="s2">"EXTENSION_CORE_API_VERSION"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"example-extension requires Extension Core API version 1"</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">installed_version</span> <span class="o">=</span> <span class="n">version</span><span class="p">(</span><span class="s2">"example-library"</span><span class="p">)</span>
+        <span class="k">except</span> <span class="n">PackageNotFoundError</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"example-library is not installed"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+        <span class="k">if</span> <span class="n">installed_version</span> <span class="o">!=</span> <span class="s2">"2.3.0"</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="s2">"example-extension requires example-library==2.3.0, found </span><span class="si">{}</span><span class="s2">"</span>
+                <span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">installed_version</span><span class="p">)</span>
+            <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_operator_spec</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">operator_fqn</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Return the one concrete planning rule for this importable symbol."""</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_specs</span><span class="p">[</span><span class="n">operator_fqn</span><span class="p">]</span>
+        <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"pyflink.extension.example does not support </span><span class="si">{}</span><span class="s2">"</span>
+                <span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">operator_fqn</span><span class="p">)</span>
+            <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+</pre></div>
+</div>
+<p>A library’s public <code class="docutils literal notranslate"><span class="pre">operator</span></code> function passes this fixed Provider and the imported
+symbol to <a class="reference internal" href="#pyflink.extension.extension_operator.create_extension_operator_constructor" title="pyflink.extension.extension_operator.create_extension_operator_constructor"><code class="xref py py-func docutils literal notranslate"><span class="pre">create_extension_operator_constructor()</span></code></a>.
+This helper’s public import path is
+<code class="docutils literal notranslate"><span class="pre">pyflink.extension.extension_operator.create_extension_operator_constructor</span></code>; it does
+not require a top-level re-export. The complete <code class="docutils literal notranslate"><span class="pre">Library</span> <span class="pre">entry</span> <span class="pre">point</span></code> example below
+shows this call. The symbol’s FQN is the only lookup key, so users do not provide a
+string operator name.</p>
+</section>
+<section id="adapter-example">
+<h3>Adapter example<a class="headerlink" href="#adapter-example" title="Permalink to this headline">#</a></h3>
+<p>Define the Adapter before the Spec because the Spec refers to its class directly.
+The Adapter owns all Worker-only state. This simplified example implements the
+<code class="docutils literal notranslate"><span class="pre">general</span></code> transport and preserves the complete input row. A library must implement
+and test the Arrow input/output layout before adding <code class="docutils literal notranslate"><span class="pre">arrow</span></code> to the Spec’s supported
+formats; every format must normalize values to the inferred Flink type.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">importlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">import_module</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyflink.common</span><span class="w"> </span><span class="kn">import</span> <span class="n">Row</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyflink.extension</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExtensionScalarFunctionAdapter</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">NormalizeAdapter</span><span class="p">(</span><span class="n">ExtensionScalarFunctionAdapter</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Convert Flink rows and invoke the third-party normalize protocol."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">open</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">function_context</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Import and construct the operator only after Worker startup."""</span>
+        <span class="n">module_name</span><span class="p">,</span> <span class="n">class_name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_operator_fqn</span><span class="o">.</span><span class="n">rsplit</span><span class="p">(</span><span class="s2">"."</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">operator_class</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">import_module</span><span class="p">(</span><span class="n">module_name</span><span class="p">),</span> <span class="n">class_name</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_operator</span> <span class="o">=</span> <span class="n">operator_class</span><span class="p">(</span>
+            <span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">_operator_args</span><span class="p">,</span>
+            <span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">_operator_kwargs</span><span class="p">,</span>
+        <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">eval</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="o">*</span><span class="n">remaining_values</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Return values that exactly match the Spec's inferred Row type."""</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_reassemble_row_input</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">remaining_values</span><span class="p">)</span>
+        <span class="n">record</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_input_field_names</span><span class="p">,</span> <span class="n">value</span><span class="p">))</span>
+        <span class="n">text_key</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_operator_kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"text_key"</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">record</span><span class="p">[</span><span class="n">text_key</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">Row</span><span class="p">(</span><span class="o">**</span><span class="n">record</span><span class="p">)</span>
+        <span class="n">normalized</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_operator</span><span class="o">.</span><span class="n">process</span><span class="p">(</span><span class="n">record</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">Row</span><span class="p">(</span><span class="o">**</span><span class="n">normalized</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">close</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Release only resources created by this Adapter instance."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_operator</span> <span class="o">=</span> <span class="kc">None</span>
+</pre></div>
+</div>
+<p>The native runner normally supplies one <code class="docutils literal notranslate"><span class="pre">Row</span></code>. If an input field comes from another
+Python UDF, it can instead pass the fields as separate positional arguments. Whole-row
+Adapters must accept both forms and call <code class="docutils literal notranslate"><span class="pre">_reassemble_row_input</span></code> before converting
+values. For example, <code class="docutils literal notranslate"><span class="pre">Row(7,</span> <span class="pre">&quot;hello&quot;)</span></code> and the chained call <code class="docutils literal notranslate"><span class="pre">eval(7,</span> <span class="pre">&quot;hello&quot;)</span></code> both
+become the same complete input row. Expression-mode Adapters have their own declared
+argument list and must not use this whole-row helper.</p>
+</section>
+<section id="spec-example">
+<h3>Spec example<a class="headerlink" href="#spec-example" title="Permalink to this headline">#</a></h3>
+<p>The following abbreviated Spec shows where constructor and schema rules belong. A real
+Extension should use typed concrete classes and library-specific error messages.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">inspect</span><span class="w"> </span><span class="kn">import</span> <span class="n">Parameter</span><span class="p">,</span> <span class="n">Signature</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyflink.dataframe</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataType</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyflink.extension</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">ExtensionOperatorKind</span><span class="p">,</span>
+    <span class="n">ExtensionScalarFunctionCallMode</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyflink.table.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">CharType</span><span class="p">,</span> <span class="n">VarCharType</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">NormalizeSpec</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Plan one supported normalize symbol without importing its runtime."""</span>
+
+    <span class="n">operator_fqn</span> <span class="o">=</span> <span class="s2">"example_library.NormalizeText"</span>
+    <span class="n">operator_kind</span> <span class="o">=</span> <span class="n">ExtensionOperatorKind</span><span class="o">.</span><span class="n">SCALAR_FUNCTION</span>
+    <span class="n">call_mode</span> <span class="o">=</span> <span class="n">ExtensionScalarFunctionCallMode</span><span class="o">.</span><span class="n">DATAFRAME_MAP</span>
+    <span class="n">supported_func_types</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">({</span><span class="s2">"general"</span><span class="p">})</span>
+    <span class="n">adapter_class</span> <span class="o">=</span> <span class="n">NormalizeAdapter</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_constructor_signature</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Expose all supported third-party constructor parameters."""</span>
+        <span class="k">return</span> <span class="n">Signature</span><span class="p">([</span>
+            <span class="n">Parameter</span><span class="p">(</span>
+                <span class="s2">"text_key"</span><span class="p">,</span>
+                <span class="n">Parameter</span><span class="o">.</span><span class="n">KEYWORD_ONLY</span><span class="p">,</span>
+                <span class="n">default</span><span class="o">=</span><span class="s2">"text"</span><span class="p">,</span>
+            <span class="p">),</span>
+        <span class="p">])</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">bind_arguments</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">args</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Reject unknown arguments while retaining only explicit values."""</span>
+        <span class="n">bound</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_constructor_signature</span><span class="p">()</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">bound</span><span class="o">.</span><span class="n">args</span><span class="p">,</span> <span class="n">bound</span><span class="o">.</span><span class="n">kwargs</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">validate_input</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">input_schema</span><span class="p">,</span> <span class="n">input_types</span><span class="p">,</span> <span class="n">operator_args</span><span class="p">,</span> <span class="n">operator_kwargs</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Check configured fields and logical types without reading rows."""</span>
+        <span class="n">text_key</span> <span class="o">=</span> <span class="n">operator_kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"text_key"</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">)</span>
+        <span class="n">field_names</span> <span class="o">=</span> <span class="n">input_schema</span><span class="o">.</span><span class="n">get_field_names</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">text_key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">field_names</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"missing input column </span><span class="si">{!r}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">text_key</span><span class="p">))</span>
+        <span class="n">text_type</span> <span class="o">=</span> <span class="n">input_schema</span><span class="o">.</span><span class="n">get_field_data_types</span><span class="p">()[</span><span class="n">field_names</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">text_key</span><span class="p">)]</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">text_type</span><span class="p">,</span> <span class="p">(</span><span class="n">CharType</span><span class="p">,</span> <span class="n">VarCharType</span><span class="p">)):</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
+                <span class="s2">"input column </span><span class="si">{!r}</span><span class="s2"> must be STRING, got </span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">text_key</span><span class="p">,</span> <span class="n">text_type</span><span class="p">)</span>
+            <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">infer_result_type</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">input_schema</span><span class="p">,</span> <span class="n">input_types</span><span class="p">,</span> <span class="n">operator_args</span><span class="p">,</span> <span class="n">operator_kwargs</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Return the exact logical output required from the Adapter."""</span>
+        <span class="k">return</span> <span class="n">DataType</span><span class="o">.</span><span class="n">struct</span><span class="p">([</span>
+            <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">data_type</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">data_type</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span>
+                <span class="n">input_schema</span><span class="o">.</span><span class="n">get_field_names</span><span class="p">(),</span> <span class="n">input_types</span>
+            <span class="p">)</span>
+        <span class="p">])</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_adapter_options</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">operator_args</span><span class="p">,</span> <span class="n">operator_kwargs</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""This example needs no Worker configuration beyond constructor arguments."""</span>
+        <span class="k">return</span> <span class="p">{}</span>
+</pre></div>
+</div>
+<p>The first call obtains the constructor signature; the second call checks the supplied
+third-party arguments against it. Neither step needs a DataFrame. When the operator
+is passed to <code class="docutils literal notranslate"><span class="pre">df.map</span></code>, input and output rules use the logical <code class="docutils literal notranslate"><span class="pre">TableSchema</span></code> already
+available during job construction, without reading rows.</p>
+<p>The Spec also owns any library-specific configuration snapshot. Core copies only the
+outer argument containers. If a library promises that binding captures nested values,
+its <code class="docutils literal notranslate"><span class="pre">ExtensionOperatorSpec.bind_arguments</span></code> implementation must validate and copy the
+supported mutable values. For example, a Spec accepting <code class="docutils literal notranslate"><span class="pre">model_params={&quot;labels&quot;:</span> <span class="pre">[...]}</span></code>
+can copy that dict and its supported list values before returning them. Core must not
+blindly deep-copy arbitrary third-party objects, which may have identity-sensitive or
+non-copyable state. This responsibility belongs to the Spec, not the Provider index.</p>
+</section>
+<section id="library-entry-point">
+<h3>Library entry point<a class="headerlink" href="#library-entry-point" title="Permalink to this headline">#</a></h3>
+<p>The independently installed library exposes the following function from
+<code class="docutils literal notranslate"><span class="pre">pyflink.extension.example</span></code>. <code class="docutils literal notranslate"><span class="pre">ExampleProvider</span></code> and <code class="docutils literal notranslate"><span class="pre">NormalizeSpec</span></code> are the
+library-owned classes shown above; the library initializes its small Spec index once.
+Every option below belongs to Flink execution. The returned function accepts the
+third-party constructor parameters instead, such as <code class="docutils literal notranslate"><span class="pre">text_key=&quot;body&quot;</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Optional</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyflink.extension</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExtensionOperator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyflink.extension.extension_operator</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">create_extension_operator_constructor</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">_provider</span> <span class="o">=</span> <span class="n">ExampleProvider</span><span class="p">([</span><span class="n">NormalizeSpec</span><span class="p">()])</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">operator</span><span class="p">(</span>
+    <span class="n">operator_symbol</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="nb">object</span><span class="p">],</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">func_type</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"general"</span><span class="p">,</span>
+    <span class="n">deterministic</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">concurrency</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">batch_size</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">num_gpus</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">gpu_type</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">ExtensionOperator</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Configure Flink execution and return a third-party constructor binder."""</span>
+    <span class="k">return</span> <span class="n">create_extension_operator_constructor</span><span class="p">(</span>
+        <span class="n">provider</span><span class="o">=</span><span class="n">_provider</span><span class="p">,</span>
+        <span class="n">operator_symbol</span><span class="o">=</span><span class="n">operator_symbol</span><span class="p">,</span>
+        <span class="n">func_type</span><span class="o">=</span><span class="n">func_type</span><span class="p">,</span>
+        <span class="n">deterministic</span><span class="o">=</span><span class="n">deterministic</span><span class="p">,</span>
+        <span class="n">concurrency</span><span class="o">=</span><span class="n">concurrency</span><span class="p">,</span>
+        <span class="n">batch_size</span><span class="o">=</span><span class="n">batch_size</span><span class="p">,</span>
+        <span class="n">num_gpus</span><span class="o">=</span><span class="n">num_gpus</span><span class="p">,</span>
+        <span class="n">gpu_type</span><span class="o">=</span><span class="n">gpu_type</span><span class="p">,</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+<p>For example, <code class="docutils literal notranslate"><span class="pre">Normalize</span> <span class="pre">=</span> <span class="pre">operator(NormalizeText,</span> <span class="pre">concurrency=2)</span></code> selects a Spec and
+validates Flink options; <code class="docutils literal notranslate"><span class="pre">normalize</span> <span class="pre">=</span> <span class="pre">Normalize(text_key=&quot;body&quot;)</span></code> then validates and
+binds the library’s arguments. Neither call creates <code class="docutils literal notranslate"><span class="pre">NormalizeText</span></code> on the Driver.
+The callable annotations above describe the runtime facade; a library can additionally
+ship parameter-preserving <code class="docutils literal notranslate"><span class="pre">.pyi</span></code> declarations as described earlier.</p>
+</section>
+<section id="failure-ownership">
+<h3>Failure ownership<a class="headerlink" href="#failure-ownership" title="Permalink to this headline">#</a></h3>
+<ul class="simple">
+<li><p>The library facade rejects a symbol without a stable import path.</p></li>
+<li><p>The Provider rejects missing or incompatible package versions and unsupported FQNs.</p></li>
+<li><p>The Spec rejects constructor, application-mode, input-column, input-type, and result
+contract errors while the Driver is building the job.</p></li>
+<li><p>The Adapter reports data-dependent conversion and third-party execution failures with
+the operator FQN, configured fields, and expected Flink type.</p></li>
+</ul>
+<p>Function kinds for aggregate and table-aggregate Extensions are named in
+<code class="xref py py-class docutils literal notranslate"><span class="pre">ExtensionOperatorKind</span></code> so the public vocabulary remains stable, but Core rejects
+them explicitly in the initial release. Supporting them requires matching Spec and
+Adapter contracts built on Flink’s native UDAF lifecycle; they must not be represented
+as scalar functions.</p>
+</section>
+</section>
+<section id="core-api">
+<h2>Core API<a class="headerlink" href="#core-api" title="Permalink to this headline">#</a></h2>
+<table class="autosummary longtable table autosummary">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 90%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/pyflink.extension.ExtensionOperator.html#pyflink.extension.ExtensionOperator" title="pyflink.extension.ExtensionOperator"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ExtensionOperator</span></code></a>(library_name, ...)</p></td>
+<td><p>Hold one validated third-party constructor call before DataFrame planning.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/pyflink.extension.EXTENSION_CORE_API_VERSION.html#pyflink.extension.EXTENSION_CORE_API_VERSION" title="pyflink.extension.EXTENSION_CORE_API_VERSION"><code class="xref py py-obj docutils literal notranslate"><span class="pre">EXTENSION_CORE_API_VERSION</span></code></a></p></td>
+<td><p>int([x]) -&gt; integer int(x, base=10) -&gt; integer</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/pyflink.extension.ExtensionOperatorKind.html#pyflink.extension.ExtensionOperatorKind" title="pyflink.extension.ExtensionOperatorKind"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ExtensionOperatorKind</span></code></a>(value)</p></td>
+<td><p>Identify the Flink Function contract implemented by an Extension.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/pyflink.extension.ExtensionOperatorSpec.html#pyflink.extension.ExtensionOperatorSpec" title="pyflink.extension.ExtensionOperatorSpec"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ExtensionOperatorSpec</span></code></a>(*args, **kwargs)</p></td>
+<td><p>Provide Driver-side constructor and application rules for one operator FQN.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/pyflink.extension.ExtensionProvider.html#pyflink.extension.ExtensionProvider" title="pyflink.extension.ExtensionProvider"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ExtensionProvider</span></code></a>(*args, **kwargs)</p></td>
+<td><p>Own version validation and Driver Specs for one Extension library.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/pyflink.extension.ExtensionScalarFunctionAdapter.html#pyflink.extension.ExtensionScalarFunctionAdapter" title="pyflink.extension.ExtensionScalarFunctionAdapter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ExtensionScalarFunctionAdapter</span></code></a>(*, ...)</p></td>
+<td><p>Base Worker contract for a Provider-owned scalar Extension.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/pyflink.extension.ExtensionScalarFunctionCallMode.html#pyflink.extension.ExtensionScalarFunctionCallMode" title="pyflink.extension.ExtensionScalarFunctionCallMode"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ExtensionScalarFunctionCallMode</span></code></a>(value)</p></td>
+<td><p>Identify where a scalar Extension can be applied in the DataFrame API.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/pyflink.extension.ExtensionScalarFunctionSpec.html#pyflink.extension.ExtensionScalarFunctionSpec" title="pyflink.extension.ExtensionScalarFunctionSpec"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ExtensionScalarFunctionSpec</span></code></a>(*args, **kwargs)</p></td>
+<td><p>Plan one scalar Extension without opening Worker resources.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/pyflink.extension.ExtensionTableFunctionAdapter.html#pyflink.extension.ExtensionTableFunctionAdapter" title="pyflink.extension.ExtensionTableFunctionAdapter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ExtensionTableFunctionAdapter</span></code></a>(*, ...)</p></td>
+<td><p>Base Worker contract for a Provider that emits zero to many rows.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/pyflink.extension.ExtensionTableFunctionSpec.html#pyflink.extension.ExtensionTableFunctionSpec" title="pyflink.extension.ExtensionTableFunctionSpec"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ExtensionTableFunctionSpec</span></code></a>(*args, **kwargs)</p></td>
+<td><p>Plan one row-based Extension that emits zero to many rows.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The public constructor-binding helper for Extension package authors is available from
+the following stable submodule:</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="pyflink.extension.extension_operator.create_extension_operator_constructor">
+<span class="sig-name descname"><span class="pre">create_extension_operator_constructor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">provider</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="api/pyflink.extension.ExtensionProvider.html#pyflink.extension.ExtensionProvider" title="pyflink.extension.extension_operator.ExtensionProvider"><span class="pre">pyflink.extension.extension_operator.ExtensionProvider</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">operator_symbol</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">func_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'general'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deterministic</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">concurrency</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Optional</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Optional</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_gpus</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Optional</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gpu_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Optional</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="api/pyflink.extension.ExtensionOperator.html#pyflink.extension.ExtensionOperator" title="pyflink.extension.extension_operator.ExtensionOperator"><span class="pre">pyflink.extension.extension_operator.ExtensionOperator</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../_modules/pyflink/extension/extension_operator.html#create_extension_operator_constructor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyflink.extension.extension_operator.create_extension_operator_constructor" title="Permalink to this definition">#</a></dt>
+<dd><p>Create a signature-aware constructor for one library Extension operator.</p>
+<p>This is the stable authoring seam used by independently distributed
+<code class="docutils literal notranslate"><span class="pre">pyflink.extension.&lt;library&gt;</span></code> packages. It validates the selected symbol
+and PyFlink execution options on the Driver, but delays construction of the
+third-party operator until its Worker adapter is opened.</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+            </article>
+            
+            
+            
+            <footer class="bd-footer-article">
+                <!-- Previous / next buttons -->
+<div class='prev-next-area'>
+  <a class='left-prev' id="prev-link" href="../pyflink.dataframe/api/pyflink.multimodal.expression.AudioExpressionAccessor.detect_language.html" title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+          <p class="prev-next-subtitle">previous</p>
+          <p class="prev-next-title">pyflink.multimodal.expression.AudioExpressionAccessor.detect_language</p>
+      </div>
+  </a>
+  <a class='right-next' id="next-link" href="api/pyflink.extension.ExtensionOperator.html" title="next page">
+  <div class="prev-next-info">
+      <p class="prev-next-subtitle">next</p>
+      <p class="prev-next-title">pyflink.extension.ExtensionOperator</p>
+  </div>
+  <i class="fa-solid fa-angle-right"></i>
+  </a>
+</div>
+            </footer>
+            
+          </div>
+          
+          
+          
+            <div class="bd-sidebar-secondary bd-toc">
+              
+<div class="toc-item">
+  
+<div class="tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+</div>
+<nav id="bd-toc-nav" class="page-toc">
+    <ul class="visible nav section-nav flex-column">
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#using-an-extension-operator">
+   Using an Extension operator
+  </a>
+  <ul class="nav section-nav flex-column">
+   <li class="toc-h3 nav-item toc-entry">
+    <a class="reference internal nav-link" href="#application-modes">
+     Application modes
+    </a>
+   </li>
+   <li class="toc-h3 nav-item toc-entry">
+    <a class="reference internal nav-link" href="#execution-lifecycle">
+     Execution lifecycle
+    </a>
+   </li>
+  </ul>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#writing-an-extension-package">
+   Writing an Extension package
+  </a>
+  <ul class="nav section-nav flex-column">
+   <li class="toc-h3 nav-item toc-entry">
+    <a class="reference internal nav-link" href="#provider-example">
+     Provider example
+    </a>
+   </li>
+   <li class="toc-h3 nav-item toc-entry">
+    <a class="reference internal nav-link" href="#adapter-example">
+     Adapter example
+    </a>
+   </li>
+   <li class="toc-h3 nav-item toc-entry">
+    <a class="reference internal nav-link" href="#spec-example">
+     Spec example
+    </a>
+   </li>
+   <li class="toc-h3 nav-item toc-entry">
+    <a class="reference internal nav-link" href="#library-entry-point">
+     Library entry point
+    </a>
+   </li>
+   <li class="toc-h3 nav-item toc-entry">
+    <a class="reference internal nav-link" href="#failure-ownership">
+     Failure ownership
+    </a>
+   </li>
+  </ul>
+ </li>
+ <li class="toc-h2 nav-item toc-entry">
+  <a class="reference internal nav-link" href="#core-api">
+   Core API
+  </a>
+ </li>
+</ul>
+
+</nav>
+</div>
+
+<div class="toc-item">
+  
+<div id="searchbox"></div>
+</div>
+
+<div class="toc-item">
+  
+</div>
+
+<div class="toc-item">
+  
+<div class="tocsection sourcelink">
+    <a href="../../_sources/reference/pyflink.extension/index.rst.txt">
+        <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+</div>
+
+</div>
+
+            </div>
+          
+          
+        </div>
+        <footer class="bd-footer-content">
+          <div class="bd-footer-content__inner">
+            
+          </div>
+        </footer>
+        
+      </main>
+    </div>
+  </div>
+
+  
+    
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/pydata-sphinx-theme.js?digest=1e1de1a1873e13ef5536"></script>
+
+  <footer class="bd-footer"><div class="bd-footer__inner container">
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<p class="sphinx-version">
+Created using <a href="http://sphinx-doc.org/">Sphinx</a> 4.5.0.<br>
+</p>
+
+  </div>
+  
+</div>
+  </footer>
+  </body>
+</html>
