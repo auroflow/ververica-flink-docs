@@ -1,0 +1,461 @@
+.. ################################################################################
+     Licensed to the Apache Software Foundation (ASF) under one
+     or more contributor license agreements.  See the NOTICE file
+     distributed with this work for additional information
+     regarding copyright ownership.  The ASF licenses this file
+     to you under the Apache License, Version 2.0 (the
+     "License"); you may not use this file except in compliance
+     with the License.  You may obtain a copy of the License at
+
+         http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+    limitations under the License.
+   ################################################################################
+
+==================
+PyFlink Extensions
+==================
+
+PyFlink Extensions adapt operators from independently released Python libraries to
+the existing PyFlink UDF and UDTF execution path. The PyFlink wheel contains only the
+Extension Core contracts. Each supported library is installed separately and owns a
+named child module such as ``pyflink.extension.example``.
+
+Using an Extension operator
+===========================
+
+An Extension library exposes an ``operator`` function under its own namespace. The
+library name is part of the API so that neither PyFlink nor the user has to register or
+guess which library owns an imported symbol.
+
+The API deliberately uses two calls. The following example uses the same illustrative
+library implemented in ``Writing an Extension package`` below. Assume that:
+
+* The third-party distribution ``example-library==2.3.0`` provides
+  ``example_library.NormalizeText(text_key="text")``. Its ``process(record)`` method
+  normalizes whitespace in that string field and preserves all other fields.
+  The Adapter below preserves null text values without invoking the third-party method.
+* An independently installed Extension provides ``pyflink.extension.example``.
+  These package names illustrate the contract; they are not built-in packages.
+* ``df`` is an existing DataFrame with a ``body`` column of type ``STRING``.
+
+This example supports only ``general`` execution and the constructor argument
+``text_key``. Concrete libraries publish their own supported formats and parameters:
+
+.. code-block:: python
+
+    import pyflink.dataframe as pf
+    from example_library import NormalizeText
+
+    # Call 1 selects the library-owned planning rule and configures Flink execution.
+    Normalize = pf.extension.example.operator(
+        NormalizeText,
+        func_type="general",
+        concurrency=1,
+    )
+
+    # Call 2 binds the third-party constructor arguments. It does not construct
+    # the third-party object on the Driver.
+    normalize = Normalize(text_key="body")
+
+    # The concrete Spec checks the lazy DataFrame schema and infers the output.
+    result = df.map(normalize)
+
+The first call returns a normal Python constructor-binding function. Its runtime
+``inspect.signature`` comes from the concrete operator Spec, while the independently
+installed Extension package can ship ``.pyi`` declarations for static IDE completion.
+The second call returns a shallowly read-only :class:`ExtensionOperator` Driver value:
+its fields cannot be reassigned and its argument mappings cannot be edited at the top
+level. Nested argument values are not copied or recursively frozen. Users must not
+mutate these values after binding; for example, changing a nested ``model_params`` dict
+would change the configuration observed by later planning and serialization.
+
+Core describes the common ``operator`` signature for lazily loaded library modules,
+so accessing ``pf.extension.<library>.operator`` preserves the third-party constructor
+parameters without importing or registering that library in Core. This is a static
+type description, not another runtime wrapper. The PyFlink wheel includes
+``py.typed`` markers for its DataFrame and Extension subpackages; an Extension wheel
+owns any additional third-party constructor stubs. Runtime ``inspect.signature``
+alone does not replace these static declarations.
+
+For a library that supports Arrow, ``batch_size`` in the first call controls the Flink
+Arrow bundle. A same-named argument in the second call is valid only if that library's
+third-party constructor supports it. These are independent settings; neither is
+supported by the general-only normalization example above.
+
+Application modes
+-----------------
+
+The concrete Spec selects exactly one application position. A mismatch fails while the
+Python Driver is building the job, before JobGraph submission.
+
+====================================  ============================================
+Declared contract                     User application
+====================================  ============================================
+``DATAFRAME_MAP`` scalar function     ``df.map(operator)``
+``DATAFRAME_FILTER`` scalar function  ``df.filter(operator)``
+``EXPRESSION`` scalar function        ``operator(df["column"])``
+Table function                        ``df.flat_map(operator)``
+====================================  ============================================
+
+``func_type="arrow"`` is a transport choice for the same ``df.map(operator)`` API; it
+does not make the operator a ``map_batches`` function. ``DataFrame.map_batches`` does
+not accept an :class:`ExtensionOperator` in the initial release.
+
+.. note::
+
+   Extension operators use the existing Flink planner without changing native UDF
+   evaluation semantics. In particular, native ``Table.map`` may evaluate a
+   non-deterministic ROW-returning function separately for different output fields.
+   The Extension API does not fix that existing call-boundary limitation or guarantee
+   one invocation per input row. Fixing it requires a separate planner change; setting
+   ``deterministic=True`` is valid only for genuinely deterministic operators, not as
+   a workaround for stochastic results or side effects.
+
+For Arrow ROW results, a package Adapter should return a ``RecordBatch`` containing
+one ``StructArray`` column, with the declared output fields as its children. For
+example, ``ROW<id BIGINT, body STRING>`` is one struct column containing ``id`` and
+``body``, not two top-level batch columns. This preserves each function result's
+boundary when Flink combines several calls in one Arrow batch. A package's
+result converter performs this packing; it does not change
+the DataFrame's visible column names or require a shared Arrow coder modification.
+
+The initial Core reserves ``EXPRESSION`` for Specs whose validation and result type do
+not depend on the argument Expressions' logical types. Propagating input-dependent
+types, such as fixed ``IMAGE`` dimensions, requires the separate Typed Expression work
+and is not part of this release.
+
+Users must not pass ``return_dtype`` when applying an Extension. The concrete Spec owns
+input validation and exact result-type inference. This keeps third-party output fields,
+configured column names, and predicate nullability consistent between Driver planning
+and Worker conversion.
+
+Execution lifecycle
+-------------------
+
+The Extension Core is planning glue, not another execution engine:
+
+1. The library-specific ``operator`` facade asks its :class:`ExtensionProvider` for the
+   concrete Spec identified by the imported symbol's fully qualified name.
+2. The Spec validates the third-party constructor call and the second call returns an
+   :class:`ExtensionOperator`. No third-party object or model is created.
+3. ``map``, ``filter`` and ``flat_map`` supply the lazy DataFrame's input schema.
+   The Spec validates it, infers the exact result type, and selects an Adapter.
+   Expression calls instead pass ``input_schema=None`` and empty input type/name
+   lists; their result type must not depend on input Expression types. Core checks
+   their argument count against the Adapter's Python ``eval`` signature.
+4. Core creates an existing PyFlink UDF or UDTF wrapper around a lightweight Adapter.
+   Only the operator name, explicit constructor arguments, field names, result type,
+   and serializable Adapter options cross the Driver/Worker boundary.
+5. On the Worker, the Adapter's ``open`` method imports and constructs the third-party
+   operator. ``eval`` converts values, calls the library API, validates the result, and
+   returns values matching the inferred Flink type. ``close`` releases resources owned
+   by that Adapter.
+
+The Provider, Spec, and package manifest remain on the Driver. The imported third-party
+symbol is used by the first call to prove a stable FQN and preserve constructor metadata;
+the resulting :class:`ExtensionOperator` retains only that Spec/FQN identity, not the
+class object. Live models, threads, file handles, and third-party operator instances must
+never be captured in the serialized Adapter.
+
+Writing an Extension package
+============================
+
+An Extension package implements three responsibilities. They are separate because they
+have different owners and lifecycles, not to create a second runtime stack.
+
+Because Extension wheels are installed independently from PyFlink, each Provider should
+validate :data:`pyflink.extension.EXTENSION_CORE_API_VERSION` before using its Core
+contracts. This produces an explicit compatibility error when a wheel is combined with
+the wrong PyFlink release.
+
+==========================================  ==========================================
+Component                                   Responsibility and example
+==========================================  ==========================================
+:class:`ExtensionProvider`                  Own one library version, validate its Python
+                                            environment, and map an operator FQN to one
+                                            immutable Spec.
+:class:`ExtensionOperatorSpec`              Describe one symbol's constructor, Function
+                                            kind, application mode, input checks, result
+                                            type, and Adapter choice on the Driver.
+:class:`ExtensionScalarFunctionAdapter` or  Enter the native Flink Function lifecycle on
+:class:`ExtensionTableFunctionAdapter`      the Worker, convert data, and invoke the
+                                            third-party operator.
+==========================================  ==========================================
+
+Provider example
+----------------
+
+The Provider is a small, library-owned index. It does not scan entry points, route other
+libraries, or construct operators:
+
+.. code-block:: python
+
+    from importlib.metadata import PackageNotFoundError, version
+
+    import pyflink.extension as extension_core
+
+    class ExampleProvider:
+        """Expose the validated Specs shipped by one Extension wheel."""
+
+        library_name = "example"
+        extension_version = "0.1.0"
+
+        def __init__(self, specs):
+            self._specs = {spec.operator_fqn: spec for spec in specs}
+
+        def validate_environment(self):
+            """Check Core compatibility and the certified third-party version."""
+            if getattr(extension_core, "EXTENSION_CORE_API_VERSION", None) != 1:
+                raise RuntimeError("example-extension requires Extension Core API version 1")
+            try:
+                installed_version = version("example-library")
+            except PackageNotFoundError:
+                raise RuntimeError("example-library is not installed") from None
+            if installed_version != "2.3.0":
+                raise RuntimeError(
+                    "example-extension requires example-library==2.3.0, found {}"
+                    .format(installed_version)
+                )
+
+        def get_operator_spec(self, operator_fqn):
+            """Return the one concrete planning rule for this importable symbol."""
+            try:
+                return self._specs[operator_fqn]
+            except KeyError:
+                raise ValueError(
+                    "pyflink.extension.example does not support {}"
+                    .format(operator_fqn)
+                ) from None
+
+A library's public ``operator`` function passes this fixed Provider and the imported
+symbol to :func:`~pyflink.extension.extension_operator.create_extension_operator_constructor`.
+This helper's public import path is
+``pyflink.extension.extension_operator.create_extension_operator_constructor``; it does
+not require a top-level re-export. The complete ``Library entry point`` example below
+shows this call. The symbol's FQN is the only lookup key, so users do not provide a
+string operator name.
+
+Adapter example
+---------------
+
+Define the Adapter before the Spec because the Spec refers to its class directly.
+The Adapter owns all Worker-only state. This simplified example implements the
+``general`` transport and preserves the complete input row. A library must implement
+and test the Arrow input/output layout before adding ``arrow`` to the Spec's supported
+formats; every format must normalize values to the inferred Flink type.
+
+.. code-block:: python
+
+    from importlib import import_module
+
+    from pyflink.common import Row
+    from pyflink.extension import ExtensionScalarFunctionAdapter
+
+    class NormalizeAdapter(ExtensionScalarFunctionAdapter):
+        """Convert Flink rows and invoke the third-party normalize protocol."""
+
+        def open(self, function_context):
+            """Import and construct the operator only after Worker startup."""
+            module_name, class_name = self._operator_fqn.rsplit(".", 1)
+            operator_class = getattr(import_module(module_name), class_name)
+            self._operator = operator_class(
+                *self._operator_args,
+                **self._operator_kwargs,
+            )
+
+        def eval(self, value, *remaining_values):
+            """Return values that exactly match the Spec's inferred Row type."""
+            value = self._reassemble_row_input(value, remaining_values)
+            record = dict(zip(self._input_field_names, value))
+            text_key = self._operator_kwargs.get("text_key", "text")
+            if record[text_key] is None:
+                return Row(**record)
+            normalized = self._operator.process(record)
+            return Row(**normalized)
+
+        def close(self):
+            """Release only resources created by this Adapter instance."""
+            self._operator = None
+
+The native runner normally supplies one ``Row``. If an input field comes from another
+Python UDF, it can instead pass the fields as separate positional arguments. Whole-row
+Adapters must accept both forms and call ``_reassemble_row_input`` before converting
+values. For example, ``Row(7, "hello")`` and the chained call ``eval(7, "hello")`` both
+become the same complete input row. Expression-mode Adapters have their own declared
+argument list and must not use this whole-row helper.
+
+Spec example
+------------
+
+The following abbreviated Spec shows where constructor and schema rules belong. A real
+Extension should use typed concrete classes and library-specific error messages.
+
+.. code-block:: python
+
+    from inspect import Parameter, Signature
+
+    from pyflink.dataframe import DataType
+    from pyflink.extension import (
+        ExtensionOperatorKind,
+        ExtensionScalarFunctionCallMode,
+    )
+    from pyflink.table.types import CharType, VarCharType
+
+    class NormalizeSpec:
+        """Plan one supported normalize symbol without importing its runtime."""
+
+        operator_fqn = "example_library.NormalizeText"
+        operator_kind = ExtensionOperatorKind.SCALAR_FUNCTION
+        call_mode = ExtensionScalarFunctionCallMode.DATAFRAME_MAP
+        supported_func_types = frozenset({"general"})
+        adapter_class = NormalizeAdapter
+
+        def get_constructor_signature(self):
+            """Expose all supported third-party constructor parameters."""
+            return Signature([
+                Parameter(
+                    "text_key",
+                    Parameter.KEYWORD_ONLY,
+                    default="text",
+                ),
+            ])
+
+        def bind_arguments(self, args, kwargs):
+            """Reject unknown arguments while retaining only explicit values."""
+            bound = self.get_constructor_signature().bind(*args, **kwargs)
+            return bound.args, bound.kwargs
+
+        def validate_input(
+            self, input_schema, input_types, operator_args, operator_kwargs
+        ):
+            """Check configured fields and logical types without reading rows."""
+            text_key = operator_kwargs.get("text_key", "text")
+            field_names = input_schema.get_field_names()
+            if text_key not in field_names:
+                raise ValueError("missing input column {!r}".format(text_key))
+            text_type = input_schema.get_field_data_types()[field_names.index(text_key)]
+            if not isinstance(text_type, (CharType, VarCharType)):
+                raise TypeError(
+                    "input column {!r} must be STRING, got {}".format(text_key, text_type)
+                )
+
+        def infer_result_type(
+            self, input_schema, input_types, operator_args, operator_kwargs
+        ):
+            """Return the exact logical output required from the Adapter."""
+            return DataType.struct([
+                (name, data_type)
+                for name, data_type in zip(
+                    input_schema.get_field_names(), input_types
+                )
+            ])
+
+        def get_adapter_options(self, operator_args, operator_kwargs):
+            """This example needs no Worker configuration beyond constructor arguments."""
+            return {}
+
+The first call obtains the constructor signature; the second call checks the supplied
+third-party arguments against it. Neither step needs a DataFrame. When the operator
+is passed to ``df.map``, input and output rules use the logical ``TableSchema`` already
+available during job construction, without reading rows.
+
+The Spec also owns any library-specific configuration snapshot. Core copies only the
+outer argument containers. If a library promises that binding captures nested values,
+its ``ExtensionOperatorSpec.bind_arguments`` implementation must validate and copy the
+supported mutable values. For example, a Spec accepting ``model_params={"labels": [...]}``
+can copy that dict and its supported list values before returning them. Core must not
+blindly deep-copy arbitrary third-party objects, which may have identity-sensitive or
+non-copyable state. This responsibility belongs to the Spec, not the Provider index.
+
+Library entry point
+-------------------
+
+The independently installed library exposes the following function from
+``pyflink.extension.example``. ``ExampleProvider`` and ``NormalizeSpec`` are the
+library-owned classes shown above; the library initializes its small Spec index once.
+Every option below belongs to Flink execution. The returned function accepts the
+third-party constructor parameters instead, such as ``text_key="body"``.
+
+.. code-block:: python
+
+    from typing import Callable, Optional
+
+    from pyflink.extension import ExtensionOperator
+    from pyflink.extension.extension_operator import (
+        create_extension_operator_constructor,
+    )
+
+    _provider = ExampleProvider([NormalizeSpec()])
+
+    def operator(
+        operator_symbol: Callable[..., object],
+        *,
+        func_type: str = "general",
+        deterministic: bool = True,
+        concurrency: Optional[int] = None,
+        batch_size: Optional[int] = None,
+        num_gpus: Optional[float] = None,
+        gpu_type: Optional[str] = None,
+    ) -> Callable[..., ExtensionOperator]:
+        """Configure Flink execution and return a third-party constructor binder."""
+        return create_extension_operator_constructor(
+            provider=_provider,
+            operator_symbol=operator_symbol,
+            func_type=func_type,
+            deterministic=deterministic,
+            concurrency=concurrency,
+            batch_size=batch_size,
+            num_gpus=num_gpus,
+            gpu_type=gpu_type,
+        )
+
+For example, ``Normalize = operator(NormalizeText, concurrency=2)`` selects a Spec and
+validates Flink options; ``normalize = Normalize(text_key="body")`` then validates and
+binds the library's arguments. Neither call creates ``NormalizeText`` on the Driver.
+The callable annotations above describe the runtime facade; a library can additionally
+ship parameter-preserving ``.pyi`` declarations as described earlier.
+
+Failure ownership
+-----------------
+
+* The library facade rejects a symbol without a stable import path.
+* The Provider rejects missing or incompatible package versions and unsupported FQNs.
+* The Spec rejects constructor, application-mode, input-column, input-type, and result
+  contract errors while the Driver is building the job.
+* The Adapter reports data-dependent conversion and third-party execution failures with
+  the operator FQN, configured fields, and expected Flink type.
+
+Function kinds for aggregate and table-aggregate Extensions are named in
+:class:`ExtensionOperatorKind` so the public vocabulary remains stable, but Core rejects
+them explicitly in the initial release. Supporting them requires matching Spec and
+Adapter contracts built on Flink's native UDAF lifecycle; they must not be represented
+as scalar functions.
+
+Core API
+========
+
+.. currentmodule:: pyflink.extension
+
+.. autosummary::
+    :toctree: api/
+
+    ExtensionOperator
+    EXTENSION_CORE_API_VERSION
+    ExtensionOperatorKind
+    ExtensionOperatorSpec
+    ExtensionProvider
+    ExtensionScalarFunctionAdapter
+    ExtensionScalarFunctionCallMode
+    ExtensionScalarFunctionSpec
+    ExtensionTableFunctionAdapter
+    ExtensionTableFunctionSpec
+
+The public constructor-binding helper for Extension package authors is available from
+the following stable submodule:
+
+.. autofunction:: pyflink.extension.extension_operator.create_extension_operator_constructor

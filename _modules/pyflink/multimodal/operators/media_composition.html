@@ -1,0 +1,1433 @@
+<!--
+Licensed to the Apache Software Foundation (ASF) under one
+or more contributor license agreements.  See the NOTICE file
+distributed with this work for additional information
+regarding copyright ownership.  The ASF licenses this file
+to you under the Apache License, Version 2.0 (the
+"License"); you may not use this file except in compliance
+with the License.  You may obtain a copy of the License at
+
+  http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing,
+software distributed under the License is distributed on an
+"AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+KIND, either express or implied.  See the License for the
+specific language governing permissions and limitations
+under the License.
+-->
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>pyflink.multimodal.operators.media_composition &#8212; PyFlink 11.10.0 documentation</title>
+  <script>
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=1e1de1a1873e13ef5536" rel="stylesheet">
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=1e1de1a1873e13ef5536" rel="stylesheet">
+
+  
+  <link rel="stylesheet"
+    href="../../../../_static/vendor/fontawesome/6.1.2/css/all.min.css">
+  <link rel="preload" as="font" type="font/woff2" crossorigin
+    href="../../../../_static/vendor/fontawesome/6.1.2/webfonts/fa-solid-900.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin
+    href="../../../../_static/vendor/fontawesome/6.1.2/webfonts/fa-brands-400.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin
+    href="../../../../_static/vendor/fontawesome/6.1.2/webfonts/fa-regular-400.woff2">
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=1e1de1a1873e13ef5536">
+
+    <script data-url_root="../../../../" id="documentation_options" src="../../../../_static/documentation_options.js"></script>
+    <script src="../../../../_static/jquery.js"></script>
+    <script src="../../../../_static/underscore.js"></script>
+    <script src="../../../../_static/doctools.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/pyflink/multimodal/operators/media_composition';</script>
+    <link rel="shortcut icon" href="../../../../_static/navbar-brand-logo.jpg"/>
+
+    <link rel="search" title="Search" href="../../../../search.html" />
+<script src="_static/pyflink.js" ></script>
+<link rel="stylesheet" href="_static/pyflink.css" type="text/css" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="docsearch:language" content="None">
+  </head>
+  
+  
+  <body data-spy="scroll" data-target="#bd-toc-nav" data-offset="180" data-default-mode="">
+
+  
+  <input type="checkbox" class="sidebar-toggle" name="__primary" id="__primary">
+  <label class="overlay overlay-primary" for="__primary"></label>
+
+  
+  <input type="checkbox" class="sidebar-toggle" name="__secondary" id="__secondary">
+  <label class="overlay overlay-secondary" for="__secondary"></label>
+
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+      
+<form class="bd-search d-flex align-items-center" action="../../../../search.html" method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search" class="form-control" name="q" id="search-input" placeholder="Search the docs ..." aria-label="Search the docs ..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+    </div>
+  </div>
+
+  
+  <nav class="bd-header navbar navbar-expand-lg bd-navbar" id="navbar-main"><div class="bd-header__inner bd-page-width">
+  <label class="sidebar-toggle primary-toggle" for="__primary">
+      <span class="fa-solid fa-bars"></span>
+  </label>
+  <div id="navbar-start">
+    
+    
+  
+
+
+<a class="navbar-brand logo" href="../../../../index.html">
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <img src="../../../../_static/navbar-brand-logo.jpg" class="logo__image only-light" alt="Logo image">
+    <img src="../../../../_static/navbar-brand-logo.jpg" class="logo__image only-dark" alt="Logo image">
+  
+  
+</a>
+    
+  </div>
+
+  
+  <div class="col-lg-9 navbar-header-items">
+    <div id="navbar-center" class="mr-auto">
+      
+      <div class="navbar-center-item">
+        <nav class="navbar-nav">
+    <p class="sidebar-header-items__title" role="heading" aria-level="1" aria-label="Site Navigation">
+        Site Navigation
+    </p>
+    <ul id="navbar-main-elements" class="navbar-nav">
+        
+                <li class="nav-item">
+                    <a class="nav-link" href="../../../../reference/index.html">
+                        API Reference
+                    </a>
+                </li>
+                
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../../../../examples/index.html">
+                        Examples
+                    </a>
+                </li>
+                
+    </ul>
+</nav>
+      </div>
+      
+    </div>
+
+    <div id="navbar-end">
+      <div class="navbar-end-item navbar-end__search-button-container">
+        
+<button class="btn btn-sm navbar-btn search-button search-button__button" title="Search" data-toggle="tooltip">
+  <i class="fa-solid fa-magnifying-glass"></i>
+</button>
+      </div>
+      
+      <div class="navbar-end-item">
+        <span class="theme-switch-button btn btn-sm btn-outline-primary navbar-btn rounded-circle" title="light/dark" data-toggle="tooltip">
+    <a class="theme-switch" data-mode="light"><i class="fa-solid fa-sun"></i></a>
+    <a class="theme-switch" data-mode="dark"><i class="fa-regular fa-moon"></i></a>
+    <a class="theme-switch" data-mode="auto"><i class="fa-solid fa-circle-half-stroke"></i></a>
+</span>
+      </div>
+      
+      <div class="navbar-end-item">
+        <ul id="navbar-icon-links" class="navbar-nav" aria-label="Icon Links">
+      </ul>
+      </div>
+      
+    </div>
+  </div>
+
+
+  
+  <div class="search-button-container--mobile">
+<button class="btn btn-sm navbar-btn search-button search-button__button" title="Search" data-toggle="tooltip">
+  <i class="fa-solid fa-magnifying-glass"></i>
+</button>
+  </div>
+
+  
+  <label class="sidebar-toggle secondary-toggle" for="__secondary">
+      <span class="fa-solid fa-outdent"></span>
+  </label>
+  
+
+</div>
+  </nav>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      <div class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+      
+      <div class="navbar-center-item">
+        <nav class="navbar-nav">
+    <p class="sidebar-header-items__title" role="heading" aria-level="1" aria-label="Site Navigation">
+        Site Navigation
+    </p>
+    <ul id="navbar-main-elements" class="navbar-nav">
+        
+                <li class="nav-item">
+                    <a class="nav-link" href="../../../../reference/index.html">
+                        API Reference
+                    </a>
+                </li>
+                
+
+                <li class="nav-item">
+                    <a class="nav-link" href="../../../../examples/index.html">
+                        Examples
+                    </a>
+                </li>
+                
+    </ul>
+</nav>
+      </div>
+      
+      </div>
+    
+
+    
+    
+    <div class="sidebar-header-items__end">
+      
+      <div class="navbar-end-item">
+        <span class="theme-switch-button btn btn-sm btn-outline-primary navbar-btn rounded-circle" title="light/dark" data-toggle="tooltip">
+    <a class="theme-switch" data-mode="light"><i class="fa-solid fa-sun"></i></a>
+    <a class="theme-switch" data-mode="dark"><i class="fa-regular fa-moon"></i></a>
+    <a class="theme-switch" data-mode="auto"><i class="fa-solid fa-circle-half-stroke"></i></a>
+</span>
+      </div>
+      
+      <div class="navbar-end-item">
+        <ul id="navbar-icon-links" class="navbar-nav" aria-label="Icon Links">
+      </ul>
+      </div>
+      
+    </div>
+    
+  </div>
+
+  
+
+  
+  <div class="sidebar-end-items sidebar-primary__section">
+    <div class="sidebar-end-items__item">
+    </div>
+  </div>
+
+      </div>
+      <main class="bd-main">
+        
+        
+        <div class="bd-content">
+          <div class="bd-article-container">
+            
+            <div class="bd-header-article">
+                
+            </div>
+            
+            
+            <article class="bd-article" role="main">
+              
+  <h1>Source code for pyflink.multimodal.operators.media_composition</h1><div class="highlight"><pre>
+<span></span><span class="c1">################################################################################</span>
+<span class="c1">#  Licensed to the Apache Software Foundation (ASF) under one</span>
+<span class="c1">#  or more contributor license agreements.  See the NOTICE file</span>
+<span class="c1">#  distributed with this work for additional information</span>
+<span class="c1">#  regarding copyright ownership.  The ASF licenses this file</span>
+<span class="c1">#  to you under the Apache License, Version 2.0 (the</span>
+<span class="c1">#  "License"); you may not use this file except in compliance</span>
+<span class="c1">#  with the License.  You may obtain a copy of the License at</span>
+<span class="c1">#</span>
+<span class="c1">#      http://www.apache.org/licenses/LICENSE-2.0</span>
+<span class="c1">#</span>
+<span class="c1">#  Unless required by applicable law or agreed to in writing, software</span>
+<span class="c1">#  distributed under the License is distributed on an "AS IS" BASIS,</span>
+<span class="c1">#  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+<span class="c1">#  See the License for the specific language governing permissions and</span>
+<span class="c1"># limitations under the License.</span>
+<span class="c1">################################################################################</span>
+<span class="sd">"""Subtitle and media composition operators."""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">html</span><span class="w"> </span><span class="kn">import</span> <span class="n">escape</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">,</span> <span class="n">Type</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyflink.dataframe</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataType</span><span class="p">,</span> <span class="n">udf</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyflink.table.expression</span><span class="w"> </span><span class="kn">import</span> <span class="n">Expression</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyflink.table.udf</span><span class="w"> </span><span class="kn">import</span> <span class="n">ScalarFunction</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyflink.multimodal.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">_build_or_apply_udf</span><span class="p">,</span> <span class="n">_udf_runtime_kwargs</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"subtitle_encode"</span><span class="p">,</span>
+    <span class="s2">"video_burn_subtitles"</span><span class="p">,</span>
+    <span class="s2">"media_mux"</span><span class="p">,</span>
+    <span class="s2">"video_concat"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="n">_SUBTITLE_FORMATS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"srt"</span><span class="p">,</span> <span class="s2">"webvtt"</span><span class="p">,</span> <span class="s2">"ass"</span><span class="p">,</span> <span class="s2">"mp4"</span><span class="p">}</span>
+<span class="n">_DEFAULT_SUBTITLE_FONT</span> <span class="o">=</span> <span class="s2">"Noto Sans CJK SC"</span>
+<span class="n">_VIDEO_CODECS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"mp4"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"h264"</span><span class="p">:</span> <span class="s2">"libx264"</span><span class="p">,</span> <span class="s2">"hevc"</span><span class="p">:</span> <span class="s2">"libx265"</span><span class="p">},</span>
+    <span class="s2">"mkv"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"h264"</span><span class="p">:</span> <span class="s2">"libx264"</span><span class="p">,</span> <span class="s2">"hevc"</span><span class="p">:</span> <span class="s2">"libx265"</span><span class="p">,</span> <span class="s2">"vp9"</span><span class="p">:</span> <span class="s2">"libvpx-vp9"</span><span class="p">},</span>
+    <span class="s2">"webm"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"vp9"</span><span class="p">:</span> <span class="s2">"libvpx-vp9"</span><span class="p">},</span>
+<span class="p">}</span>
+<span class="n">_OUTPUT_SUFFIXES</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"mp4"</span><span class="p">:</span> <span class="s2">".mp4"</span><span class="p">,</span> <span class="s2">"mkv"</span><span class="p">:</span> <span class="s2">".mkv"</span><span class="p">,</span> <span class="s2">"webm"</span><span class="p">:</span> <span class="s2">".webm"</span><span class="p">}</span>
+<span class="n">_SUBTITLE_SUFFIXES</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"srt"</span><span class="p">:</span> <span class="s2">".srt"</span><span class="p">,</span> <span class="s2">"webvtt"</span><span class="p">:</span> <span class="s2">".vtt"</span><span class="p">,</span> <span class="s2">"ass"</span><span class="p">:</span> <span class="s2">".ass"</span><span class="p">,</span> <span class="s2">"mp4"</span><span class="p">:</span> <span class="s2">".mp4"</span><span class="p">}</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_SubtitleDataError</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Private marker for invalid cue data carried by one row."""</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_ConcatInputError</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Private marker for invalid concat data carried by one row."""</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_SubtitleEncode</span><span class="p">(</span><span class="n">ScalarFunction</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Encode subtitle cues into one subtitle resource."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"srt"</span><span class="p">,</span> <span class="n">on_error</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"raise"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="k">if</span> <span class="nb">format</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_SUBTITLE_FORMATS</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"format must be one of </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">_SUBTITLE_FORMATS</span><span class="p">)</span><span class="si">}</span><span class="s2">, got </span><span class="si">{</span><span class="nb">format</span><span class="si">!r}</span><span class="s2">"</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="n">on_error</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"raise"</span><span class="p">,</span> <span class="s2">"null"</span><span class="p">}:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"on_error must be 'raise' or 'null'"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">format</span> <span class="o">=</span> <span class="nb">format</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">on_error</span> <span class="o">=</span> <span class="n">on_error</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_function_context</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_runtime</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">open</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">function_context</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_function_context</span> <span class="o">=</span> <span class="n">function_context</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">format</span> <span class="o">==</span> <span class="s2">"mp4"</span><span class="p">:</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">pyflink.multimodal.codec.ffmpeg_runtime</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_ffmpeg_runtime</span>
+
+            <span class="bp">self</span><span class="o">.</span><span class="n">_runtime</span> <span class="o">=</span> <span class="n">create_ffmpeg_runtime</span><span class="p">(</span><span class="s2">"mov_text"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">close</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_runtime</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_runtime</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_runtime</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">eval</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cues</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">offset_ms</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bytes</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="n">cues</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">normalized</span> <span class="o">=</span> <span class="n">_normalize_cues</span><span class="p">(</span><span class="n">cues</span><span class="p">,</span> <span class="n">offset_ms</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">normalized</span><span class="p">:</span>
+                <span class="k">return</span> <span class="kc">None</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">format</span> <span class="o">==</span> <span class="s2">"srt"</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">_encode_srt</span><span class="p">(</span><span class="n">normalized</span><span class="p">)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">format</span> <span class="o">==</span> <span class="s2">"webvtt"</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">_encode_webvtt</span><span class="p">(</span><span class="n">normalized</span><span class="p">)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">format</span> <span class="o">==</span> <span class="s2">"ass"</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">_encode_ass</span><span class="p">(</span><span class="n">normalized</span><span class="p">)</span>
+            <span class="n">previous_end</span> <span class="o">=</span> <span class="n">normalized</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span>
+            <span class="k">for</span> <span class="n">start_ms</span><span class="p">,</span> <span class="n">end_ms</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">normalized</span><span class="p">[</span><span class="mi">1</span><span class="p">:]:</span>
+                <span class="k">if</span> <span class="n">start_ms</span> <span class="o">&lt;</span> <span class="n">previous_end</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="n">_SubtitleDataError</span><span class="p">(</span>
+                        <span class="s2">"subtitle_encode format='mp4' does not support overlapping cues"</span>
+                    <span class="p">)</span>
+                <span class="n">previous_end</span> <span class="o">=</span> <span class="n">end_ms</span>
+            <span class="n">subtitles</span> <span class="o">=</span> <span class="n">_encode_srt</span><span class="p">(</span><span class="n">normalized</span><span class="p">)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_runtime</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_function_context</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"subtitle_encode(format='mp4') must be opened first"</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">_encode_mov_text</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_runtime</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_function_context</span><span class="p">,</span> <span class="n">subtitles</span>
+            <span class="p">)</span>
+        <span class="k">except</span> <span class="n">_SubtitleDataError</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">on_error</span> <span class="o">==</span> <span class="s2">"null"</span><span class="p">:</span>
+                <span class="k">return</span> <span class="kc">None</span>
+            <span class="k">raise</span>
+
+
+<div class="viewcode-block" id="subtitle_encode"><a class="viewcode-back" href="../../../../reference/pyflink.multimodal/api/pyflink.multimodal.operators.subtitle_encode.html#pyflink.multimodal.operators.subtitle_encode">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">subtitle_encode</span><span class="p">(</span>
+    <span class="o">*</span><span class="n">columns</span><span class="p">:</span> <span class="n">Expression</span><span class="p">,</span>
+    <span class="nb">format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"srt"</span><span class="p">,</span>
+    <span class="n">on_error</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"raise"</span><span class="p">,</span>
+    <span class="n">concurrency</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Encode timed text cues as a standalone subtitle resource.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        *columns: Optional input expressions. The first is</span>
+<span class="sd">            ``ARRAY&lt;ROW&lt;start_ms BIGINT, end_ms BIGINT, text STRING&gt;&gt;``; the</span>
+<span class="sd">            optional second is a row-level offset in milliseconds. Cue ranges</span>
+<span class="sd">            are half-open. Omit the columns to return a reusable UDF, or provide</span>
+<span class="sd">            them to apply it directly.</span>
+<span class="sd">        format: Output format. Supported values are ``"srt"`` (default),</span>
+<span class="sd">            ``"webvtt"``, ``"ass"``, and subtitle-only ``"mp4"`` containing one</span>
+<span class="sd">            ``mov_text`` track.</span>
+<span class="sd">        on_error: Handling policy for invalid cues or offsets. ``"raise"``</span>
+<span class="sd">            (default) propagates the row error; ``"null"`` returns ``NULL``.</span>
+<span class="sd">            Invalid configuration and FFmpeg runtime failures always raise.</span>
+<span class="sd">        concurrency: UDF concurrency; ``None`` uses the framework default.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        A reusable UDF when no columns are supplied, otherwise a DataFrame</span>
+<span class="sd">        expression. SRT, WebVTT, and ASS produce UTF-8 ``BYTES``; MP4 produces</span>
+<span class="sd">        a complete subtitle-only MP4 resource as ``BYTES``.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If configuration is invalid. With ``on_error="raise"``,</span>
+<span class="sd">            invalid cue data and offsets also raise.</span>
+<span class="sd">        RuntimeError: If MP4 encoding cannot use the shared FFmpeg runtime.</span>
+
+<span class="sd">    Note:</span>
+<span class="sd">        Cues are stably sorted by start and end time. SRT, WebVTT, and ASS</span>
+<span class="sd">        preserve overlap; MP4 rejects overlapping cues because one ``mov_text``</span>
+<span class="sd">        track cannot represent them without changing their timing. An offset</span>
+<span class="sd">        may drop cues before zero or clamp a crossing cue to zero. ``NULL``, an</span>
+<span class="sd">        empty array, or no cue after offset returns ``NULL``.</span>
+<span class="sd">        Cue text is plain text; NUL characters are rejected in every format.</span>
+<span class="sd">        SRT, MP4, and ASS reject paired ``{...}`` blocks</span>
+<span class="sd">        and literal ``\\N``, ``\\n``, ``\\h``, ``\\{``, ``\\}`` controls</span>
+<span class="sd">        interpreted when decoded or burned. SRT and MP4 also reject literal</span>
+<span class="sd">        ``&lt;``/``&gt;``. Other backslashes and real line breaks are preserved in</span>
+<span class="sd">        the encoded text.</span>
+<span class="sd">        WebVTT escapes text markup and retains literal control sequences in</span>
+<span class="sd">        its output bytes, but FFmpeg 7.0.2/libass may interpret them during</span>
+<span class="sd">        burning; see :func:`video_burn_subtitles`. SRT, WebVTT, and MP4 reject</span>
+<span class="sd">        empty text or blank lines, which would terminate a cue.</span>
+
+<span class="sd">    Example::</span>
+<span class="sd">        &gt;&gt;&gt; encode_srt = subtitle_encode(format="srt")</span>
+<span class="sd">        &gt;&gt;&gt; df = df.with_column("subtitles", encode_srt(col("cues")))</span>
+<span class="sd">        &gt;&gt;&gt; df = df.with_column(</span>
+<span class="sd">        ...     "shifted_subtitles",</span>
+<span class="sd">        ...     subtitle_encode(col("cues"), col("offset_ms"), format="webvtt"),</span>
+<span class="sd">        ... )</span>
+<span class="sd">    """</span>
+    <span class="n">wrapper</span> <span class="o">=</span> <span class="n">udf</span><span class="p">(</span>
+        <span class="n">_SubtitleEncode</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="nb">format</span><span class="p">,</span> <span class="n">on_error</span><span class="o">=</span><span class="n">on_error</span><span class="p">),</span>
+        <span class="n">return_dtype</span><span class="o">=</span><span class="n">DataType</span><span class="o">.</span><span class="n">binary</span><span class="p">(),</span>
+        <span class="o">**</span><span class="n">_udf_runtime_kwargs</span><span class="p">(</span><span class="n">concurrency</span><span class="o">=</span><span class="n">concurrency</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">_build_or_apply_udf</span><span class="p">(</span><span class="n">wrapper</span><span class="p">,</span> <span class="o">*</span><span class="n">columns</span><span class="p">)</span></div>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_VideoBurnSubtitles</span><span class="p">(</span><span class="n">ScalarFunction</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Burn one subtitle resource into video frames with FFmpeg/libass."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">style</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">subtitle_format</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="nb">format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"mp4"</span><span class="p">,</span>
+        <span class="n">video_codec</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"h264"</span><span class="p">,</span>
+        <span class="n">keep_audio</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="n">on_error</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"raise"</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="k">if</span> <span class="nb">format</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_VIDEO_CODECS</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unsupported video format </span><span class="si">{</span><span class="nb">format</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">video_codec</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_VIDEO_CODECS</span><span class="p">[</span><span class="nb">format</span><span class="p">]:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"video codec </span><span class="si">{</span><span class="n">video_codec</span><span class="si">!r}</span><span class="s2"> is not supported by </span><span class="si">{</span><span class="nb">format</span><span class="si">!r}</span><span class="s2">"</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="n">subtitle_format</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">subtitle_format</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_SUBTITLE_FORMATS</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"subtitle_format must be 'srt', 'webvtt', 'ass', 'mp4', or None"</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">keep_audio</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">bool</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"keep_audio must be a boolean"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">on_error</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"raise"</span><span class="p">,</span> <span class="s2">"null"</span><span class="p">}:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"on_error must be 'raise' or 'null'"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">style</span> <span class="o">=</span> <span class="n">_normalize_style</span><span class="p">(</span><span class="n">style</span><span class="p">,</span> <span class="s2">"style"</span><span class="p">,</span> <span class="n">_SubtitleDataError</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">subtitle_format</span> <span class="o">=</span> <span class="n">subtitle_format</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">format</span> <span class="o">=</span> <span class="nb">format</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">video_codec</span> <span class="o">=</span> <span class="n">video_codec</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">keep_audio</span> <span class="o">=</span> <span class="n">keep_audio</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">on_error</span> <span class="o">=</span> <span class="n">on_error</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_function_context</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_runtime</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">open</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">function_context</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_function_context</span> <span class="o">=</span> <span class="n">function_context</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">close</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_runtime</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_runtime</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_runtime</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">eval</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">video</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+        <span class="n">subtitles</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+        <span class="n">row_style</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bytes</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="n">video</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">video</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"video_burn_subtitles video must be BYTES"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">subtitles</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">subtitles</span> <span class="o">==</span> <span class="sa">b</span><span class="s2">""</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">video</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">subtitle_format</span><span class="p">,</span> <span class="n">has_cues</span> <span class="o">=</span> <span class="n">_inspect_subtitles</span><span class="p">(</span>
+                <span class="n">subtitles</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">subtitle_format</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">has_cues</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">video</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">style</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">row_style</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">_SubtitleDataError</span><span class="p">(</span>
+                    <span class="s2">"style and a non-NULL row_style cannot be used together"</span>
+                <span class="p">)</span>
+            <span class="n">style</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">style</span>
+            <span class="k">if</span> <span class="n">row_style</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">style</span> <span class="o">=</span> <span class="n">_normalize_style</span><span class="p">(</span><span class="n">row_style</span><span class="p">,</span> <span class="s2">"row_style"</span><span class="p">,</span> <span class="n">_SubtitleDataError</span><span class="p">)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_function_context</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"video_burn_subtitles must be opened before evaluation"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_runtime</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="kn">from</span><span class="w"> </span><span class="nn">pyflink.multimodal.codec.ffmpeg_runtime</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+                    <span class="n">create_ffmpeg_runtime</span><span class="p">,</span>
+                <span class="p">)</span>
+
+                <span class="bp">self</span><span class="o">.</span><span class="n">_runtime</span> <span class="o">=</span> <span class="n">create_ffmpeg_runtime</span><span class="p">(</span><span class="s2">"subtitle_filter"</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">_burn_subtitles</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_runtime</span><span class="p">,</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_function_context</span><span class="p">,</span>
+                <span class="n">video</span><span class="p">,</span>
+                <span class="n">subtitles</span><span class="p">,</span>
+                <span class="n">subtitle_format</span><span class="p">,</span>
+                <span class="n">style</span><span class="p">,</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">format</span><span class="p">,</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">video_codec</span><span class="p">,</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">keep_audio</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">pyflink.multimodal.codec.video</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_video_data_error</span>
+
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">on_error</span> <span class="o">==</span> <span class="s2">"null"</span> <span class="ow">and</span> <span class="p">(</span>
+                <span class="nb">isinstance</span><span class="p">(</span><span class="n">error</span><span class="p">,</span> <span class="n">_SubtitleDataError</span><span class="p">)</span>
+                <span class="ow">or</span> <span class="n">is_video_data_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+            <span class="p">):</span>
+                <span class="k">return</span> <span class="kc">None</span>
+            <span class="k">raise</span>
+
+
+<div class="viewcode-block" id="video_burn_subtitles"><a class="viewcode-back" href="../../../../reference/pyflink.multimodal/api/pyflink.multimodal.operators.video_burn_subtitles.html#pyflink.multimodal.operators.video_burn_subtitles">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">video_burn_subtitles</span><span class="p">(</span>
+    <span class="o">*</span><span class="n">columns</span><span class="p">:</span> <span class="n">Expression</span><span class="p">,</span>
+    <span class="n">style</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">subtitle_format</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="nb">format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"mp4"</span><span class="p">,</span>
+    <span class="n">video_codec</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"h264"</span><span class="p">,</span>
+    <span class="n">keep_audio</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">on_error</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"raise"</span><span class="p">,</span>
+    <span class="n">concurrency</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Burn one prepared subtitle resource into video frames.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        *columns: Optional input expressions. The first two are video ``BYTES``</span>
+<span class="sd">            and subtitle ``BYTES``; the optional third is a row-level</span>
+<span class="sd">            ``MAP&lt;STRING, STRING&gt;`` style. Omit the columns to return a reusable</span>
+<span class="sd">            UDF, or provide them to apply it directly.</span>
+<span class="sd">        style: Optional operator-level Python mapping of string keys and values</span>
+<span class="sd">            for FFmpeg/libass ``force_style`` fields. Entries are forwarded</span>
+<span class="sd">            without an allowlist. It conflicts with a non-NULL row-level style.</span>
+<span class="sd">            Non-ASS input defaults to the bundled Noto Sans CJK SC font unless</span>
+<span class="sd">            ``FontName`` is provided. ASS keeps its font styles; referenced</span>
+<span class="sd">            fonts must be available to FFmpeg.</span>
+<span class="sd">        subtitle_format: Optional ``"srt"``, ``"webvtt"``, ``"ass"``, or</span>
+<span class="sd">            ``"mp4"`` hint, used only when the subtitle bytes cannot be detected.</span>
+<span class="sd">            Hinted resources are parsed before burning; unparseable data follows</span>
+<span class="sd">            ``on_error`` rather than being passed unchecked to FFmpeg.</span>
+<span class="sd">        format: Output container. Supported values are ``"mp4"`` (default),</span>
+<span class="sd">            ``"mkv"``, and ``"webm"``.</span>
+<span class="sd">        video_codec: Output video codec. MP4 supports ``"h264"`` (default) and</span>
+<span class="sd">            ``"hevc"``; MKV additionally supports ``"vp9"``; WebM supports</span>
+<span class="sd">            ``"vp9"``.</span>
+<span class="sd">        keep_audio: Whether to copy the first source audio track without</span>
+<span class="sd">            re-encoding. Defaults to ``True``; ``False`` drops audio.</span>
+<span class="sd">        on_error: Handling policy for confirmed invalid media/subtitle data.</span>
+<span class="sd">            ``"raise"`` (default) propagates it; ``"null"`` returns ``NULL``.</span>
+<span class="sd">            Invalid configuration, unsupported input kinds, dependency failures,</span>
+<span class="sd">            and FFmpeg process failures always raise; a nonzero exit alone does</span>
+<span class="sd">            not identify invalid row data.</span>
+<span class="sd">        concurrency: UDF concurrency; ``None`` uses the framework default.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        A reusable UDF when no columns are supplied, otherwise a DataFrame</span>
+<span class="sd">        expression producing complete video ``BYTES``.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If configuration or an input kind is invalid. With</span>
+<span class="sd">            ``on_error="raise"``, invalid subtitle data and style also raise.</span>
+<span class="sd">        RuntimeError: If FFmpeg processing fails, regardless of ``on_error``.</span>
+
+<span class="sd">    Note:</span>
+<span class="sd">        Effective subtitles re-encode video while preserving frame timing.</span>
+<span class="sd">        Cues are relative to the first decoded picture; all source tracks receive</span>
+<span class="sd">        the same offset to that origin. Earlier audio follows the output container's</span>
+<span class="sd">        negative-timestamp policy. H.264/HEVC disable B-frames to retain VFR packet</span>
+<span class="sd">        durations for composition, at a possible compression-efficiency cost.</span>
+<span class="sd">        ``NULL`` subtitle input, zero subtitle bytes, or a parsed resource with</span>
+<span class="sd">        no cues returns the input video bytes unchanged, without resetting its</span>
+<span class="sd">        timeline. Audio is never re-encoded, and incompatible audio/container</span>
+<span class="sd">        combinations fail instead</span>
+<span class="sd">        of selecting another codec. Standardize inputs before this operator</span>
+<span class="sd">        when downstream rows must share one physical media format.</span>
+
+<span class="sd">        Nonempty subtitle resources are parsed with PyAV, whether detected</span>
+<span class="sd">        automatically or identified by ``subtitle_format``. After format-marker</span>
+<span class="sd">        checks, syntax follows the native parser's tolerant grammar; ignored</span>
+<span class="sd">        content with no cues is a passthrough, not strict syntax validation.</span>
+<span class="sd">        Text subtitles cannot contain NUL. Pixel format selection is left to</span>
+<span class="sd">        FFmpeg, not forced to yuv420p. For H.264/HEVC, 4:2:0 requires even width</span>
+<span class="sd">        and height, 4:2:2 requires even width, and 4:4:4 permits odd dimensions.</span>
+<span class="sd">        HEVC also requires at least 16 pixels on each axis.</span>
+<span class="sd">        Known dimension incompatibilities and unsupported copied audio follow ``on_error``;</span>
+<span class="sd">        resize or prepare compatible media upstream. No automatic repair is done.</span>
+
+<span class="sd">        Subtitle rendering follows FFmpeg 7.0.2/libass. In WebVTT, literal</span>
+<span class="sd">        ``\\N``, ``\\n``, and ``\\h`` may render as line breaks or spaces</span>
+<span class="sd">        rather than visible backslash sequences. They are accepted without</span>
+<span class="sd">        rewriting; this rendering behavior does not trigger ``on_error``.</span>
+
+<span class="sd">    Example::</span>
+<span class="sd">        &gt;&gt;&gt; burn = video_burn_subtitles(</span>
+<span class="sd">        ...     style={"FontName": "Noto Sans CJK SC", "FontSize": "24"}</span>
+<span class="sd">        ... )</span>
+<span class="sd">        &gt;&gt;&gt; df = df.with_column("video", burn(col("video"), col("subtitles")))</span>
+<span class="sd">        &gt;&gt;&gt; df = df.with_column(</span>
+<span class="sd">        ...     "styled_video",</span>
+<span class="sd">        ...     video_burn_subtitles(</span>
+<span class="sd">        ...         col("video"), col("subtitles"), col("subtitle_style")</span>
+<span class="sd">        ...     ),</span>
+<span class="sd">        ... )</span>
+<span class="sd">    """</span>
+    <span class="n">wrapper</span> <span class="o">=</span> <span class="n">udf</span><span class="p">(</span>
+        <span class="n">_VideoBurnSubtitles</span><span class="p">(</span>
+            <span class="n">style</span><span class="o">=</span><span class="n">style</span><span class="p">,</span>
+            <span class="n">subtitle_format</span><span class="o">=</span><span class="n">subtitle_format</span><span class="p">,</span>
+            <span class="nb">format</span><span class="o">=</span><span class="nb">format</span><span class="p">,</span>
+            <span class="n">video_codec</span><span class="o">=</span><span class="n">video_codec</span><span class="p">,</span>
+            <span class="n">keep_audio</span><span class="o">=</span><span class="n">keep_audio</span><span class="p">,</span>
+            <span class="n">on_error</span><span class="o">=</span><span class="n">on_error</span><span class="p">,</span>
+        <span class="p">),</span>
+        <span class="n">return_dtype</span><span class="o">=</span><span class="n">DataType</span><span class="o">.</span><span class="n">binary</span><span class="p">(),</span>
+        <span class="o">**</span><span class="n">_udf_runtime_kwargs</span><span class="p">(</span><span class="n">concurrency</span><span class="o">=</span><span class="n">concurrency</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">_build_or_apply_udf</span><span class="p">(</span><span class="n">wrapper</span><span class="p">,</span> <span class="o">*</span><span class="n">columns</span><span class="p">)</span></div>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_MediaMux</span><span class="p">(</span><span class="n">ScalarFunction</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Packet-mux one strict video resource with optional prepared tracks."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="nb">format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"mp4"</span><span class="p">,</span>
+        <span class="n">keep_source_audio</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="n">on_error</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"raise"</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="k">if</span> <span class="nb">format</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_VIDEO_CODECS</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unsupported media format </span><span class="si">{</span><span class="nb">format</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">keep_source_audio</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">bool</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"keep_source_audio must be a boolean"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">on_error</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"raise"</span><span class="p">,</span> <span class="s2">"null"</span><span class="p">}:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"on_error must be 'raise' or 'null'"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">format</span> <span class="o">=</span> <span class="nb">format</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">keep_source_audio</span> <span class="o">=</span> <span class="n">keep_source_audio</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">on_error</span> <span class="o">=</span> <span class="n">on_error</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">eval</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">video</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+        <span class="n">audio</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bytes</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">subtitles</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bytes</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bytes</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="n">video</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">pyflink.multimodal.codec.media</span><span class="w"> </span><span class="kn">import</span> <span class="n">mux_media</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">pyflink.multimodal.codec.video</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_video_data_error</span>
+
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">mux_media</span><span class="p">(</span>
+                <span class="n">video</span><span class="p">,</span>
+                <span class="n">audio</span><span class="p">,</span>
+                <span class="n">subtitles</span><span class="p">,</span>
+                <span class="nb">format</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">format</span><span class="p">,</span>
+                <span class="n">keep_source_audio</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">keep_source_audio</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">on_error</span> <span class="o">==</span> <span class="s2">"null"</span> <span class="ow">and</span> <span class="n">is_video_data_error</span><span class="p">(</span><span class="n">error</span><span class="p">):</span>
+                <span class="k">return</span> <span class="kc">None</span>
+            <span class="k">raise</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_MediaMuxAdapter</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Fill omitted media inputs with typed NULL expressions."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">wrapper</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_wrapper</span> <span class="o">=</span> <span class="n">wrapper</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="o">*</span><span class="n">columns</span><span class="p">:</span> <span class="n">Expression</span><span class="p">,</span>
+        <span class="n">audio</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Expression</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">subtitles</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Expression</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">pyflink.dataframe</span><span class="w"> </span><span class="kn">import</span> <span class="n">lit</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">pyflink.table</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataTypes</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">columns</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">3</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"media_mux expects video and up to two optional inputs"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">columns</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">audio</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"audio was provided both positionally and by keyword"</span><span class="p">)</span>
+            <span class="n">audio</span> <span class="o">=</span> <span class="n">columns</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">columns</span><span class="p">)</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">subtitles</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"subtitles was provided both positionally and by keyword"</span><span class="p">)</span>
+            <span class="n">subtitles</span> <span class="o">=</span> <span class="n">columns</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+        <span class="n">typed_null</span> <span class="o">=</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">lit</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">DataTypes</span><span class="o">.</span><span class="n">BYTES</span><span class="p">())</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_wrapper</span><span class="p">(</span>
+            <span class="n">columns</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+            <span class="n">audio</span> <span class="k">if</span> <span class="n">audio</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">typed_null</span><span class="p">(),</span>
+            <span class="n">subtitles</span> <span class="k">if</span> <span class="n">subtitles</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">typed_null</span><span class="p">(),</span>
+        <span class="p">)</span>
+
+
+<div class="viewcode-block" id="media_mux"><a class="viewcode-back" href="../../../../reference/pyflink.multimodal/api/pyflink.multimodal.operators.media_mux.html#pyflink.multimodal.operators.media_mux">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">media_mux</span><span class="p">(</span>
+    <span class="o">*</span><span class="n">columns</span><span class="p">:</span> <span class="n">Expression</span><span class="p">,</span>
+    <span class="n">audio</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Expression</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">subtitles</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Expression</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="nb">format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"mp4"</span><span class="p">,</span>
+    <span class="n">keep_source_audio</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">on_error</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"raise"</span><span class="p">,</span>
+    <span class="n">concurrency</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Packet-mux a video with optional prepared audio and subtitle tracks.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        *columns: Optional input expressions in the order video, external audio,</span>
+<span class="sd">            and external subtitles. The video expression contains media</span>
+<span class="sd">            ``BYTES`` with exactly one video track and at most one audio track.</span>
+<span class="sd">            Omit the columns to return a reusable UDF, or provide them to apply</span>
+<span class="sd">            it directly.</span>
+<span class="sd">        audio: Optional audio-only media ``BYTES`` expression containing exactly</span>
+<span class="sd">            one audio track and no other tracks. This keyword allows the middle</span>
+<span class="sd">            positional input to be omitted.</span>
+<span class="sd">        subtitles: Optional subtitle-only media ``BYTES`` expression containing</span>
+<span class="sd">            exactly one subtitle track and no other tracks.</span>
+<span class="sd">        format: Output container. Supported values are ``"mp4"`` (default),</span>
+<span class="sd">            ``"mkv"``, and ``"webm"``.</span>
+<span class="sd">        keep_source_audio: Whether to retain the source audio track. Defaults to</span>
+<span class="sd">            ``True``. External audio is added as another track; ``False`` drops</span>
+<span class="sd">            source audio but does not remove external audio.</span>
+<span class="sd">        on_error: Handling policy for invalid or incompatible row media.</span>
+<span class="sd">            ``"raise"`` (default) propagates the error; ``"null"`` returns</span>
+<span class="sd">            ``NULL``. Invalid configuration, unsupported input kinds, missing</span>
+<span class="sd">            dependencies, and native resource failures always raise.</span>
+<span class="sd">        concurrency: UDF concurrency; ``None`` uses the framework default.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        A reusable UDF-like callable when no columns are supplied, otherwise a</span>
+<span class="sd">        DataFrame expression producing complete media ``BYTES``.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If configuration or an input kind is invalid. With</span>
+<span class="sd">            ``on_error="raise"``, invalid track counts, timestamps, codecs, and</span>
+<span class="sd">            incompatible media also raise.</span>
+
+<span class="sd">    Note:</span>
+<span class="sd">        The operator only copies packets. Inputs must already use codecs</span>
+<span class="sd">        supported by the output container. Retained primary tracks receive one</span>
+<span class="sd">        common shift so the primary video's first presentation timestamp is</span>
+<span class="sd">        zero; the output container applies its normal policy to packets before</span>
+<span class="sd">        zero. External track timestamps are not shifted and must already express</span>
+<span class="sd">        their intended video-relative position. It never aligns, trims, pads,</span>
+<span class="sd">        or transcodes tracks. MP4 supports H.264/HEVC, AAC, and</span>
+<span class="sd">        ``mov_text``; MKV supports H.264/HEVC/VP9, AAC/MP3/Opus, and</span>
+<span class="sd">        SubRip/ASS/WebVTT; WebM supports VP9, Opus, and WebVTT. Input bytes,</span>
+<span class="sd">        packets, and output bytes are retained in memory; this P0 operator does</span>
+<span class="sd">        not stream or spill rows.</span>
+
+<span class="sd">        With PyAV 14.2, MKV/WebM output is not supported for chained mux/concat:</span>
+<span class="sd">        stream-template copying omits frame-rate metadata needed to retain video</span>
+<span class="sd">        packet durations. Downstream calls reject missing durations according</span>
+<span class="sd">        to ``on_error`` instead of guessing them. Use MP4 with compatible codecs</span>
+<span class="sd">        for composition pipelines.</span>
+
+<span class="sd">    Example::</span>
+<span class="sd">        &gt;&gt;&gt; mux = media_mux(format="mp4", keep_source_audio=False)</span>
+<span class="sd">        &gt;&gt;&gt; df = df.with_column(</span>
+<span class="sd">        ...     "video_with_audio",</span>
+<span class="sd">        ...     mux(col("video"), audio=col("audio")),</span>
+<span class="sd">        ... )</span>
+<span class="sd">        &gt;&gt;&gt; df = df.with_column(</span>
+<span class="sd">        ...     "video_with_subtitles",</span>
+<span class="sd">        ...     media_mux(col("video"), subtitles=col("subtitles")),</span>
+<span class="sd">        ... )</span>
+<span class="sd">    """</span>
+    <span class="n">wrapper</span> <span class="o">=</span> <span class="n">udf</span><span class="p">(</span>
+        <span class="n">_MediaMux</span><span class="p">(</span>
+            <span class="nb">format</span><span class="o">=</span><span class="nb">format</span><span class="p">,</span>
+            <span class="n">keep_source_audio</span><span class="o">=</span><span class="n">keep_source_audio</span><span class="p">,</span>
+            <span class="n">on_error</span><span class="o">=</span><span class="n">on_error</span><span class="p">,</span>
+        <span class="p">),</span>
+        <span class="n">return_dtype</span><span class="o">=</span><span class="n">DataType</span><span class="o">.</span><span class="n">binary</span><span class="p">(),</span>
+        <span class="o">**</span><span class="n">_udf_runtime_kwargs</span><span class="p">(</span><span class="n">concurrency</span><span class="o">=</span><span class="n">concurrency</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">adapter</span> <span class="o">=</span> <span class="n">_MediaMuxAdapter</span><span class="p">(</span><span class="n">wrapper</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">columns</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">audio</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">subtitles</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"media_mux requires a video column"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">adapter</span>
+    <span class="k">return</span> <span class="n">adapter</span><span class="p">(</span><span class="o">*</span><span class="n">columns</span><span class="p">,</span> <span class="n">audio</span><span class="o">=</span><span class="n">audio</span><span class="p">,</span> <span class="n">subtitles</span><span class="o">=</span><span class="n">subtitles</span><span class="p">)</span></div>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_VideoConcat</span><span class="p">(</span><span class="n">ScalarFunction</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Packet-concatenate one ordered collection of compatible videos."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="nb">format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"mp4"</span><span class="p">,</span>
+        <span class="n">max_bytes</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">on_error</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"raise"</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="k">if</span> <span class="nb">format</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_VIDEO_CODECS</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unsupported video format </span><span class="si">{</span><span class="nb">format</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">max_bytes</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span>
+            <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">max_bytes</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span>
+            <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">max_bytes</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span>
+            <span class="ow">or</span> <span class="n">max_bytes</span> <span class="o">&lt;=</span> <span class="mi">0</span>
+        <span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"max_bytes must be a positive integer or None"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">on_error</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"raise"</span><span class="p">,</span> <span class="s2">"null"</span><span class="p">}:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"on_error must be 'raise' or 'null'"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">format</span> <span class="o">=</span> <span class="nb">format</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">max_bytes</span> <span class="o">=</span> <span class="n">max_bytes</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">on_error</span> <span class="o">=</span> <span class="n">on_error</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">eval</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">videos</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">bytes</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="n">videos</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">pyflink.multimodal.codec.media</span><span class="w"> </span><span class="kn">import</span> <span class="n">concat_media</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">pyflink.multimodal.codec.video</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_video_data_error</span>
+
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">inputs</span> <span class="o">=</span> <span class="n">_normalize_concat_inputs</span><span class="p">(</span><span class="n">videos</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_bytes</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">concat_media</span><span class="p">(</span><span class="n">inputs</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">format</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">on_error</span> <span class="o">==</span> <span class="s2">"null"</span> <span class="ow">and</span> <span class="p">(</span>
+                <span class="nb">isinstance</span><span class="p">(</span><span class="n">error</span><span class="p">,</span> <span class="n">_ConcatInputError</span><span class="p">)</span> <span class="ow">or</span> <span class="n">is_video_data_error</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
+            <span class="p">):</span>
+                <span class="k">return</span> <span class="kc">None</span>
+            <span class="k">raise</span>
+
+
+<div class="viewcode-block" id="video_concat"><a class="viewcode-back" href="../../../../reference/pyflink.multimodal/api/pyflink.multimodal.operators.video_concat.html#pyflink.multimodal.operators.video_concat">[docs]</a><span class="k">def</span><span class="w"> </span><span class="nf">video_concat</span><span class="p">(</span>
+    <span class="o">*</span><span class="n">columns</span><span class="p">:</span> <span class="n">Expression</span><span class="p">,</span>
+    <span class="nb">format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"mp4"</span><span class="p">,</span>
+    <span class="n">max_bytes</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">on_error</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"raise"</span><span class="p">,</span>
+    <span class="n">concurrency</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Packet-concatenate compatible, already-standardized video segments.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        *columns: An optional ``ARRAY&lt;BYTES&gt;`` or</span>
+<span class="sd">            ``ARRAY&lt;ROW&lt;order_key BIGINT, video BYTES&gt;&gt;`` expression. Raw arrays</span>
+<span class="sd">            retain their input order. Row arrays are stably sorted by</span>
+<span class="sd">            ``order_key``; equal keys retain their input order. Omit the column</span>
+<span class="sd">            to return a reusable UDF, or provide it to apply the UDF directly.</span>
+<span class="sd">        format: Output container. Supported values are ``"mp4"`` (default),</span>
+<span class="sd">            ``"mkv"``, and ``"webm"``. MP4 accepts H.264/HEVC, AAC, and</span>
+<span class="sd">            ``mov_text``; MKV accepts H.264/HEVC/VP9, AAC/MP3/Opus, and</span>
+<span class="sd">            SubRip/ASS/WebVTT; WebM accepts VP9, Opus, and WebVTT.</span>
+<span class="sd">        max_bytes: Optional limit on the sum of encoded input bytes. ``None``</span>
+<span class="sd">            (default) applies no explicit byte limit.</span>
+<span class="sd">        on_error: Handling policy for invalid or incompatible row media.</span>
+<span class="sd">            ``"raise"`` (default) propagates the error; ``"null"`` returns</span>
+<span class="sd">            ``NULL``. Invalid configuration, missing dependencies, and native</span>
+<span class="sd">            resource failures always raise.</span>
+<span class="sd">        concurrency: UDF concurrency; ``None`` uses the framework default.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        A reusable UDF when no column is supplied, otherwise a DataFrame</span>
+<span class="sd">        expression producing one complete media resource as ``BYTES``.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If configuration is invalid. With ``on_error="raise"``, an</span>
+<span class="sd">            invalid array entry, timestamp, stream layout, codec, or codec</span>
+<span class="sd">            parameter also raises.</span>
+
+<span class="sd">    Note:</span>
+<span class="sd">        Every segment must have the same ordered stream layout, codecs, codec</span>
+<span class="sd">        initialization data, video dimensions, pixel format, pixel aspect ratio</span>
+<span class="sd">        and display matrix, and audio sample rate and channel layout. All segments</span>
+<span class="sd">        are checked before output starts. PyAV 14 requires single-threaded decoding</span>
+<span class="sd">        to the first picture to inspect its display matrix. Probe decoders are</span>
+<span class="sd">        not retained for packet copying. Output packets are</span>
+<span class="sd">        copied without transcoding or repairing media. The operator preserves</span>
+<span class="sd">        each segment's internal A/V offset by shifting all of its tracks</span>
+<span class="sd">        together. The next segment starts after the previous segment's latest</span>
+<span class="sd">        packet end, so codec delay or padding may produce a short held-frame</span>
+<span class="sd">        interval and make total duration exceed the sum of nominal video</span>
+<span class="sd">        durations. It does not promise byte identity or decoded sample-accurate</span>
+<span class="sd">        gapless audio. Input bytes, packets, and output bytes are retained in</span>
+<span class="sd">        memory; ``max_bytes`` limits encoded inputs but does not enable spill.</span>
+
+<span class="sd">        With PyAV 14.2, MKV/WebM output is not supported for chained mux/concat:</span>
+<span class="sd">        stream-template copying omits frame-rate metadata needed to retain video</span>
+<span class="sd">        packet durations. Downstream calls reject missing durations according</span>
+<span class="sd">        to ``on_error`` instead of guessing them. Use MP4 with compatible codecs</span>
+<span class="sd">        for composition pipelines.</span>
+
+<span class="sd">    Example::</span>
+<span class="sd">        &gt;&gt;&gt; concat = video_concat(max_bytes=512 * 1024 * 1024)</span>
+<span class="sd">        &gt;&gt;&gt; df = df.with_column("video", concat(col("clips")))</span>
+<span class="sd">        &gt;&gt;&gt; # ordered_clips has type:</span>
+<span class="sd">        &gt;&gt;&gt; # ARRAY&lt;ROW&lt;order_key BIGINT, video BYTES&gt;&gt;</span>
+<span class="sd">        &gt;&gt;&gt; df = df.with_column(</span>
+<span class="sd">        ...     "ordered_video", video_concat(col("ordered_clips"))</span>
+<span class="sd">        ... )</span>
+<span class="sd">    """</span>
+    <span class="n">wrapper</span> <span class="o">=</span> <span class="n">udf</span><span class="p">(</span>
+        <span class="n">_VideoConcat</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="nb">format</span><span class="p">,</span> <span class="n">max_bytes</span><span class="o">=</span><span class="n">max_bytes</span><span class="p">,</span> <span class="n">on_error</span><span class="o">=</span><span class="n">on_error</span><span class="p">),</span>
+        <span class="n">return_dtype</span><span class="o">=</span><span class="n">DataType</span><span class="o">.</span><span class="n">binary</span><span class="p">(),</span>
+        <span class="o">**</span><span class="n">_udf_runtime_kwargs</span><span class="p">(</span><span class="n">concurrency</span><span class="o">=</span><span class="n">concurrency</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">_build_or_apply_udf</span><span class="p">(</span><span class="n">wrapper</span><span class="p">,</span> <span class="o">*</span><span class="n">columns</span><span class="p">)</span></div>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_normalize_concat_inputs</span><span class="p">(</span>
+    <span class="n">videos</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">max_bytes</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">bytes</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Validate, order, and size-check one concat input array."""</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">videos</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)):</span>
+        <span class="k">raise</span> <span class="n">_ConcatInputError</span><span class="p">(</span><span class="s2">"video_concat input must be an array"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">videos</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">_ConcatInputError</span><span class="p">(</span><span class="s2">"video_concat input must not be empty"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">all</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">video</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">)</span> <span class="k">for</span> <span class="n">video</span> <span class="ow">in</span> <span class="n">videos</span><span class="p">):</span>
+        <span class="n">normalized</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">videos</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">any</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">video</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">)</span> <span class="k">for</span> <span class="n">video</span> <span class="ow">in</span> <span class="n">videos</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="n">_ConcatInputError</span><span class="p">(</span>
+            <span class="s2">"video_concat input cannot mix BYTES and ordered video rows"</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">ordered</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">item</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">videos</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">item</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">_ConcatInputError</span><span class="p">(</span><span class="s2">"video_concat element must not be NULL"</span><span class="p">)</span>
+            <span class="n">order_key</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="s2">"order_key"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="n">video</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="s2">"video"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">order_key</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">video</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="n">order_key</span><span class="p">,</span> <span class="n">video</span> <span class="o">=</span> <span class="n">item</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">item</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+                <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">IndexError</span><span class="p">)</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="n">_ConcatInputError</span><span class="p">(</span>
+                        <span class="s2">"ordered video must contain order_key and video"</span>
+                    <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+            <span class="k">if</span> <span class="p">(</span>
+                <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">order_key</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span>
+                <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">order_key</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span>
+                <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">video</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">)</span>
+            <span class="p">):</span>
+                <span class="k">raise</span> <span class="n">_ConcatInputError</span><span class="p">(</span>
+                    <span class="s2">"ordered video requires a non-NULL integer key and BYTES video"</span>
+                <span class="p">)</span>
+            <span class="n">ordered</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">order_key</span><span class="p">,</span> <span class="n">index</span><span class="p">,</span> <span class="n">video</span><span class="p">))</span>
+        <span class="n">normalized</span> <span class="o">=</span> <span class="p">[</span><span class="n">video</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">video</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">ordered</span><span class="p">)]</span>
+    <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">video</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">for</span> <span class="n">video</span> <span class="ow">in</span> <span class="n">normalized</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="n">_ConcatInputError</span><span class="p">(</span><span class="s2">"video_concat element must not be NULL"</span><span class="p">)</span>
+    <span class="n">total_bytes</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">video</span><span class="p">)</span> <span class="k">for</span> <span class="n">video</span> <span class="ow">in</span> <span class="n">normalized</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">max_bytes</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">total_bytes</span> <span class="o">&gt;</span> <span class="n">max_bytes</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">_ConcatInputError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"video_concat input bytes </span><span class="si">{</span><span class="n">total_bytes</span><span class="si">}</span><span class="s2"> exceed max_bytes=</span><span class="si">{</span><span class="n">max_bytes</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">normalized</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_normalize_style</span><span class="p">(</span>
+    <span class="n">style</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">error_type</span><span class="p">:</span> <span class="n">Type</span><span class="p">[</span><span class="ne">Exception</span><span class="p">]</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""Validate a style map without constraining FFmpeg/libass keys."""</span>
+    <span class="k">if</span> <span class="n">style</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">style</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="n">error_type</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> must be a string-to-string map"</span><span class="p">)</span>
+    <span class="n">normalized</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">style</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">error_type</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> must be a string-to-string map"</span><span class="p">)</span>
+        <span class="n">normalized</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+    <span class="k">return</span> <span class="n">normalized</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_inspect_subtitles</span><span class="p">(</span>
+    <span class="n">subtitles</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">format_hint</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bool</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Identify a prepared subtitle resource and whether it has text cues."""</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">subtitles</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="n">_SubtitleDataError</span><span class="p">(</span><span class="s2">"video_burn_subtitles subtitles must be BYTES"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">subtitles</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">12</span> <span class="ow">and</span> <span class="n">subtitles</span><span class="p">[</span><span class="mi">4</span><span class="p">:</span><span class="mi">8</span><span class="p">]</span> <span class="o">==</span> <span class="sa">b</span><span class="s2">"ftyp"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"mp4"</span><span class="p">,</span> <span class="n">_probe_subtitles</span><span class="p">(</span><span class="n">subtitles</span><span class="p">,</span> <span class="s2">"mp4"</span><span class="p">,</span> <span class="n">allow_empty</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="n">subtitles</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"utf-8-sig"</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">UnicodeDecodeError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">format_hint</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">format_hint</span><span class="p">,</span> <span class="n">_probe_subtitles</span><span class="p">(</span>
+                <span class="n">subtitles</span><span class="p">,</span> <span class="n">format_hint</span><span class="p">,</span> <span class="n">allow_empty</span><span class="o">=</span><span class="n">format_hint</span> <span class="o">==</span> <span class="s2">"mp4"</span>
+            <span class="p">)</span>
+        <span class="k">raise</span> <span class="n">_SubtitleDataError</span><span class="p">(</span>
+            <span class="s2">"subtitle_format is required for unrecognized subtitle bytes"</span>
+        <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+    <span class="n">stripped</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">stripped</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">format_hint</span> <span class="ow">or</span> <span class="s2">"srt"</span><span class="p">,</span> <span class="kc">False</span>
+    <span class="k">if</span> <span class="n">stripped</span> <span class="o">==</span> <span class="s2">"WEBVTT"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"webvtt"</span><span class="p">,</span> <span class="kc">False</span>
+    <span class="k">if</span> <span class="n">stripped</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"WEBVTT"</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s2">"WEBVTT(?:[ \t][^\r\n]*)?(?:\r?\n|$)"</span><span class="p">,</span> <span class="n">stripped</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">_SubtitleDataError</span><span class="p">(</span><span class="s2">"invalid WebVTT header"</span><span class="p">)</span>
+        <span class="nb">format</span> <span class="o">=</span> <span class="s2">"webvtt"</span>
+        <span class="n">allow_empty</span> <span class="o">=</span> <span class="s2">"--&gt;"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">text</span>
+    <span class="k">elif</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"(?m)^\[(?:Script Info|Events)\][ \t]*\r?$"</span><span class="p">,</span> <span class="n">stripped</span><span class="p">):</span>
+        <span class="nb">format</span> <span class="o">=</span> <span class="s2">"ass"</span>
+        <span class="n">allow_empty</span> <span class="o">=</span> <span class="ow">not</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"(?m)^Dialogue:\s*"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"(?m)^\s*(?:\d+\s*)?\n?\d</span><span class="si">{2}</span><span class="s2">:\d</span><span class="si">{2}</span><span class="s2">:\d</span><span class="si">{2}</span><span class="s2">,\d</span><span class="si">{3}</span><span class="s2">\s+--&gt;"</span><span class="p">,</span> <span class="n">text</span><span class="p">):</span>
+        <span class="nb">format</span><span class="p">,</span> <span class="n">allow_empty</span> <span class="o">=</span> <span class="s2">"srt"</span><span class="p">,</span> <span class="kc">False</span>
+    <span class="k">elif</span> <span class="n">format_hint</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="nb">format</span><span class="p">,</span> <span class="n">allow_empty</span> <span class="o">=</span> <span class="n">format_hint</span><span class="p">,</span> <span class="n">format_hint</span> <span class="o">==</span> <span class="s2">"mp4"</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">_SubtitleDataError</span><span class="p">(</span>
+            <span class="s2">"subtitle bytes are not recognizable; set subtitle_format explicitly"</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="nb">format</span> <span class="o">!=</span> <span class="s2">"mp4"</span> <span class="ow">and</span> <span class="s2">"</span><span class="se">\x00</span><span class="s2">"</span> <span class="ow">in</span> <span class="n">text</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">_SubtitleDataError</span><span class="p">(</span><span class="s2">"subtitle text must not contain NUL characters"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">format</span><span class="p">,</span> <span class="n">_probe_subtitles</span><span class="p">(</span><span class="n">subtitles</span><span class="p">,</span> <span class="nb">format</span><span class="p">,</span> <span class="n">allow_empty</span><span class="o">=</span><span class="n">allow_empty</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_probe_subtitles</span><span class="p">(</span><span class="n">subtitles</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="nb">format</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">allow_empty</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Validate detected or hinted subtitles through the same native parser.</span>
+
+<span class="sd">    Detection only selects a parser. Inspect every packet, including those after</span>
+<span class="sd">    the first cue, before delegating to FFmpeg; process failures remain task errors.</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">pyflink.multimodal.codec.video</span><span class="w"> </span><span class="kn">import</span> <span class="n">_open_video_bytes_container</span><span class="p">,</span> <span class="n">media_input_errors</span>
+
+    <span class="k">with</span> <span class="n">_open_video_bytes_container</span><span class="p">(</span><span class="n">subtitles</span><span class="p">,</span> <span class="n">container_options</span><span class="o">=</span><span class="p">{</span><span class="s2">"format"</span><span class="p">:</span> <span class="nb">format</span><span class="p">})</span> <span class="k">as</span> <span class="n">source</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">source</span><span class="o">.</span><span class="n">streams</span><span class="o">.</span><span class="n">subtitles</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">_SubtitleDataError</span><span class="p">(</span><span class="s2">"video_burn_subtitles input has no subtitle track"</span><span class="p">)</span>
+        <span class="n">has_cues</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">for</span> <span class="n">packet</span> <span class="ow">in</span> <span class="n">source</span><span class="o">.</span><span class="n">demux</span><span class="p">(</span><span class="n">source</span><span class="o">.</span><span class="n">streams</span><span class="o">.</span><span class="n">subtitles</span><span class="p">[</span><span class="mi">0</span><span class="p">]):</span>
+            <span class="k">if</span> <span class="n">packet</span><span class="o">.</span><span class="n">size</span><span class="p">:</span>
+                <span class="k">with</span> <span class="n">media_input_errors</span><span class="p">():</span>
+                    <span class="n">decoded</span> <span class="o">=</span> <span class="n">packet</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span>
+                <span class="n">has_cues</span> <span class="o">=</span> <span class="nb">any</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">cue</span><span class="p">)</span> <span class="k">for</span> <span class="n">cue</span> <span class="ow">in</span> <span class="n">decoded</span><span class="p">)</span> <span class="ow">or</span> <span class="n">has_cues</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">has_cues</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">allow_empty</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">_SubtitleDataError</span><span class="p">(</span><span class="s2">"video_burn_subtitles cannot parse subtitle cues"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">has_cues</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_burn_subtitles</span><span class="p">(</span>
+    <span class="n">runtime</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+    <span class="n">function_context</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+    <span class="n">video</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span>
+    <span class="n">subtitles</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span>
+    <span class="n">subtitle_format</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">style</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]],</span>
+    <span class="nb">format</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">video_codec</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">keep_audio</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Burn detected subtitle bytes through the shared FFmpeg runtime."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">pyflink.multimodal.codec.ffmpeg_runtime</span><span class="w"> </span><span class="kn">import</span> <span class="n">temporary_media_directory</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">pyflink.multimodal.codec.video</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+        <span class="n">VideoDataError</span><span class="p">,</span> <span class="n">_first_video_stream</span><span class="p">,</span> <span class="n">_open_video_bytes_container</span><span class="p">,</span>
+        <span class="n">validate_container_codec</span><span class="p">,</span> <span class="n">validate_video_dimensions</span><span class="p">,</span> <span class="n">video_frame_timestamp_ms</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">with</span> <span class="n">temporary_media_directory</span><span class="p">(</span><span class="n">function_context</span><span class="p">)</span> <span class="k">as</span> <span class="n">temp_dir</span><span class="p">:</span>
+        <span class="n">video_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">temp_dir</span><span class="p">,</span> <span class="s2">"input-video"</span><span class="p">)</span>
+        <span class="n">subtitle_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span>
+            <span class="n">temp_dir</span><span class="p">,</span> <span class="s2">"subtitles"</span> <span class="o">+</span> <span class="n">_SUBTITLE_SUFFIXES</span><span class="p">[</span><span class="n">subtitle_format</span><span class="p">]</span>
+        <span class="p">)</span>
+        <span class="n">output_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">temp_dir</span><span class="p">,</span> <span class="s2">"output"</span> <span class="o">+</span> <span class="n">_OUTPUT_SUFFIXES</span><span class="p">[</span><span class="nb">format</span><span class="p">])</span>
+        <span class="n">video_path</span><span class="o">.</span><span class="n">write_bytes</span><span class="p">(</span><span class="n">video</span><span class="p">)</span>
+        <span class="n">subtitle_path</span><span class="o">.</span><span class="n">write_bytes</span><span class="p">(</span><span class="n">subtitles</span><span class="p">)</span>
+        <span class="k">with</span> <span class="n">_open_video_bytes_container</span><span class="p">(</span><span class="n">video</span><span class="p">)</span> <span class="k">as</span> <span class="n">source</span><span class="p">:</span>
+            <span class="n">stream</span> <span class="o">=</span> <span class="n">_first_video_stream</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
+            <span class="n">stream</span><span class="o">.</span><span class="n">codec_context</span><span class="o">.</span><span class="n">thread_count</span> <span class="o">=</span> <span class="mi">1</span>
+            <span class="n">first_frame</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">source</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">stream</span><span class="p">),</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">first_frame</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">VideoDataError</span><span class="p">(</span><span class="s2">"video_burn_subtitles input has no decodable video frame"</span><span class="p">)</span>
+            <span class="n">validate_video_dimensions</span><span class="p">(</span>
+                <span class="n">first_frame</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">first_frame</span><span class="o">.</span><span class="n">height</span><span class="p">,</span> <span class="n">video_codec</span><span class="p">,</span> <span class="n">first_frame</span><span class="o">.</span><span class="n">format</span><span class="o">.</span><span class="n">name</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">keep_audio</span> <span class="ow">and</span> <span class="n">source</span><span class="o">.</span><span class="n">streams</span><span class="o">.</span><span class="n">audio</span><span class="p">:</span>
+                <span class="n">validate_container_codec</span><span class="p">(</span><span class="n">source</span><span class="o">.</span><span class="n">streams</span><span class="o">.</span><span class="n">audio</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="nb">format</span><span class="p">)</span>
+            <span class="n">origin_ms</span> <span class="o">=</span> <span class="n">video_frame_timestamp_ms</span><span class="p">(</span><span class="n">first_frame</span><span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">subtitle_format</span> <span class="o">!=</span> <span class="s2">"ass"</span> <span class="ow">and</span> <span class="n">runtime</span><span class="o">.</span><span class="n">font_dir</span>
+                <span class="ow">and</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="n">key</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="s2">"fontname"</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">style</span> <span class="ow">or</span> <span class="p">{})):</span>
+            <span class="c1"># The shared runtime has no system font provider; unstyled formats</span>
+            <span class="c1"># must name its bundled font. Preserve explicit and ASS styles.</span>
+            <span class="n">style</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"FontName"</span><span class="p">:</span> <span class="n">_DEFAULT_SUBTITLE_FONT</span><span class="p">,</span> <span class="o">**</span><span class="p">(</span><span class="n">style</span> <span class="ow">or</span> <span class="p">{})}</span>
+        <span class="n">filter_value</span> <span class="o">=</span> <span class="n">_subtitle_filter</span><span class="p">(</span><span class="n">subtitle_path</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">runtime</span><span class="o">.</span><span class="n">font_dir</span><span class="p">,</span> <span class="n">style</span><span class="p">)</span>
+        <span class="n">arguments</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="s2">"-nostdin"</span><span class="p">,</span>
+            <span class="s2">"-hide_banner"</span><span class="p">,</span>
+            <span class="s2">"-loglevel"</span><span class="p">,</span>
+            <span class="s2">"error"</span><span class="p">,</span>
+            <span class="s2">"-y"</span><span class="p">,</span>
+            <span class="s2">"-threads"</span><span class="p">,</span>
+            <span class="s2">"1"</span><span class="p">,</span>
+            <span class="s2">"-filter_threads"</span><span class="p">,</span>
+            <span class="s2">"1"</span><span class="p">,</span>
+            <span class="s2">"-copyts"</span><span class="p">,</span>
+            <span class="s2">"-itsoffset"</span><span class="p">,</span>
+            <span class="nb">str</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="o">-</span><span class="n">origin_ms</span> <span class="o">/</span> <span class="mi">1000</span><span class="p">)),</span>
+            <span class="s2">"-i"</span><span class="p">,</span>
+            <span class="n">video_path</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+            <span class="s2">"-map"</span><span class="p">,</span>
+            <span class="s2">"0:v:0"</span><span class="p">,</span>
+        <span class="p">]</span>
+        <span class="k">if</span> <span class="n">keep_audio</span><span class="p">:</span>
+            <span class="n">arguments</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="s2">"-map"</span><span class="p">,</span> <span class="s2">"0:a:0?"</span><span class="p">])</span>
+        <span class="n">arguments</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span>
+            <span class="p">[</span>
+                <span class="s2">"-vf"</span><span class="p">,</span>
+                <span class="n">filter_value</span><span class="p">,</span>
+                <span class="s2">"-fps_mode"</span><span class="p">,</span>
+                <span class="s2">"passthrough"</span><span class="p">,</span>
+                <span class="s2">"-enc_time_base"</span><span class="p">,</span>
+                <span class="s2">"demux"</span><span class="p">,</span>
+                <span class="s2">"-c:v"</span><span class="p">,</span>
+                <span class="n">_VIDEO_CODECS</span><span class="p">[</span><span class="nb">format</span><span class="p">][</span><span class="n">video_codec</span><span class="p">],</span>
+                <span class="s2">"-threads"</span><span class="p">,</span>
+                <span class="s2">"1"</span><span class="p">,</span>
+            <span class="p">]</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">video_codec</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"h264"</span><span class="p">,</span> <span class="s2">"hevc"</span><span class="p">}:</span>
+            <span class="c1"># Preserve packet durations for downstream packet-copy composition.</span>
+            <span class="n">arguments</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="s2">"-bf"</span><span class="p">,</span> <span class="s2">"0"</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">video_codec</span> <span class="o">==</span> <span class="s2">"hevc"</span><span class="p">:</span>
+            <span class="c1"># Generic -threads does not constrain libx265's own pools and WPP.</span>
+            <span class="n">arguments</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span>
+                <span class="p">[</span><span class="s2">"-x265-params"</span><span class="p">,</span> <span class="s2">"pools=1:frame-threads=1:wpp=0"</span><span class="p">]</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="n">keep_audio</span><span class="p">:</span>
+            <span class="n">arguments</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="s2">"-c:a"</span><span class="p">,</span> <span class="s2">"copy"</span><span class="p">])</span>
+        <span class="n">arguments</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="s2">"-sn"</span><span class="p">,</span> <span class="s2">"-dn"</span><span class="p">,</span> <span class="n">output_path</span><span class="o">.</span><span class="n">name</span><span class="p">])</span>
+        <span class="n">runtime</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">arguments</span><span class="p">,</span> <span class="n">cwd</span><span class="o">=</span><span class="n">temp_dir</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">output_path</span><span class="o">.</span><span class="n">read_bytes</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_encode_mov_text</span><span class="p">(</span>
+    <span class="n">runtime</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">function_context</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">subtitles</span><span class="p">:</span> <span class="nb">bytes</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Wrap SRT text in a subtitle-only MP4 ``mov_text`` track."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">pyflink.multimodal.codec.ffmpeg_runtime</span><span class="w"> </span><span class="kn">import</span> <span class="n">temporary_media_directory</span>
+
+    <span class="k">with</span> <span class="n">temporary_media_directory</span><span class="p">(</span><span class="n">function_context</span><span class="p">)</span> <span class="k">as</span> <span class="n">temp_dir</span><span class="p">:</span>
+        <span class="n">input_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">temp_dir</span><span class="p">,</span> <span class="s2">"subtitles.srt"</span><span class="p">)</span>
+        <span class="n">output_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">temp_dir</span><span class="p">,</span> <span class="s2">"subtitles.mp4"</span><span class="p">)</span>
+        <span class="n">input_path</span><span class="o">.</span><span class="n">write_bytes</span><span class="p">(</span><span class="n">subtitles</span><span class="p">)</span>
+        <span class="n">runtime</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
+            <span class="p">[</span>
+                <span class="s2">"-nostdin"</span><span class="p">,</span>
+                <span class="s2">"-hide_banner"</span><span class="p">,</span>
+                <span class="s2">"-loglevel"</span><span class="p">,</span>
+                <span class="s2">"error"</span><span class="p">,</span>
+                <span class="s2">"-y"</span><span class="p">,</span>
+                <span class="s2">"-f"</span><span class="p">,</span>
+                <span class="s2">"srt"</span><span class="p">,</span>
+                <span class="s2">"-i"</span><span class="p">,</span>
+                <span class="n">input_path</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                <span class="s2">"-map"</span><span class="p">,</span>
+                <span class="s2">"0:s:0"</span><span class="p">,</span>
+                <span class="s2">"-c:s"</span><span class="p">,</span>
+                <span class="s2">"mov_text"</span><span class="p">,</span>
+                <span class="n">output_path</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+            <span class="p">],</span>
+            <span class="n">cwd</span><span class="o">=</span><span class="n">temp_dir</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">output_path</span><span class="o">.</span><span class="n">read_bytes</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_subtitle_filter</span><span class="p">(</span>
+    <span class="n">filename</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">font_dir</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">style</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Build one escaped FFmpeg subtitles filter expression."""</span>
+    <span class="n">options</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"filename='"</span> <span class="o">+</span> <span class="n">_escape_filter_value</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"'"</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">font_dir</span><span class="p">:</span>
+        <span class="n">options</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"fontsdir='"</span> <span class="o">+</span> <span class="n">_escape_filter_value</span><span class="p">(</span><span class="n">font_dir</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"'"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">style</span><span class="p">:</span>
+        <span class="n">force_style</span> <span class="o">=</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_escape_force_style</span><span class="p">(</span><span class="n">key</span><span class="p">)</span><span class="si">}</span><span class="s2">=</span><span class="si">{</span><span class="n">_escape_force_style</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+            <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">style</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+        <span class="p">)</span>
+        <span class="n">options</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"force_style='"</span> <span class="o">+</span> <span class="n">_escape_filter_value</span><span class="p">(</span><span class="n">force_style</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"'"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="s2">"subtitles="</span> <span class="o">+</span> <span class="s2">":"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">options</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_escape_filter_value</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Escape a value embedded in an FFmpeg filter option."""</span>
+    <span class="k">return</span> <span class="n">value</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"</span><span class="se">\\</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"</span><span class="se">\\\\</span><span class="s2">"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">":"</span><span class="p">,</span> <span class="s2">"</span><span class="se">\\</span><span class="s2">:"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"'"</span><span class="p">,</span> <span class="sa">r</span><span class="s2">"\'"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_escape_force_style</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Escape a value embedded in the libass force_style list."""</span>
+    <span class="k">return</span> <span class="n">value</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"</span><span class="se">\\</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"</span><span class="se">\\\\</span><span class="s2">"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">","</span><span class="p">,</span> <span class="sa">r</span><span class="s2">"\,"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_normalize_cues</span><span class="p">(</span>
+    <span class="n">cues</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Any</span><span class="p">],</span> <span class="n">offset_ms</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""Validate, shift, and stably sort subtitle cues."""</span>
+    <span class="k">if</span> <span class="n">offset_ms</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">offset_ms</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">offset_ms</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">offset_ms</span><span class="p">,</span> <span class="nb">bool</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="n">_SubtitleDataError</span><span class="p">(</span><span class="s2">"offset_ms must be an integer"</span><span class="p">)</span>
+    <span class="n">normalized</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">cue</span> <span class="ow">in</span> <span class="n">cues</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">cue</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">_SubtitleDataError</span><span class="p">(</span><span class="s2">"subtitle cue must not be NULL"</span><span class="p">)</span>
+        <span class="n">start_ms</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">cue</span><span class="p">,</span> <span class="s2">"start_ms"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">end_ms</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">cue</span><span class="p">,</span> <span class="s2">"end_ms"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">cue</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">start_ms</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">end_ms</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">text</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">start_ms</span><span class="p">,</span> <span class="n">end_ms</span><span class="p">,</span> <span class="n">text</span> <span class="o">=</span> <span class="n">cue</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">cue</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">cue</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+            <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">IndexError</span><span class="p">)</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">_SubtitleDataError</span><span class="p">(</span>
+                    <span class="s2">"subtitle cue must contain start_ms, end_ms, and text"</span>
+                <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">start_ms</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span>
+            <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">start_ms</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span>
+            <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">end_ms</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span>
+            <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">end_ms</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span>
+            <span class="ow">or</span> <span class="n">start_ms</span> <span class="o">&lt;</span> <span class="mi">0</span>
+            <span class="ow">or</span> <span class="n">start_ms</span> <span class="o">&gt;=</span> <span class="n">end_ms</span>
+        <span class="p">):</span>
+            <span class="k">raise</span> <span class="n">_SubtitleDataError</span><span class="p">(</span>
+                <span class="s2">"subtitle cue must satisfy 0 &lt;= start_ms &lt; end_ms"</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">_SubtitleDataError</span><span class="p">(</span><span class="s2">"subtitle cue text must be a string"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="s2">"</span><span class="se">\x00</span><span class="s2">"</span> <span class="ow">in</span> <span class="n">text</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">_SubtitleDataError</span><span class="p">(</span><span class="s2">"subtitle cue text must not contain NUL"</span><span class="p">)</span>
+        <span class="n">shifted_start</span> <span class="o">=</span> <span class="n">start_ms</span> <span class="o">+</span> <span class="n">offset_ms</span>
+        <span class="n">shifted_end</span> <span class="o">=</span> <span class="n">end_ms</span> <span class="o">+</span> <span class="n">offset_ms</span>
+        <span class="k">if</span> <span class="n">shifted_end</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">normalized</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">shifted_start</span><span class="p">),</span> <span class="n">shifted_end</span><span class="p">,</span> <span class="n">text</span><span class="p">))</span>
+    <span class="n">normalized</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">cue</span><span class="p">:</span> <span class="p">(</span><span class="n">cue</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">cue</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
+    <span class="k">return</span> <span class="n">normalized</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_encode_srt</span><span class="p">(</span><span class="n">cues</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Encode normalized cues as UTF-8 SRT."""</span>
+    <span class="n">blocks</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="p">(</span><span class="n">start_ms</span><span class="p">,</span> <span class="n">end_ms</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">cues</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="n">_encode_cue_text</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"srt"</span><span class="p">)</span>
+        <span class="n">blocks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="se">\n</span><span class="si">{</span><span class="n">_format_subtitle_time</span><span class="p">(</span><span class="n">start_ms</span><span class="p">,</span><span class="w"> </span><span class="s1">','</span><span class="p">)</span><span class="si">}</span><span class="s2"> --&gt; "</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_format_subtitle_time</span><span class="p">(</span><span class="n">end_ms</span><span class="p">,</span><span class="w"> </span><span class="s1">','</span><span class="p">)</span><span class="si">}</span><span class="se">\n</span><span class="si">{</span><span class="n">text</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span><span class="s2">"</span><span class="se">\n\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">blocks</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_encode_webvtt</span><span class="p">(</span><span class="n">cues</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Encode normalized cues as UTF-8 WebVTT."""</span>
+    <span class="n">blocks</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_format_subtitle_time</span><span class="p">(</span><span class="n">start_ms</span><span class="p">,</span><span class="w"> </span><span class="s1">'.'</span><span class="p">)</span><span class="si">}</span><span class="s2"> --&gt; "</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_format_subtitle_time</span><span class="p">(</span><span class="n">end_ms</span><span class="p">,</span><span class="w"> </span><span class="s1">'.'</span><span class="p">)</span><span class="si">}</span><span class="se">\n</span><span class="si">{</span><span class="n">_encode_cue_text</span><span class="p">(</span><span class="n">text</span><span class="p">,</span><span class="w"> </span><span class="nb">format</span><span class="o">=</span><span class="s1">'webvtt'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">for</span> <span class="n">start_ms</span><span class="p">,</span> <span class="n">end_ms</span><span class="p">,</span> <span class="n">text</span> <span class="ow">in</span> <span class="n">cues</span>
+    <span class="p">]</span>
+    <span class="k">return</span> <span class="p">(</span><span class="s2">"WEBVTT</span><span class="se">\n\n</span><span class="s2">"</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">blocks</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_encode_cue_text</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="nb">format</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Encode plain SRT/WebVTT text without introducing markup or cue boundaries."""</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"</span><span class="se">\r\n</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"</span><span class="se">\r</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="ow">not</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">text</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)):</span>
+        <span class="k">raise</span> <span class="n">_SubtitleDataError</span><span class="p">(</span><span class="s2">"SRT/WebVTT cue text must not contain a blank line"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">format</span> <span class="o">==</span> <span class="s2">"webvtt"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">escape</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">quote</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="c1"># FFmpeg's SRT decoder recognizes tags but does not decode HTML entities.</span>
+    <span class="c1"># Reject these literals instead of emitting text that changes when burned.</span>
+    <span class="k">if</span> <span class="s2">"&lt;"</span> <span class="ow">in</span> <span class="n">text</span> <span class="ow">or</span> <span class="s2">"&gt;"</span> <span class="ow">in</span> <span class="n">text</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">_SubtitleDataError</span><span class="p">(</span><span class="s2">"SRT cue text cannot contain '&lt;' or '&gt;'; use WebVTT"</span><span class="p">)</span>
+    <span class="c1"># SRT passes controls and brace comments to the ASS renderer. Neither</span>
+    <span class="c1"># doubling backslashes nor HTML entities preserves these as literal text.</span>
+    <span class="k">if</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"</span><span class="se">\\</span><span class="s2">[Nnh</span><span class="si">{}</span><span class="s2">]|\{[^}]*\}"</span><span class="p">,</span> <span class="n">text</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="n">_SubtitleDataError</span><span class="p">(</span><span class="s2">"SRT cue text cannot contain control syntax"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">text</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_encode_ass</span><span class="p">(</span><span class="n">cues</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Encode normalized cues with one default ASS style."""</span>
+    <span class="n">lines</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="s2">"[Script Info]"</span><span class="p">,</span>
+        <span class="s2">"ScriptType: v4.00+"</span><span class="p">,</span>
+        <span class="s2">""</span><span class="p">,</span>
+        <span class="s2">"[V4+ Styles]"</span><span class="p">,</span>
+        <span class="s2">"Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, "</span>
+        <span class="s2">"OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, "</span>
+        <span class="s2">"ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, "</span>
+        <span class="s2">"Alignment, MarginL, MarginR, MarginV, Encoding"</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">"Style: Default,</span><span class="si">{</span><span class="n">_DEFAULT_SUBTITLE_FONT</span><span class="si">}</span><span class="s2">,20,&amp;H00FFFFFF,&amp;H000000FF,&amp;H00000000,&amp;H00000000,"</span>
+        <span class="s2">"0,0,0,0,100,100,0,0,1,2,0,2,10,10,10,1"</span><span class="p">,</span>
+        <span class="s2">""</span><span class="p">,</span>
+        <span class="s2">"[Events]"</span><span class="p">,</span>
+        <span class="s2">"Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, "</span>
+        <span class="s2">"Effect, Text"</span><span class="p">,</span>
+    <span class="p">]</span>
+    <span class="k">for</span> <span class="n">start_ms</span><span class="p">,</span> <span class="n">end_ms</span><span class="p">,</span> <span class="n">text</span> <span class="ow">in</span> <span class="n">cues</span><span class="p">:</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"</span><span class="se">\r\n</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"</span><span class="se">\r</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+        <span class="c1"># Braces also delimit ASS comments, even without an override command.</span>
+        <span class="c1"># Check literal controls before converting real line breaks to \N.</span>
+        <span class="k">if</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"</span><span class="se">\\</span><span class="s2">[Nnh</span><span class="si">{}</span><span class="s2">]|\{[^}]*\}"</span><span class="p">,</span> <span class="n">text</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">_SubtitleDataError</span><span class="p">(</span><span class="s2">"ASS cue text cannot contain control syntax"</span><span class="p">)</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="sa">r</span><span class="s2">"\N"</span><span class="p">)</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Dialogue: 0,</span><span class="si">{</span><span class="n">_format_ass_time</span><span class="p">(</span><span class="n">start_ms</span><span class="p">)</span><span class="si">}</span><span class="s2">,"</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_format_ass_time</span><span class="p">(</span><span class="n">end_ms</span><span class="p">,</span><span class="w"> </span><span class="n">round_up</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="si">}</span><span class="s2">,"</span>
+            <span class="sa">f</span><span class="s2">"Default,,0,0,0,,</span><span class="si">{</span><span class="n">text</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_format_subtitle_time</span><span class="p">(</span><span class="n">value_ms</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">separator</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Format millisecond time for SRT or WebVTT."""</span>
+    <span class="n">hours</span><span class="p">,</span> <span class="n">remainder</span> <span class="o">=</span> <span class="nb">divmod</span><span class="p">(</span><span class="n">value_ms</span><span class="p">,</span> <span class="mi">3_600_000</span><span class="p">)</span>
+    <span class="n">minutes</span><span class="p">,</span> <span class="n">remainder</span> <span class="o">=</span> <span class="nb">divmod</span><span class="p">(</span><span class="n">remainder</span><span class="p">,</span> <span class="mi">60_000</span><span class="p">)</span>
+    <span class="n">seconds</span><span class="p">,</span> <span class="n">milliseconds</span> <span class="o">=</span> <span class="nb">divmod</span><span class="p">(</span><span class="n">remainder</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">hours</span><span class="si">:</span><span class="s2">02d</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">minutes</span><span class="si">:</span><span class="s2">02d</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">seconds</span><span class="si">:</span><span class="s2">02d</span><span class="si">}{</span><span class="n">separator</span><span class="si">}{</span><span class="n">milliseconds</span><span class="si">:</span><span class="s2">03d</span><span class="si">}</span><span class="s2">"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_format_ass_time</span><span class="p">(</span><span class="n">value_ms</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">round_up</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Format millisecond time at ASS centisecond precision."""</span>
+    <span class="n">total_centiseconds</span> <span class="o">=</span> <span class="p">(</span><span class="n">value_ms</span> <span class="o">+</span> <span class="mi">9</span><span class="p">)</span> <span class="o">//</span> <span class="mi">10</span> <span class="k">if</span> <span class="n">round_up</span> <span class="k">else</span> <span class="n">value_ms</span> <span class="o">//</span> <span class="mi">10</span>
+    <span class="n">hours</span><span class="p">,</span> <span class="n">remainder</span> <span class="o">=</span> <span class="nb">divmod</span><span class="p">(</span><span class="n">total_centiseconds</span><span class="p">,</span> <span class="mi">360_000</span><span class="p">)</span>
+    <span class="n">minutes</span><span class="p">,</span> <span class="n">remainder</span> <span class="o">=</span> <span class="nb">divmod</span><span class="p">(</span><span class="n">remainder</span><span class="p">,</span> <span class="mi">6_000</span><span class="p">)</span>
+    <span class="n">seconds</span><span class="p">,</span> <span class="n">centiseconds</span> <span class="o">=</span> <span class="nb">divmod</span><span class="p">(</span><span class="n">remainder</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">hours</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">minutes</span><span class="si">:</span><span class="s2">02d</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">seconds</span><span class="si">:</span><span class="s2">02d</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">centiseconds</span><span class="si">:</span><span class="s2">02d</span><span class="si">}</span><span class="s2">"</span>
+</pre></div>
+
+            </article>
+            
+            
+            
+            <footer class="bd-footer-article">
+                <!-- Previous / next buttons -->
+<div class='prev-next-area'>
+</div>
+            </footer>
+            
+          </div>
+          
+          
+          
+            <div class="bd-sidebar-secondary bd-toc">
+              
+<div class="toc-item">
+  
+<div id="searchbox"></div>
+</div>
+
+<div class="toc-item">
+  
+</div>
+
+<div class="toc-item">
+  
+</div>
+
+            </div>
+          
+          
+        </div>
+        <footer class="bd-footer-content">
+          <div class="bd-footer-content__inner">
+            
+          </div>
+        </footer>
+        
+      </main>
+    </div>
+  </div>
+
+  
+    
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=1e1de1a1873e13ef5536"></script>
+
+  <footer class="bd-footer"><div class="bd-footer__inner container">
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<p class="sphinx-version">
+Created using <a href="http://sphinx-doc.org/">Sphinx</a> 4.5.0.<br>
+</p>
+
+  </div>
+  
+</div>
+  </footer>
+  </body>
+</html>
